@@ -82,6 +82,15 @@ if ("serviceWorker" in navigator && location.protocol === "https:") addEventList
 .a2g details.hard p { font-size: 16px !important; }
 .a2g .msg { font-size: 15px !important; }
 .a2b { font-size: 15px !important; } .a2b button { font-size: 16px !important; }
+/* 2026-11-25 そうびの アイコンは さわれる（うすい わくで しめす）・エサの 列の「かう」・もちかえの 窓 */
+.stp .steq div[data-st] { cursor: pointer; border-radius: 10px; padding: 2px 0; background: #fff6e0; box-shadow: inset 0 0 0 1.5px #ecdcb8; }
+.stp .steq div[data-st]:active { background: #ffe9b8; }
+.qbait .bait.qbshop { background: #fff3c4; border-color: #f0c040; color: #6a4a1a; } .qbait .bait.qbshop .btnic { width: 20px; height: 20px; }
+.eqov .in { text-align: left; } .eqov h3 { text-align: center; margin: 2px 0 8px; font-size: 19px; }
+.eqov .eqrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; padding: 6px; border-radius: 12px; }
+.eqov .eqrow.eqfocus { background: #fff3c4; box-shadow: inset 0 0 0 2px #f0c040; }
+.eqov .eqrow .qbl { width: 100%; font-size: 14px; }
+.eqov .bait.eqb { font-size: 13px; } .eqov .gact { justify-content: center; }
 </style>
 <!-- 2026-11-03 時計の 帯には、うしろの 海と おなじ もようを かぶせる（スクロールしても 中身が 時計の うらに 入りこまない。時計の 文字は 黒のまま） -->
 <style>/* 2026-11-03 Safari の タブで あそぶ ときは、時計の まわりの 色を Safari が 背景の 色から えらぶので、背景の いちばん 上の 色に そろえる */
@@ -629,6 +638,7 @@ body[data-theme="umi"] h1.logo svg, body[data-theme="yoru"] h1.logo svg { filter
 .sjav { width: 150px; margin: 4px auto; } .sjav svg { width: 100%; height: auto; display: block; }
 .unlock.sju { display: flex; gap: 10px; align-items: center; text-align: left; border-color: #c8a870; }
 .unlock.sju > svg { width: 30px; height: 30px; flex-shrink: 0; }
+.sjread { display: inline-block; margin-top: 5px; font: inherit; font-size: 13px; font-weight: 900; color: #fff; background: #8a5a2c; border: 0; border-radius: 999px; padding: 5px 14px; box-shadow: 0 2px 0 #5a3a18; cursor: pointer; }
 .uwasa { background: #2a1f4a; color: #f2ecff; border-radius: 14px; padding: 6px 12px; font-size: 13px; }
 .uwasa summary { cursor: pointer; font-weight: 900; color: #e6d6ff; }
 .ulist { display: grid; gap: 8px; margin-top: 8px; }
@@ -1265,6 +1275,7 @@ body[data-tab="takara"] .t-tsuri, body[data-tab="takara"] .t-zukan, body[data-ta
 .tkghost.ok { opacity: 1; }
 .tkfly { position: fixed; z-index: 95; pointer-events: none; transition: left .45s cubic-bezier(.5,0,.4,1), top .45s cubic-bezier(.4,-.4,.6,1), width .45s, height .45s, transform .45s; }
 #tktray .tc { touch-action: pan-x; } #tktray .tc.lift { opacity: .4; }
+#tktray .tc.used { opacity: .35; filter: grayscale(.7); cursor: default; } #tktray .tc.used b { color: #8a6a48; font-weight: 900; }
 #tktray .tc.back { animation: tkback .5s ease; } @keyframes tkback { 40% { transform: scale(1.15); box-shadow: 0 0 0 3px #b8a4f0; } }
 #tktray.want { box-shadow: inset 0 0 0 3px #f4b0c0; background: #ffe8ee; }
 .tktrayh { font-size: 12px; font-weight: 900; color: var(--muted); margin-bottom: -6px; }
@@ -6857,7 +6868,7 @@ function nextGift() {
     $("gift").querySelector(".gbox").classList.add("storm", "awaken");
     $("gbody").innerHTML = '<div class="gcond">' + D.name + 'の 日記を さいごまで 読んだ</div><div class="gmsg">' + D.last + '</div><div class="sjav">' + avatarSVG(p.av, D.hat) + '</div><div class="gname">' + D.hatName + '</div><div class="geff">' + D.hatDesc + '</div>' +
       '<button class="shopbtn gbait" id="sjweargift">' + (p.hat === D.hat ? sjVb(D, "ing") + " いるよ" : sjVb(D, "ing") + " みる") + '</button><div class="geff">ずかんの「せんじんの 日記帳」で、' + sjVb(D, "both") + ' できるよ。（ゲームの お話）</div>';
-    const wb = $("sjweargift"); wb.disabled = p.hat === D.hat; wb.onclick = () => { p.hat = D.hat; sjSave(); renderAll(); wb.textContent = sjVb(D, "done"); wb.disabled = true; };
+    const wb = $("sjweargift"); wb.disabled = p.hat === D.hat; wb.onclick = () => { const q = players[cur] || p; q.hat = D.hat; sjSave();   /* 2026-11-28 ポップアップを 開いている あいだに 家族版の 同期で プレイヤーが 入れかわっても、いまの プレイヤーに かぶせる */ renderAll(); wb.textContent = sjVb(D, "done"); wb.disabled = true; };
     $("gok").textContent = "やったー！";
     $("gift").hidden = false; setTimeout(() => { try { $("gok").focus(); } catch (e) {} }, 50); return;
   }
@@ -7015,9 +7026,37 @@ function renderQuickBait() {
   const ab = activeBait(), ks = Object.keys(BAITS).filter(k => k === "normal" || baitLeft(k) > 0);
   el.innerHTML = '<span class="qbl">エサ</span>' + ks.map(k => '<button class="bait qb" data-qb="' + k + '" aria-pressed="' + (ab === k) + '">' + baitIcon(k, 22) + BAITS[k].name.replace(/の エサ$|エサ$/, "").trim() +
     (k === "normal" ? "" : '<span>×' + baitLeft(k) + '</span><em class="' + (baitHere(k) ? "ok" : "ng") + '">' + (baitHere(k) ? "◎" : "△") + '</em>') + '</button>').join("") +
-    (ks.length === 1 ? '<span class="qbh">とくべつな エサは「どうぐ」の つりぐやで 買えるよ</span>' : "");
+    '<button type="button" class="bait qb qbshop" id="qbshop">' + BTN_ICON.shop + 'エサを かう</button>';
   el.querySelectorAll("[data-qb]").forEach(b => b.onclick = () => pickBait(b.dataset.qb));
+  $("qbshop").onclick = goShop;
   el.insertAdjacentHTML("beforeend", lureHTML(false)); lureBind(el);
+}
+/* 2026-11-25 つりの 画面の エサの 列から、どうぐの「つりぐや」へ とぶ（つりぐやは ひらいた 形で 出す） */
+function goShop() {
+  if (typeof fighting === "function" && fighting()) return;
+  shopOpen = true; setTab("dougu"); renderTools();
+  requestAnimationFrame(() => { const t = document.querySelector("#tools .shop") || $("shopbtn"); if (t) t.scrollIntoView({ block: "center", behavior: "auto" }); });
+}
+/* 2026-11-25 キャラの となりの さお・リール・ぼうしを タップすると、その 場で もちかえられる 小さな 窓 */
+function eqOpen(part) {
+  const p = players[cur]; if (!p) return;
+  let ov = document.querySelector(".eqov"); if (!ov) { ov = document.createElement("div"); ov.className = "tkgov eqov"; document.body.appendChild(ov); }
+  const busy = kgBusy();
+  const hats = Object.keys(SJ).map(k => SJ[k]).filter(D => p.hats && p.hats[D.hat]);
+  const hatIcon = h => '<svg viewBox="' + (h === "scarf" ? "-30 -56 60 40" : "-30 -70 60 40") + '" width="34" height="24" aria-hidden="true">' + SJ_HATS[h](-50, false) + '</svg>';
+  const gear = kgEquipHTML();
+  const hatRow = '<div class="eqrow eqhat"><span class="qbl">ぼうし</span>' + (hats.length
+    ? '<button class="bait eqb" data-hat="" aria-pressed="' + !p.hat + '"' + (busy ? " disabled" : "") + '><span class="eqn">かぶらない</span></button>' + hats.map(D => '<button class="bait eqb" data-hat="' + D.hat + '" aria-pressed="' + (p.hat === D.hat) + '"' + (busy ? " disabled" : "") + '>' + (SJ_HATS[D.hat] ? hatIcon(D.hat) : "") + '<span class="eqn">' + D.hatName + '</span></button>').join("")
+    : '<span class="small">「せんじんの 日記帳」の ページを ぜんぶ 集めると、ぼうしが もらえるよ</span>') + '</div>';
+  ov.innerHTML = '<div class="in"><h3>そうびを かえる</h3>' + (busy ? '<p class="small">つりの とちゅうは かえられないよ</p>' : "") +
+    (gear || '<p class="small">さおと リールは、ずかんを ふやすと 手に 入るよ</p>') + hatRow +
+    '<div class="gact"><button type="button" data-x="1">とじる</button></div></div>';
+  const row = part === "hat" ? ov.querySelector(".eqhat") : ov.querySelectorAll(".eqrow")[part === "reel" ? 1 : 0];
+  if (row) { row.classList.add("eqfocus"); requestAnimationFrame(() => row.scrollIntoView({ block: "nearest" })); }
+  ov.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => { const [pt, k] = b.dataset.eq.split(":"); setEq(pt, k || null); renderStat(); eqOpen(part); });
+  ov.querySelectorAll("[data-hat]").forEach(b => b.onclick = () => { if (kgBusy()) return; (players[cur] || p).hat = b.dataset.hat || null; sjSave(); renderAll(); eqOpen(part); });
+  ov.querySelector("[data-x]").onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
 }
 function renderTools() {
   renderQuickBait();
@@ -7788,7 +7827,7 @@ function sjStep(p, f) {   // つりあげた 1ぴきで、日記の つぎの �
     if (c >= pg.n) {
       st.pg++; st.c = 0; st.ids = []; st.d = "";
       const sl = sjSeal(p, D, st.pg - 1);
-      out.push('<div class="unlock sju">' + SJ_FOOT("#8a5a2c") + '<span><b>' + D.name + 'の 日記の ページを 見つけた！</b><br><small>ずかんの「せんじんの 日記帳」で ' + st.pg + 'ページ目が 読めるよ' + (sl ? '<br>ページに はさまって いた「' + sl + '」の シールも もらった！' : '') + '</small></span></div>');
+      out.push('<div class="unlock sju">' + SJ_FOOT("#8a5a2c") + '<span><b>' + D.name + 'の 日記の ページを 見つけた！</b><br><small>' + (sl ? 'ページに はさまって いた「' + sl + '」の シールも もらった！<br>' : '') + 'あとで ずかんの「せんじんの 日記帳」でも 読めるよ</small><button type="button" class="sjread" data-sjread="' + k + '" data-pg="' + (st.pg - 1) + '">' + st.pg + 'ページ目を 読む</button></span></div>');   // 2026-12-05 その場で 読める
       if (st.pg >= D.pages.length) { p.hats = { ...(p.hats || {}), [D.hat]: 1 }; gift = { kind: "sjitem", k }; }
     }
   });
@@ -8196,6 +8235,7 @@ $("stage").addEventListener("pointerup", e => { if (relDown === null || e.pointe
   if (S.st === "hook" || S.st === "reel") { e.preventDefault(); act(e); } });
 $("stage").addEventListener("pointercancel", () => { relDown = null; });
 $("stage").addEventListener("contextmenu", e => e.preventDefault());
+$("ui").addEventListener("click", e => { const b = e.target.closest("[data-sjread]"); if (b) { e.stopPropagation(); sjShow(b.dataset.sjread, +b.dataset.pg); } });   // 2026-12-05 見つけた ページを その場で ひらく
 $("stage").addEventListener("click", e => { if (e.target.closest("#act") || e.target.closest(".reveal")) return; if (S.st === "idle" || S.st === "lost") act(); });
 document.addEventListener("keydown", e => { if (e.code === "Space" && e.target === document.body && !$("game").hidden) { e.preventDefault(); act(e); } });
 
@@ -9288,7 +9328,7 @@ function umiToggle(id) { const p = players[cur]; if (!p) return; let s2 = umiSel
 function umiTtlBtn() {   // 2026-11-02 タイトル画面で およがせる
   const b = $("uttl"), p = players[cur]; if (!b || !p) return; const on = !!p.umiTitle;
   b.setAttribute("aria-pressed", on); b.textContent = on ? "★ タイトルで およいでいるよ（タイトルに もどると 見られる）" : "タイトルで およがせる";
-  b.onclick = () => { p.umiTitle = on ? 0 : 1; p.at = Date.now(); pushPlayer(cur, x => ({ umiTitle: x.umiTitle || 0, at: x.at })); umiTtlBtn(); };
+  b.onclick = () => { const q = players[cur] || p; q.umiTitle = on ? 0 : 1; q.at = Date.now(); pushPlayer(cur, x => ({ umiTitle: x.umiTitle || 0, at: x.at })); umiTtlBtn(); };
 }
 function umiSelGrid() {
   const p = players[cur], sel = umiSel(p); umiTtlBtn();
@@ -9430,7 +9470,7 @@ function renderStat() {
       (stTab === "all" ? '<div class="stks"><small>つった 数</small><span>' + tot + ' ひき</span></div><div class="stks"><small>つった 王</small><span>' + KINGS.filter(k => (p.kings || {})[k.id]).length + ' / ' + KINGS.length + '</span></div>'
         : nAt ? '<div class="stks"><small>つった 数（' + nAt + 'から）</small><span>' + dayN + ' ひき</span></div>' : '<div class="stnote">つった 数は、つぎに つった ときから かぞえるよ</div>') +
       '<div class="strr">' + rr.map(x => '<div><em>' + "★".repeat(x.r) + '</em><div class="stbar"><i style="width:' + pct(x.n, x.t) + '%"></i></div><span>' + x.n + '/' + x.t + '</span></div>').join("") + '</div></div></div>' +
-      '<div class="stbt"><div class="steq"><div>' + still(rIc) + '<span>' + esc(short(rd.name, "さお")) + '</span><small>' + (rd.net ? "あみ" : "さお") + '</small></div><div>' + still(lIc0) + '<span>' + esc(short(rl.name, "リール")) + '</span><small>リール</small></div><div>' + hatIc + '<span>' + (hatNm ? esc(short(hatNm, "ぼうし")) : "なし") + '</span><small>ぼうし</small></div></div>' +
+      '<div class="stbt"><div class="steq"><div data-st="eq:rod" role="button" tabindex="0" aria-label="さおを かえる">' + still(rIc) + '<span>' + esc(short(rd.name, "さお")) + '</span><small>' + (rd.net ? "あみ" : "さお") + '</small></div><div data-st="eq:reel" role="button" tabindex="0" aria-label="リールを かえる">' + still(lIc0) + '<span>' + esc(short(rl.name, "リール")) + '</span><small>リール</small></div><div data-st="eq:hat" role="button" tabindex="0" aria-label="ぼうしを かえる">' + hatIc + '<span>' + (hatNm ? esc(short(hatNm, "ぼうし")) : "なし") + '</span><small>ぼうし</small></div></div>' +
       '<div class="stset"><button data-st="snd" class="' + (SFX.on ? "" : "off") + '" aria-pressed="' + SFX.on + '" aria-label="こうかおん">' + ST_ICON.snd + '</button><button data-st="bgm" class="' + (BGM.on ? "" : "off") + '" aria-pressed="' + BGM.on + '" aria-label="きょく">' + ST_ICON.bgm + '</button>' +
       '<button data-st="rel" class="rel" aria-pressed="' + !!p.rel + '" aria-label="はんてい：' + (p.rel ? "ゆびを はなした とき" : "さわった とき") + '（タップで かわる）">' + (p.rel ? ST_ICON.tapUp : ST_ICON.tapDn) + '</button>' +
       '<button data-st="lite" class="' + (lite ? "" : "off") + '" aria-pressed="' + lite + '" aria-label="かるい ひょうじ">' + ST_ICON.lite + '</button><button data-st="thm" class="thm" aria-label="はいけい：' + ST_THEME_NM[th] + '（タップで かわる）"><i style="width:20px;height:20px;border-radius:50%;display:block;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #d8c8a0;background:' + ST_THEME_BG[th] + '"></i></button>' +
@@ -9465,7 +9505,8 @@ document.addEventListener("pointerdown", e => { const t = $("reltip"); if (t && 
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("#stp [data-st]"); if (!b) return; const a = b.dataset.st;
   if (a === "sw") { $("pchip").click(); return; }
-  if (a === "help") { showGifts([{ kind: "guide", why: 0, page: 0 }]); return; }   // 2026-11-04 ガイドは パネルの「？」から
+  if (a === "help") { showGifts([{ kind: "guide", why: 0, page: 0 }]); return; }
+  if (a.startsWith("eq:")) { eqOpen(a.slice(3)); return; }   // 2026-11-25 そうびを その 場で かえる   // 2026-11-04 ガイドは パネルの「？」から
   if (a.startsWith("tab:")) { stTab = a.slice(4); renderStat(); return; }
   if (a === "snd") { $("sndbtn").click(); renderStat(); return; }
   if (a === "bgm") { $("bgmbtn").click(); renderStat(); return; }
@@ -9861,21 +9902,26 @@ function tkRenderClosed() { const p = tkMe(); if (!p) return; const n = p.sealBo
   const last = p.sealBook.flat().slice(-1)[0], cv = p.sealCover && p.seals[p.sealCover] ? p.sealCover : (last ? last.k : ""), w = $("tkclosed").querySelector(".win"); w.innerHTML = ""; if (cv) w.appendChild(tkSeal(cv));
   const nm = $("tkclosed").querySelector(".nm"); nm.textContent = (p.name || "うみ") + "の シール帳"; nm.style.fontSize = (p.name || "").length > 5 ? "17px" : "";
   $("tkclosed").querySelector(".cnt").textContent = n ? "シール " + n + "まい" + (n >= 20 ? "　ぱんぱん！" : "") : "まだ からっぽ"; }
-function tkLeft(p) { const used = {}; p.sealBook.flat().forEach(o => { used[o.k] = (used[o.k] || 0) + 1; }); return Object.entries(p.seals).map(([k, n]) => [k, n - (used[k] || 0)]).filter(([k, n]) => n > 0 && tkImg(k)); }
+function tkLeft(p, keep) { const used = {}; p.sealBook.flat().forEach(o => { used[o.k] = (used[o.k] || 0) + 1; }); return Object.entries(p.seals).map(([k, n]) => [k, n - (used[k] || 0)]).filter(([k, n]) => (keep ? n + (used[k] || 0) > 0 : n > 0) && tkImg(k)); }   // keep：ぜんぶ はった シールも 場所を のこす（2026-12-05）
 /* もっている シール（トレイ）：タップで はる／上の シール帳まで ひっぱって はる */
 let tkFlt = "all";
-const tkCat = k => k.startsWith("av_") || k.startsWith("ah_") ? "av" : k.startsWith("ob_") ? "ob" : "fish";
-function tkRenderTray(pop) { const p = tkMe(), t = $("tktray"); if (!p) return; t.innerHTML = ""; const all = tkLeft(p);
-  const C = [["all", "ぜんぶ"], ["fish", "魚"], ["av", "なかま"], ["ob", "けしき"], ["big", "ドデカ"]], cnt = f => all.filter(([k]) => f === "all" || (f === "big" ? k.endsWith("|big") : tkCat(k) === f)).reduce((a, [, n]) => a + n, 0);
+const tkCat = k => k.startsWith("av_") || k.startsWith("ah_") ? "av" : k.startsWith("ob_") || k.startsWith("xm_") ? "ob" : "fish";   // 2026-12-01 クリスマスの シールは「けしき」に（魚に まざって 見つけにくかった）
+function tkRenderTray(pop) { const p = tkMe(), t = $("tktray"); if (!p) return; t.innerHTML = ""; const all = tkLeft(p, 1);
+  const C = [["all", "ぜんぶ"], ["fish", "魚"], ["av", "なかま"], ["ob", "けしき"], ["big", "ドデカ"]], cnt = f => all.filter(([k]) => f === "all" || (f === "big" ? k.endsWith("|big") : tkCat(k) === f)).reduce((a, [, n]) => a + Math.max(0, n), 0);
   $("tkf").innerHTML = C.map(([f, l]) => '<button type="button" data-f="' + f + '" aria-pressed="' + (f === tkFlt) + '">' + l + "<b>" + cnt(f) + "</b></button>").join("");
   $("tkf").querySelectorAll("button").forEach(b => b.onclick = () => { tkFlt = b.dataset.f; tkRenderTray(); });
   const ord = { fish: 0, av: 1, ob: 2 }, left = all.filter(([k]) => tkFlt === "all" || (tkFlt === "big" ? k.endsWith("|big") : tkCat(k) === tkFlt))
     .sort((a, b) => ord[tkCat(a[0])] - ord[tkCat(b[0])] || TK_RANK[b[0].split("|")[1]] - TK_RANK[a[0].split("|")[1]] || tkCN(a[0].split("|")[0]).localeCompare(tkCN(b[0].split("|")[0]), "ja"));
   if (!left.length) { t.innerHTML = '<span class="emp">' + (all.length ? "この なかまの シールは いま ないよ" : "ぜんぶ はったよ。シールを シール帳の そとへ ひっぱると ここに もどせるよ") + "</span>"; return; }
-  left.forEach(([k, n]) => { const c = document.createElement("div"); c.className = "tc" + (k === pop ? " back" : ""); c.dataset.k = k; c.appendChild(tkSeal(k)); c.insertAdjacentHTML("beforeend", '<i class="rk gst s' + TK_RANK[k.split("|")[1]] + '">' + tkStars(k) + "</i>" + (k.endsWith("|big") ? '<i class="dk">ドデカ</i>' : "")); if (n > 1) c.insertAdjacentHTML("beforeend", "<b>×" + n + "</b>"); tkTrayDrag(c, k); t.appendChild(c); });
+  left.forEach(([k, n]) => { const c = document.createElement("div"); c.className = "tc" + (k === pop ? " back" : "") + (n > 0 ? "" : " used"); c.dataset.k = k; c.appendChild(tkSeal(k)); c.insertAdjacentHTML("beforeend", '<i class="rk gst s' + TK_RANK[k.split("|")[1]] + '">' + tkStars(k) + "</i>" + (k.endsWith("|big") ? '<i class="dk">ドデカ</i>' : "")); c.insertAdjacentHTML("beforeend", "<b>" + (n > 1 ? "×" + n : n ? "" : "はった") + "</b>"); tkTrayDrag(c, k); t.appendChild(c); });
   if (pop) { const b = t.querySelector(".back"); if (b) b.scrollIntoView({ block: "nearest", inline: "center" }); } }
+/* 2026-12-05 はる／はがす ときは、その 1まいの 数だけ 書きかえる（ならびは 動かさない・ぜんぶ 作りなおさない） */
+function tkTrayOne(k, pop) { const p = tkMe(), t = $("tktray"); if (!p) return; const c = [...t.querySelectorAll(".tc")].find(e => e.dataset.k === k); if (!c) return tkRenderTray(pop);
+  const all = tkLeft(p, 1), n = (all.find(([x]) => x === k) || [k, 0])[1]; c.classList.toggle("used", n <= 0); c.querySelector("b").textContent = n > 1 ? "×" + n : n ? "" : "はった";
+  $("tkf").querySelectorAll("button").forEach(b => { const f = b.dataset.f; b.querySelector("b").textContent = all.filter(([x]) => f === "all" || (f === "big" ? x.endsWith("|big") : tkCat(x) === f)).reduce((a, [, m]) => a + Math.max(0, m), 0); });
+  if (pop) { c.classList.remove("back"); void c.offsetWidth; c.classList.add("back"); c.scrollIntoView({ block: "nearest", inline: "center" }); } }
 function tkTrayDrag(c, k) { let st = null, gh = null;
-  c.onpointerdown = ev => { st = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }; };
+  c.onpointerdown = ev => { if (c.classList.contains("used")) return; st = { x: ev.clientX, y: ev.clientY, id: ev.pointerId }; };
   c.onpointermove = ev => { if (!st) return; const dy = ev.clientY - st.y, dx = ev.clientX - st.x;
     if (!gh) { if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx)) return; c.setPointerCapture(st.id); gh = tkSeal(k); gh.className += " tkghost"; document.body.appendChild(gh); c.classList.add("lift"); }
     gh.style.left = ev.clientX + "px"; gh.style.top = ev.clientY + "px"; gh.classList.toggle("ok", tkOverBook(ev.clientX, ev.clientY)); };
@@ -9942,14 +9988,14 @@ function tkPeel(me) { me = me || tkSel; const p = tkMe(); if (!p || !me) return;
   if (tkSel === me) tkSelect(null); const a = me.e.getBoundingClientRect(), tr = $("tktray").getBoundingClientRect(), fl = tkSeal(me.o.k);
   fl.className += " tkfly"; fl.style.cssText = "left:" + a.left + "px;top:" + a.top + "px;width:" + a.width + "px;height:" + a.height + "px;transform:rotate(" + me.o.r + "deg)"; document.body.appendChild(fl); me.e.remove();
   requestAnimationFrame(() => requestAnimationFrame(() => { fl.style.left = (tr.left + 12) + "px"; fl.style.top = (tr.top + 8) + "px"; fl.style.width = fl.style.height = "70px"; fl.style.transform = "rotate(0deg)"; }));
-  setTimeout(() => { fl.remove(); tkRenderTray(me.o.k); }, 480); tkSave(); tkRenderClosed(); }
+  setTimeout(() => { fl.remove(); tkTrayOne(me.o.k, 1); }, 480); tkSave(); tkRenderClosed(); }
 function tkRenderPage() { const p = tkMe(); if (!p) return; tkSheetInit(); const S = $("tksheet"); S.innerHTML = '<span class="pg">' + (tkCur + 1) + " / " + TK_PAGES + "</span>"; tkSelect(null); p.sealBook[tkCur].forEach(tkAddEl); $("tkpv").disabled = tkCur === 0; $("tknx").disabled = tkCur === TK_PAGES - 1; }
 function tkOpenBook() { const C = $("tkclosed"); C.classList.add("pop"); setTimeout(() => { $("tkbw").classList.add("isopen"); $("tknav").hidden = false; C.classList.remove("pop"); tkRenderPage(); const S = $("tksheet"); S.classList.remove("flipb"); void S.offsetWidth; S.classList.add("flipb"); }, 420); }
 function tkCloseBook() { tkSelect(null); $("tkbw").classList.remove("isopen"); $("tknav").hidden = true; tkRenderClosed(); }
 function tkTurn(dir) { const n = tkCur + dir, S = $("tksheet"); if (n < 0 || n >= TK_PAGES) return; S.classList.remove("flip", "flipb"); void S.offsetWidth; S.classList.add("flip"); setTimeout(() => { tkCur = n; tkRenderPage(); S.classList.remove("flip"); void S.offsetWidth; S.classList.add("flipb"); }, 430); }
 function tkStick(k, cx, cy) { const p = tkMe(); if (!p) return; const go = () => { const w = 19 + Math.random() * 2, S = $("tksheet").getBoundingClientRect(); let x = 8 + Math.random() * 52, y = 6 + Math.random() * 62;
     if (cx != null && S.width) { x = Math.max(-5, Math.min(80, (cx - S.left) / S.width * 100 - w / 2)); y = Math.max(-5, Math.min(80, (cy - S.top) / S.height * 100 - w * .37)); }
-    const o = { id: tkUid(), k, w, x, y, r: Math.round(Math.random() * 24 - 12) }; p.sealBook[tkCur].push(o); const m = tkAddEl(o); tkShine(m.d); tkSave(); tkRenderTray(); tkRenderClosed(); };
+    const o = { id: tkUid(), k, w, x, y, r: Math.round(Math.random() * 24 - 12) }; p.sealBook[tkCur].push(o); const m = tkAddEl(o); tkShine(m.d); tkSave(); tkTrayOne(k); tkRenderClosed(); };
   if (!$("tkbw").classList.contains("isopen")) { tkOpenBook(); setTimeout(go, 520); } else go(); }
 let tkLuNew = [];
 function tkToast() { const t = document.createElement("div"); t.className = "tktoast"; t.innerHTML = (tkLuNew.length ? '虹の 箱に ' + tkLuNew.map(k => LURES[k].name).join("・") + 'も 入って いた！「どうぐ」で つかえるよ。' : '') + 'シールは「ずかん」の シール帳に 入ったよ <button type="button">見に 行く</button>'; tkLuNew = []; t.querySelector("button").onclick = () => { t.remove(); zSw("seal"); setTab("zukan"); }; document.body.appendChild(t); setTimeout(() => t.remove(), 6000); }
@@ -9971,8 +10017,8 @@ $("tkcvb").onclick = e => { e.stopPropagation(); const p = tkMe(); if (!p) retur
   const ord = { fish: 0, av: 1, ob: 2 }; ks.sort((a, b) => ord[tkCat(a)] - ord[tkCat(b)] || TK_RANK[b.split("|")[1]] - TK_RANK[a.split("|")[1]] || tkCN(a.split("|")[0]).localeCompare(tkCN(b.split("|")[0]), "ja"));
   const ov = document.createElement("div"); ov.className = "tkpick"; ov.innerHTML = '<div class="tkpk"><b>表紙に する シールを えらんでね</b><div class="tkpg"></div><button type="button" class="tkpx">さいごに はった シールに する</button><button type="button" class="tkpc">やめる</button></div>';
   const g = ov.querySelector(".tkpg"); if (!ks.length) g.innerHTML = '<span class="emp">まだ シールが ないよ。しんでんで さがそう！</span>';
-  ks.forEach(k => { const c = document.createElement("button"); c.type = "button"; c.className = "tc" + (k === p.sealCover ? " on" : ""); c.appendChild(tkSeal(k)); c.onclick = () => { p.sealCover = k; tkSave(); ov.remove(); tkRenderClosed(); }; g.appendChild(c); });
-  ov.querySelector(".tkpx").onclick = () => { p.sealCover = ""; tkSave(); ov.remove(); tkRenderClosed(); };
+  ks.forEach(k => { const c = document.createElement("button"); c.type = "button"; c.className = "tc" + (k === p.sealCover ? " on" : ""); c.appendChild(tkSeal(k)); c.onclick = () => { (players[cur] || p).sealCover = k; tkSave(); ov.remove(); tkRenderClosed(); }; g.appendChild(c); });
+  ov.querySelector(".tkpx").onclick = () => { (players[cur] || p).sealCover = ""; tkSave(); ov.remove(); tkRenderClosed(); };
   ov.querySelector(".tkpc").onclick = () => ov.remove(); ov.onclick = ev => { if (ev.target === ov) ov.remove(); }; document.body.appendChild(ov); }; $("tkcl").onclick = tkCloseBook; $("tkpv").onclick = () => tkTurn(-1); $("tknx").onclick = () => tkTurn(1);
 /* 画面の きりかえタブ：タブごとに スクロール位置を おぼえる。つっている 最中は つり画面に いる */
 const tabY = {};
