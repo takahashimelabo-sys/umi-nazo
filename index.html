@@ -2938,6 +2938,9 @@ const SEA_ART = {
       hetero: "M" + (x0 + 6) + " " + (cy - ph) + " L" + (x0 - 46) + " " + (cy - th * 1.1) + " Q" + (x0 - 30) + " " + (cy - th * .2) + " " + (x0 - 22) + " " + (cy + th * .1) + " L" + (x0 - 30) + " " + (cy + th * .6) + " L" + (x0 + 6) + " " + (cy + ph) + "Z"   // 2026-11-21 上が 長い（ヘラチョウザメ）
     };
     o += '<path d="' + tails[a.tail || "fork"] + '" fill="' + tc + '" opacity="' + (sil ? 1 : .95) + '"/>';
+    /* 2026-12-05 サンピアザ水族館の 魚：tailMid＝おびれの まん中が つき出る（コンゴテトラ）、tailRummy＝おびれの 白黒の しま（レッドノーズテトラ） */
+    if (a.tailMid) o += '<path d="M' + (x0 - 14) + ' ' + (cy - 5) + ' Q' + (x0 - 24 - a.tailMid * .6) + ' ' + (cy - 3) + ' ' + (x0 - 22 - a.tailMid) + ' ' + cy + ' Q' + (x0 - 24 - a.tailMid * .6) + ' ' + (cy + 3) + ' ' + (x0 - 14) + ' ' + (cy + 5) + 'Z" fill="' + tc + '" opacity=".9"/>';
+    if (a.tailRummy && !sil) o += '<path d="M' + (x0 + 2) + ' ' + cy + ' L' + (x0 - 24) + ' ' + cy + '" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/><path d="M' + (x0 - 2) + ' ' + (cy - ph * .6) + ' L' + (x0 - 34) + ' ' + (cy - th * .72) + ' M' + (x0 - 2) + ' ' + (cy + ph * .6) + ' L' + (x0 - 34) + ' ' + (cy + th * .72) + '" stroke="#1a1a1a" stroke-width="4.5" stroke-linecap="round"/>';
     if (a.tailStripe && !sil) o += '<path d="M' + (x0 + 4) + ' ' + (cy + 3) + ' L' + (x0 - 38) + ' ' + (cy + th * .9) + '" stroke="#1a1a1a" stroke-width="5"/>';
     // dorsal / anal fins
     const finBand = (t0, t1, h, up, spiny) => {
@@ -2945,22 +2948,23 @@ const SEA_ART = {
       for (let i = 0; i <= n; i++) { const t = t0 + (t1 - t0) * i / n, env = Math.sin(Math.PI * Math.min(1, (i / n) * 1.15)) * .7 + .3, hh = h * env * (spiny && i % 2 ? .7 : 1); d += " L" + f(X(t)) + " " + f(up ? yT(t) - hh : yB(t) + hh); }
       return d + " L" + f(X(t1)) + " " + f(up ? yT(t1) + 3 : yB(t1) - 3) + "Z";
     };
-    if (a.d) o += '<path d="' + finBand(a.d[0], a.d[1], a.d[2], true, a.d[3]) + '" fill="' + fin + '" opacity=".95"/>';
+    if (a.d && a.dEdge) o += '<path d="' + finBand(a.d[0], a.d[1], a.d[2] + 3, true, a.d[3]) + '" fill="' + K(a.dEdge) + '"/>';   // 2026-12-05 背びれの 黒い ふち
+    if (a.d) o += '<path d="' + finBand(a.d[0], a.d[1], a.dEdge ? a.d[2] * .62 : a.d[2], true, a.d[3]) + '" fill="' + fin + '" opacity=".95"/>';
     if (a.d2) o += '<path d="' + finBand(a.d2[0], a.d2[1], a.d2[2], true, 0) + '" fill="' + fin + '" opacity=".95"/>';
-    if (a.an) o += '<path d="' + finBand(a.an[0], a.an[1], a.an[2], false, 0) + '" fill="' + fin + '" opacity=".95"/>';
+    if (a.an) o += '<path d="' + finBand(a.an[0], a.an[1], a.an[2], false, 0) + '" fill="' + (a.anCol ? K(a.anCol) : fin) + '" opacity=".95"/>';
     if (a.adipose) o += '<ellipse cx="' + f(X(.14)) + '" cy="' + f(yT(.14) - 3) + '" rx="5" ry="4" fill="' + fin + '"/>';
     if (a.finlets) for (let i = 0; i < 5; i++) { const t = .05 + i * .035; o += '<path d="M' + f(X(t)) + ' ' + f(yT(t)) + ' l-4 -5 l-2 5Z M' + f(X(t)) + ' ' + f(yB(t)) + ' l-4 5 l-2 -5Z" fill="' + K(a.finCol || "#ffd25e") + '"/>'; }
     if (a.filament) o += '<path d="M' + f(X(a.filament)) + ' ' + f(yT(a.filament)) + ' Q' + f(X(a.filament) - 20) + ' ' + f(yT(a.filament) - (a.filLen || 30)) + ' ' + f(X(a.filament) - (a.filLen || 30)) + ' ' + f(yT(a.filament) - (a.filLen || 30) * .6) + '" stroke="' + fin + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
     if (a.longVentral) o += '<path d="M' + f(X(.62)) + ' ' + f(yB(.62)) + ' Q' + f(X(.55)) + ' ' + f(yB(.6) + 40) + ' ' + f(X(.45)) + ' ' + f(yB(.6) + 62) + '" stroke="' + fin + '" stroke-width="2" fill="none"/>';
     // body
-    o += '<path d="' + body + '" fill="' + bot + '"/>';
+    o += '<path d="' + body + '" fill="' + bot + '"' + (a.glass && !sil ? ' fill-opacity=".38" stroke="' + shade(a.top, .3) + '" stroke-width="1" stroke-opacity=".7"' : '') + '/>';   // glass＝体が すきとおる（2026-12-05）
       /* 2026-11-11 写真・事典で たしかめた 目じるし（hornBig＝テングハギの 太い 角、whip＝ギンザメの 糸の ような しっぽ） */
       if (a.hornBig) o += '<path d="M' + f(X(.88)) + ' ' + f(yT(.88) + 10) + ' Q' + f(X(.96)) + ' ' + f(yT(.96) - 2) + ' ' + f(X(.99) + a.hornBig) + ' ' + f(yT(.97) - 2) + ' Q' + f(X(.98)) + ' ' + f(yT(.97) + 8) + ' ' + f(X(.95)) + ' ' + f(yT(.95) + 14) + 'Z" fill="' + top + '"/>';
       if (a.whip) o += '<path d="M' + f(X(0) - 30) + ' ' + f(cy - 2.5) + ' Q' + f(X(0) - 30 - a.whip * .5) + ' ' + f(cy - 1) + ' ' + f(X(0) - 30 - a.whip) + ' ' + f(cy + 6) + ' Q' + f(X(0) - 30 - a.whip * .5) + ' ' + f(cy + 2) + ' ' + f(X(0) - 30) + ' ' + f(cy + 2.5) + 'Z" fill="' + fin + '"/>';
     if (sil) { if (a.horn) o += '<path d="M' + f(X(.9)) + ' ' + f(yT(.9)) + ' L' + f(X(.99) + 10) + ' ' + f(yT(.9) - 10) + ' L' + f(X(.86)) + ' ' + f(yT(.86) + 4) + 'Z" fill="' + top + '"/>'; return o; }
     o += '<g clip-path="url(#' + id + 'c)">';
     let cs = []; for (let i = 0; i <= 60; i++) cs.push(f(X(i / 60)) + " " + f(yT(i / 60) - 2)); for (let i = 60; i >= 0; i--) cs.push(f(X(i / 60)) + " " + f(cy + half(i / 60) * .1));
-    o += '<path d="M' + cs.join(" L") + 'Z" fill="' + top + '" opacity=".95"/>';
+    o += '<path d="M' + cs.join(" L") + 'Z" fill="' + top + '" opacity="' + (a.glass ? .3 : .95) + '"/>';
     const P = (t, y) => [X(t), cy + y * half(t)];
     (a.pat || []).forEach(p => {
       if (p.k === "bars") (p.at || []).forEach(t => o += '<rect x="' + f(X(t) - p.w * L / 2) + '" y="0" width="' + f(p.w * L) + '" height="' + (p.down != null ? cy + p.down : 150) + '" fill="' + p.col + '" opacity=".9"/>');
@@ -2983,6 +2987,7 @@ const SEA_ART = {
       if (p.k === "lateral") { let d = ""; for (let i = 0; i <= 20; i++) { const t = .05 + .8 * i / 20, q = P(t, -.3); d += (i ? " L" : "M") + f(q[0]) + " " + f(q[1]); } o += '<path d="' + d + '" stroke="#2a3a46" stroke-width="1.2" fill="none" opacity=".6"/>'; }
       if (p.k === "blotch") for (let i = 0; i < 8; i++) { const q = P(.12 + i * .1, -.4 + (i % 3) * .35); o += '<ellipse cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" rx="10" ry="7" fill="' + p.col + '" opacity=".55"/>'; }
       if (p.k === "diag") for (let i = 0; i < 7; i++) o += '<path d="M' + f(X(.1 + i * .12)) + ' 0 L' + f(X(.1 + i * .12) - 30) + ' 150" stroke="' + p.col + '" stroke-width="6" opacity=".5"/>';
+      if (p.k === "bones") { o += '<path d="M' + f(X(.04)) + ' ' + f(cy - 2) + ' L' + f(X(.76)) + ' ' + f(cy - 4) + '" stroke="' + p.col + '" stroke-width="2.2" stroke-linecap="round"/>'; for (let t = .07; t < .74; t += .035) o += '<path d="M' + f(X(t) + 5) + ' ' + f(yT(t) + 2) + ' L' + f(X(t)) + ' ' + f(cy - 3) + ' L' + f(X(t) + 5) + ' ' + f(yB(t) - 2) + '" stroke="' + p.col + '" stroke-width=".9" fill="none" opacity=".75"/>'; }   // 2026-12-05 すけて 見える ほね
       if (p.k === "redrear") o += '<rect x="0" y="0" width="' + f(X(.32)) + '" height="150" fill="#b8402c" opacity=".7"/>';
       if (p.k === "scale") for (let r = 0; r < 4; r++) for (let i = 0; i < 16; i++) { const q = P(.1 + i * .05, -.75 + r * .45); o += '<path d="M' + f(q[0] + 4) + ' ' + f(q[1] - 5) + ' Q' + f(q[0] - 3) + ' ' + f(q[1]) + ' ' + f(q[0] + 4) + ' ' + f(q[1] + 5) + '" stroke="#ffffff" stroke-width=".8" fill="none" opacity=".4"/>'; }
       if (p.k === "bluelines") for (let i = 0; i < 26; i++) { const q = P(.08 + (i * .137) % .84, -.8 + 1.6 * ((i * .391) % 1)); o += '<path d="M' + f(q[0]) + ' ' + f(q[1]) + ' l8 1" stroke="#3f8fe0" stroke-width="1.8" stroke-linecap="round"/><circle cx="' + f(q[0] + 12) + '" cy="' + f(q[1] - 3) + '" r="1.2" fill="#1a1a1a"/>'; }
@@ -3019,13 +3024,15 @@ const SEA_ART = {
     if (a.lure) { const lx = X(.9), ly = yT(.9); o += '<path d="M' + f(lx) + ' ' + f(ly) + ' Q' + f(lx + 6) + ' ' + f(ly - 34) + ' ' + f(lx + 30) + ' ' + f(ly - 26) + '" stroke="' + shade(a.top, .2) + '" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="' + f(lx + 31) + '" cy="' + f(ly - 25) + '" r="9" fill="' + a.lure + '" opacity=".35"/><circle cx="' + f(lx + 31) + '" cy="' + f(ly - 25) + '" r="4.5" fill="' + a.lure + '"/>'; }
     if (a.dome) o += '<ellipse cx="' + f(X(.86)) + '" cy="' + f(yT(.86) - 2) + '" rx="26" ry="18" fill="#e8f6ff" opacity=".35" stroke="#ffffff" stroke-width="1.2"/>';
     const ex = X(a.mouth === "snout" ? .86 : .88), ey = cy - half(.88) * .3, er = a.eye || 4;
-    o += '<circle cx="' + f(ex) + '" cy="' + f(ey) + '" r="' + (er + 1.2) + '" fill="' + (a.eyeCol || "#f2f2ea") + '"/><circle cx="' + f(ex) + '" cy="' + f(ey) + '" r="' + er * .7 + '" fill="#0b0f12"/><circle cx="' + f(ex + er * .3) + '" cy="' + f(ey - er * .3) + '" r="' + Math.max(.8, er * .22) + '" fill="#fff"/>';
+    if (a.blind) o += '<ellipse cx="' + f(ex) + '" cy="' + f(ey) + '" rx="' + (er * .8) + '" ry="' + (er * .55) + '" fill="' + shade(a.top, -.08) + '" opacity=".7"/>';   // 2026-12-05 目が ない（ひふで おおわれた あと）
+    else o += '<circle cx="' + f(ex) + '" cy="' + f(ey) + '" r="' + (er + 1.2) + '" fill="' + (a.eyeCol || "#f2f2ea") + '"/><circle cx="' + f(ex) + '" cy="' + f(ey) + '" r="' + er * .7 + '" fill="#0b0f12"/><circle cx="' + f(ex + er * .3) + '" cy="' + f(ey - er * .3) + '" r="' + Math.max(.8, er * .22) + '" fill="#fff"/>';
     const mx = a.snout === "beak" ? X(1) + (a.snoutLen || 18) : X(1);
     if (a.mouth === "big") o += '<path d="M' + f(mx - 2) + ' ' + f(cy + 2) + ' L' + f(X(.86)) + ' ' + f(cy + half(.86) * .3) + '" stroke="' + shade(a.top, -.55) + '" stroke-width="2.5" stroke-linecap="round"/>';
     else if (a.mouth === "up") o += '<path d="M' + f(mx - 1) + ' ' + f(cy - 2) + ' L' + f(X(.9)) + ' ' + f(cy + half(.9) * .25) + '" stroke="' + shade(a.top, -.55) + '" stroke-width="2.2" stroke-linecap="round"/>';
     else if (a.mouth === "teeth") { o += '<path d="M' + f(mx - 2) + ' ' + f(cy + 3) + ' L' + f(X(.9)) + ' ' + f(cy + 6) + '" stroke="#2a1a1a" stroke-width="3"/>'; for (let i = 0; i < 4; i++) o += '<path d="M' + f(mx - 4 - i * 4) + ' ' + f(cy + 2) + ' l1.6 3.4 l1.6 -3.4Z" fill="#fff"/>'; }
     else o += '<path d="M' + f(mx - 1) + ' ' + f(cy + 1) + ' l-5 2" stroke="' + shade(a.top, -.55) + '" stroke-width="2" stroke-linecap="round"/>';
     if (a.barbels) o += '<path d="M' + f(X(.97)) + ' ' + f(yB(.97)) + ' q-4 14 -12 18 M' + f(X(.96)) + ' ' + f(yB(.96)) + ' q-2 14 -8 20" stroke="' + shade(a.top, .3) + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    if (a.longBarbels && !sil) o += '<path d="M' + f(mx - 4) + ' ' + f(cy + 1) + ' Q' + f(mx + a.longBarbels * .5) + ' ' + f(cy - 4) + ' ' + f(mx + a.longBarbels) + ' ' + f(cy - 14) + ' M' + f(mx - 4) + ' ' + f(cy + 2) + ' Q' + f(mx + a.longBarbels * .5) + ' ' + f(cy + 2) + ' ' + f(mx + a.longBarbels * .95) + ' ' + f(cy - 4) + '" stroke="' + shade(a.top, .35) + '" stroke-width="1.4" fill="none" stroke-linecap="round"/>';   // 2026-12-05 前に のびる 長い 2本の ひげ
     if (a.chinBarbels) o += '<path d="M' + f(mx - 3) + ' ' + f(cy + 2) + ' l14 -6 M' + f(mx - 5) + ' ' + f(cy + 4) + ' l14 -4" stroke="' + shade(a.top, -.2) + '" stroke-width="2" stroke-linecap="round"/>';
     return o;
   },
@@ -4840,6 +4847,23 @@ SHARKS.push(
     { f: "anomalocaris" })
 );
 
+SHARKS.push(...[
+  // 2026-12-05 サンピアザ水族館で 見つけた 魚（写真と 英語版・日本語版ウィキペディアで たしかめた）
+  K_("glasscat", "グラスキャットフィッシュ", "fish", 8, 2, "タイの 川", "小さな 虫、プランクトン", "長い あいだ、にた べつの 種類と まちがえられて いて、2013年に やっと 本当の 名前が きまった", "体が すきとおって、中の ほねが 見える ナマズの なかま。2本の 長い ひげで えさを さがす。",
+    { f: "fish", top: "#b8c4cc", bot: "#d8e2e8", fin: "#e8eef2", h: .16, tm: .75, snout: "round", tail: "fork", an: [.02, .62, 7], eye: 4.5, mouth: "small", glass: true, longBarbels: 32, pat: [{ k: "bones", col: "#7a8a96" }, { k: "front", t: .78, col: "#9aa6ae" }, { k: "spot1", t: .74, y: .25, r: 6, col: "#6a6070" }] }),
+  K_("blindcave", "ブラインドケーブフィッシュ", "fish", 12, 2, "メキシコの 地下の どうくつ", "虫、小さな 生きもの", "目は ないが、体の 横に ある 水の ゆれを 感じる 器官（きかん）で、かべや 石に ぶつからずに 泳ぐ", "同じ 種類でも、川に すむ ものには 目が ある。まっくらな どうくつで くらす うちに 目が なくなった。",
+    { f: "fish", top: "#f2d8d4", bot: "#fbeeea", fin: "#f6e4e0", h: .21, snout: "round", tail: "fork", d: [.42, .56, 12], an: [.12, .36, 9], eye: 4.5, mouth: "small", blind: true, adipose: true, pat: [{ k: "spot1", t: .8, y: .3, r: 9, col: "#e86a6a" }, { k: "glitter" }] }),
+  K_("clownloach", "クラウンローチ", "fish", 30, 2, "インドネシアの スマトラ島・ボルネオ島の 川", "虫、エビの なかま、水草", "横に なったり、さかさまに なったりして 休む ことが あり、死んだ ふりに 見える ことも ある", "オレンジ色に 黒い 太い しまが 3本の ドジョウの なかま。長生きで、30年 生きた 記録も ある。",
+    { f: "fish", top: "#f0a020", bot: "#f6c050", fin: "#e8402a", tailCol: "#e8402a", h: .3, tm: .5, snout: "pointed", tail: "fork", d: [.42, .6, 14], an: [.14, .3, 9], eye: 4.5, mouth: "small", barbels: true, pat: [{ k: "bars", at: [.82, .52, .2], w: .11, col: "#1e1a18" }] }),
+  K_("yellowlab", "ラビドクロミス・カエルレウス", "fish", 10, 2, "アフリカの マラウイ湖", "小さな 虫、エビの なかま", "お母さんが 卵を 口の 中で そだて、子どもが 生まれた あとも 口に 入れて 守る", "黄色い 体と、黒い ふちどりの 背びれが 目じるしの シクリッドの なかま。",
+    { f: "fish", top: "#f6c818", bot: "#fde060", fin: "#f6c818", h: .27, snout: "blunt", tail: "trunc", d: [.12, .78, 13, 1], dEdge: "#1e1e1e", an: [.14, .38, 11], anCol: "#2a2a2a", eye: 5, eyeCol: "#fff4c0", mouth: "small", pat: [{ k: "scale" }] }),
+  K_("rednose", "レッドノーズテトラ", "fish", 5, 1, "南アメリカ・アマゾン川の 下流", "小さな 虫、プランクトン", "よく にた なかまが 3種類 いて、赤い 色が えらぶたの 後ろまで 広がらない ことで 見分ける", "頭が まっかで、おびれに 白と 黒の しまが ある 小さな 魚。群れで 泳ぐ。",
+    { f: "fish", top: "#b8c0b0", bot: "#eef0e8", fin: "#e8ece4", tailCol: "#f6f6f2", h: .19, snout: "round", tail: "fork", d: [.45, .58, 10], an: [.15, .35, 8], eye: 5, eyeCol: "#e8402a", mouth: "small", adipose: true, tailRummy: true, pat: [{ k: "front", t: .8, col: "#e0302a" }, { k: "glitter" }] }),
+  K_("diamondtetra", "ダイヤモンドテトラ", "fish", 6, 1, "南アメリカ・ベネズエラの バレンシア湖の まわり", "小さな 虫、プランクトン", "大人の オスは、オスどうし 出会うと ひれを 大きく 広げて 力くらべを する", "うろこが ダイヤモンドの ように きらきら 光る。目の 上が 赤い。",
+    { f: "fish", top: "#a8a6b8", bot: "#e6e4ee", fin: "#d4d0e4", h: .29, snout: "round", tail: "fork", d: [.4, .58, 26], an: [.08, .42, 16], eye: 5.5, eyeCol: "#e05a3a", mouth: "small", adipose: true, pat: [{ k: "scale" }, { k: "glitter" }, { k: "glitter" }] }),
+  K_("congotetra", "コンゴテトラ", "fish", 8, 2, "アフリカ・コンゴ川の まん中あたり", "小さな 虫、水草", "オスは 大人に なると ひれが のび、おびれの まん中が 羽の ように つき出る", "大きな うろこが 青・オレンジ・金色に かがやく、アフリカの カラシンの なかま。",
+    { f: "fish", top: "#6a8ad0", bot: "#e8d8a0", fin: "#b8b0d8", tailCol: "#b8b0d8", h: .25, snout: "round", tail: "fork", tailMid: 26, d: [.4, .56, 24], an: [.08, .4, 12], eye: 5, mouth: "small", adipose: true, pat: [{ k: "stripe", y: 0, col: "#e8783a", w: 7, from: .1, to: .78 }, { k: "stripe", y: .3, col: "#e8c050", w: 5, from: .12, to: .7 }, { k: "scale" }] }),
+]);
 SHARKS.forEach((s, i) => s.no = String(i + 1).padStart(3, "0"));
 const byId = id => SHARKS.find(s => s.id === id);
 const sizeTxt = cm => cm >= 100 ? "最大 約" + (cm / 100) + "m" : "最大 約" + cm + "cm";
@@ -5061,7 +5085,8 @@ const TAXO_ADD_1113 = ";queenangel:条鰭類;komorizame:軟骨魚類;tarpon:条�
 const TAXO_ADD_1121 = ";sandoctopus:軟体動物;hashinagairuka:哺乳類;mairuka:哺乳類;himeumigame:爬虫類;galapagoszame:軟骨魚類;americaooakaika:軟体動物;nishinezumizame:軟骨魚類;salpa:尾索動物;minamiafricaottosei:哺乳類;californiaashika:哺乳類;americakabutogani:鋏角類;hawaiimimiika:軟体動物;australiakouika:軟体動物;weedyseadragon:条鰭類;nishilemonzame:軟骨魚類;seiuchi:哺乳類;weddellazarashi:哺乳類;nileperch:条鰭類;frontosa:条鰭類;herachouzame:条鰭類;elephantnose:条鰭類";
 const TAXO_ADD_1125 = ";onikamasu:条鰭類;caribmejiro:軟骨魚類;shinonomesakatazame:軟骨魚類;pinkgai:軟体動物;nassau:条鰭類;oniitomakiei:軟骨魚類;shiroshumoku:軟骨魚類;hanagondou:哺乳類;kouteipenguin:鳥類;taiseiyousake:条鰭類;minamizouazarashi:哺乳類;tategotoazarashi:哺乳類;hokkyokuiwana:条鰭類;pompeiiworm:環形動物;juumonjidako:軟体動物;hikariboya:尾索動物;orangeroughy:条鰭類;americamanatee:哺乳類;capepenguin:鳥類;galapagosashika:哺乳類";   // 2026-11-25
 const TAXO_ADD_1127 = ";integralkurage:刺胞動物;hanakuragemodoki:刺胞動物;kabutohengekurage:有櫛動物;choukurage:有櫛動物;deigohanagasakurage:刺胞動物;sugiurayakuchikurage:刺胞動物;chirimenkurage:刺胞動物;punctata:刺胞動物;pulmo:刺胞動物;mexicanmushroom:刺胞動物;hyougaraitohikikurage:刺胞動物;cotylorhiza:刺胞動物;minokurage:刺胞動物";   // 2026-11-27
-const TAXO = {}; (TAXO_RAW + TAXO_ADD_1113 + TAXO_ADD_1121 + TAXO_ADD_1125 + TAXO_ADD_1127 + ";anomalocaris:節足動物").split(";").filter(Boolean).forEach(x => { const [id, g] = x.split(":"); TAXO[id] = g; });
+const TAXO_ADD_1205F = ";glasscat:条鰭類;blindcave:条鰭類;clownloach:条鰭類;yellowlab:条鰭類;rednose:条鰭類;diamondtetra:条鰭類;congotetra:条鰭類";
+const TAXO = {}; (TAXO_RAW + TAXO_ADD_1113 + TAXO_ADD_1121 + TAXO_ADD_1125 + TAXO_ADD_1127 + TAXO_ADD_1205F + ";anomalocaris:節足動物").split(";").filter(Boolean).forEach(x => { const [id, g] = x.split(":"); TAXO[id] = g; });
 const GROUP_LABEL = { "哺乳類": "クジラ・イルカなどの なかま", "軟骨魚類": "サメ・エイの なかま", "条鰭類": "魚の なかま", "肉鰭類": "シーラカンス・ハイギョの なかま", "無顎類": "あごの ない 魚の なかま", "甲殻類": "エビ・カニの なかま", "鋏角類": "カブトガニの なかま", "軟体動物": "貝・イカ・タコの なかま", "刺胞動物": "クラゲ・サンゴの なかま", "有櫛動物": "クシクラゲの なかま", "棘皮動物": "ウニ・ヒトデ・ナマコの なかま", "尾索動物": "ホヤの なかま", "海綿動物": "カイメンの なかま", "環形動物": "ゴカイ・ハオリムシの なかま", "爬虫類": "カメ・ヘビの なかま", "両生類": "サンショウウオの なかま", "鳥類": "ペンギンの なかま", "節足動物": "エビ・カニの 遠い 親せき" };
 const EXTINCT = { megalodon: 1, anomalocaris: 1 };
 const TYOMI = { "冠クラゲ目": "かんむりくらげもく", "十脚目": "じっきゃくもく", "口脚目": "こうきゃくもく", "吸腔目": "きゅうこうもく", "有尾目": "ゆうびもく", "有鱗目": "ゆうりんもく", "等脚目": "とうきゃくもく", "裸殻翼足目": "らかくよくそくもく", "裸鰓目": "らさいもく", "軟クラゲ目": "やわくらげもく", "鯨偶蹄目": "くじらぐうていもく" };   // 2026-10-27 分類名は 漢字のまま 読みがなを そえる
@@ -5244,7 +5269,8 @@ SPOTS.north.ids.push("kokukujira");
 SPOTS.reef.ids.push("mikadoumiushi");
 SPOTS.open.ids.push("kamasusawara");
 SPOTS.reef.ids.push("irukanji");
-SPOTS.river.ids.push("leaffish");   // 2026-11-03 追加29   // 2026-11-03 追加28   // 2026-11-02 追加27（迅王）
+SPOTS.river.ids.push("leaffish");
+SPOTS.river.ids.push("glasscat", "blindcave", "clownloach", "yellowlab", "rednose", "diamondtetra", "congotetra");   // 2026-12-05 サンピアザ水族館   // 2026-11-03 追加29   // 2026-11-03 追加28   // 2026-11-02 追加27（迅王）
 SPOTS.north.ids.push("ishiiruka");
 Object.entries(SPOTS).forEach(([k, sp]) => sp.ids.forEach(id => { const c = byId(id); if (!c) throw new Error("missing " + id); c.spot = k; }));
 const DIFF = {
@@ -9858,12 +9884,14 @@ const TK_MACH = [
 let tkMach = 0; try { tkMach = Math.max(0, TK_MACH.findIndex(m => m.id === localStorage.getItem("umi_tkmach"))); } catch (e) {}
 const tkMachPool = (m, p) => { const bk = (p && p.book) || {}, all = SHARKS.filter(s => s.type === m.type).sort((a, b) => a.no - b.no);
   return [...new Set(all.slice(0, m.n).map(s => s.id).concat(all.filter(s => (bk[s.id] || {}).n > 0).map(s => s.id)))]; };
+const TK_EV_RATE = 1 / 2;   // 2026-12-05 季節の シールが 出る わりあい（なかま・けしきの 箱の 中で）
 function tkRoll(p) { const r = Math.random() * 100, fin = r < 35 ? 0 : r < 65 ? 1 : r < 85 ? 2 : r < 95 ? 3 : 4, bk = (p && p.book) || {}, m = TK_MACH[tkMach] || TK_MACH[0];
   let pool, F = fin;
   if (m.type) pool = tkMachPool(m, p);
   else { const kg = (p && p.kings) || {}, hats = Object.keys((p && p.hats) || {}).filter(h => SJ_HATS[h]);
     const fish = Object.keys(bk).filter(id => (bk[id] || {}).n > 0 && byId(id)).concat(Object.keys(kg).filter(id => (kg[id] || {}).n > 0 && kingById(id)).map(id => "kg_" + id));   // 釣った 魚と 釣った 王
-    const scene = Object.keys(TK_CH).filter(k => k.startsWith("av_") || k.startsWith("ob_")).concat(Object.keys(TK_OB2).filter(tkEvOn), hats.flatMap(h => AVATARS.map(a => "ah_" + a + "_" + h)));
+    const scene0 = Object.keys(TK_CH).filter(k => k.startsWith("av_") || k.startsWith("ob_")).concat(Object.keys(TK_OB2).filter(k => !TK_OB2[k].ev), hats.flatMap(h => AVATARS.map(a => "ah_" + a + "_" + h)));
+    const ev = Object.keys(TK_OB2).filter(k => TK_OB2[k].ev && tkEvOn(k)), scene = ev.length && Math.random() < TK_EV_RATE ? ev : scene0;   // 2026-12-05 なかま・けしきが 当たったら、期間中は 1/2で 季節の シール
     pool = F === 4 ? (fish.length ? fish : (F = 3, scene)) : fish.length && Math.random() >= .3 ? fish : scene; }   // 七冠は 生きものだけ
   const big = F < 4 && Math.random() < .1;
   return { fin: F, k: pool[Math.floor(Math.random() * pool.length)] + "|" + TK_TIER[F] + (big ? "|big" : "") }; }
@@ -9947,7 +9975,7 @@ function tkSyncView() { if (!cur || !players[cur] || !$("zbox") || !$("zbox").cl
 function tkCommit(me) { if (me) tkLive(me); tkSave(); }
 /* 2026-11-18 シールの 大きさは「面積」で そろえる（横長の サメも、四角い サンゴも 同じくらいの 大きさに 見える）。ドデカは 縦横 2ばい（11/18 18時に 1.5から かえた） */
 const TK_AR = {"jinbee": 1.74, "kakurekumanomi": 1.8, "mendako": 1.86, "daiougusoku": 2.44, "tako": 1.2, "manbou": 1.13, "av_penguin": 0.66, "av_kuma": 0.66, "hohojiro": 1.61, "shachi": 2.39, "manta": 1.64, "chinanago": 2.12, "harisenbon": 1.1, "aoumigame": 1.7, "clione": 1.02, "daiouika": 1.9, "chouchinankou": 1.34, "ryuguunotsukai": 2.88, "takaashigani": 2.17, "tatsunootoshigo": 0.62, "nanyouhagi": 1.62, "madai": 1.72, "hirashumoku": 2.27, "iseebi": 2.17, "mizudako": 1.1, "denkiunagi": 3.71, "pirarucu": 3.28, "ikkaku": 4.41, "av_usagi": 0.66, "av_neko": 0.7, "av_shirokuma": 0.61, "av_iruka": 0.62, "av_panda": 0.67, "av_lion": 0.85, "ob_coral": 0.9, "ob_anemone": 1.02, "ob_kelp": 0.61, "ob_rock": 1.79, "ob_shell": 1.26, "ob_sun": 1.0, "ob_cloud": 1.79, "ob_wave": 1.55, "ob_ice": 0.95, "ob_ship": 1.19, "ob_bubble": 0.81, "ob_tree": 0.77};
-function tkSz(o) { const ar = TK_AR[o.k.split("|")[0]] || TK_GAR[o.k.split("|")[0]] || 1, f = Math.max(.7, Math.min(1.8, Math.sqrt(ar))), big = /\|nana$/.test(o.k) ? 1.5 : (o.k.endsWith("|big") ? 2 : 1) * (o.k.startsWith("kg_") ? 1.5 : 1); /* 2026-11-25 七冠シールは 王と 同じ 1.5ばい */ return "width:" + (o.w * f * big).toFixed(2) + "%;aspect-ratio:" + ar; }
+function tkSz(o) { const ar = TK_AR[o.k.split("|")[0]] || TK_GAR[o.k.split("|")[0]] || 1, f = Math.max(.7, Math.min(1.8, Math.sqrt(ar))), big = (/\|nana$/.test(o.k) ? 1.5 : 1) * (o.k.endsWith("|big") ? 2 : 1) * (o.k.startsWith("kg_") ? 1.5 : 1); /* 2026-12-05 七冠・ドデカ・王は かけ算（王の 七冠＝2.25ばい） */ return "width:" + (o.w * f * big).toFixed(2) + "%;aspect-ratio:" + ar; }
 function tkAddEl(o) { const S = $("tksheet"), e = document.createElement("div"); e.className = "st"; let pos = () => { e.style.cssText = tkSz(o) + ";left:" + o.x + "%;top:" + o.y + "%;transform:rotate(" + o.r + "deg)"; }; pos();
   const d = tkSeal(o.k); e.appendChild(d); e.insertAdjacentHTML("beforeend", '<i class="rh" aria-label="まわす"></i>'); S.appendChild(e); const me = { o, e, d, pos, s0: { k: o.k, x: o.x, y: o.y, r: o.r, id: o.id } }; e._me = me; pos = () => { e.style.cssText = tkSz(me.o) + ";left:" + me.o.x + "%;top:" + me.o.y + "%;transform:rotate(" + me.o.r + "deg)"; }; me.pos = pos;
   /* 角の まるい とって（パソコン むけ）：ぐるっと うごかすと 向きが かわる */
@@ -10242,5 +10270,6 @@ initTheme(); renderLogo(); try { document.fonts.ready.then(renderLogo); document
 </script>
 
 
+<script src="town.js"></script>
 </body>
 </html>
