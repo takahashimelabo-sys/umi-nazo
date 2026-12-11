@@ -1,5 +1,5 @@
-/* 2026-12-07 まち（3Dの ためし）。index.html の さいごで よみこむ。見た目（CSS）も ここから 入れる。2026-12-08 先人の 住人と むかしばなし、うわさの 人たち、町の 浜の びん。2026-12-10 はじめは 時計塔の 前から */
-(function () { const st = document.createElement("style"); st.textContent = "\n/* 2026-12-07 まち（3Dの ためし・家族版だけ） */\n#tabbar.tabbar { grid-template-columns: repeat(5, 1fr) !important; }\n#tabbar.tabbar:has(button[data-tab=\"umi\"]:not([hidden])) { grid-template-columns: repeat(6, 1fr) !important; }\nhtml.twn-on body > *:not(.twn){display:none!important}\n.twn{position:fixed;inset:0;z-index:9600;background:#f6e2c4;font-family:var(--display,\"Zen Maru Gothic\",sans-serif);-webkit-user-select:none;user-select:none;overflow:hidden}\n.twn *{box-sizing:border-box;min-width:0}\n.twn [hidden]{display:none!important}\n.twn #twn-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}\n.twn .top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}\n.twn .ttl{background:#fffaf0;color:#5a3e26;border-radius:16px;padding:6px 14px 7px;box-shadow:0 3px 0 rgba(90,60,30,.22)}\n.twn .ttl b{display:block;white-space:nowrap;font-size:18px;font-weight:900;line-height:1.25}\n.twn .ttl small{display:block;white-space:nowrap;font-size:12px;font-weight:700;opacity:.7}\n.twn .tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;pointer-events:auto;max-width:220px}\n.twn .tb{all:unset;cursor:pointer;background:rgba(255,250,240,.94);color:#5a3e26;font-size:14px;font-weight:900;border-radius:14px;padding:9px 12px;box-shadow:0 3px 0 rgba(90,60,30,.2);text-align:center}\n.twn .tb.back{background:#2a8ac8;color:#fff;box-shadow:0 3px 0 #17609a}\n.twn .tb[aria-pressed=false]{opacity:.6}\n.twn .panel{display:none}\n.twn .bot{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;justify-items:center;gap:10px;pointer-events:none}\n.twn .hint{background:rgba(255,250,240,.94);color:#5a3e26;font-size:14px;font-weight:700;border-radius:14px;padding:6px 12px;transition:opacity .8s;text-align:center;line-height:1.5}\n.twn .enter{all:unset;pointer-events:auto;cursor:pointer;background:#e8608a;color:#fff;font-size:18px;font-weight:900;border-radius:22px;padding:13px 22px;box-shadow:0 4px 0 #b83e66;text-align:center;animation:twnpop .5s ease-out}\n.twn .enter.lock{background:#a89a88;box-shadow:0 4px 0 #7a6e60;font-size:15px}\n.twn .tale{position:absolute;inset:0;display:grid;place-items:end center;padding:16px 12px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(60,40,20,.25)}\n.twn .tale .tin{width:min(100%,440px);max-height:78vh;overflow:auto;background:#fffaf0;color:#5a3e26;border-radius:22px;padding:14px 16px 12px;box-shadow:0 6px 0 rgba(90,60,30,.25);animation:twnpop .35s ease-out}\n.twn .tale .thd{display:flex;align-items:center;gap:10px}\n.twn .tale .tface svg{width:56px;height:56px;display:block;border-radius:50%}\n.twn .tale .thd small{display:block;font-size:12px;font-weight:700;opacity:.7}\n.twn .tale .thd b{font-size:18px;font-weight:900}\n.twn .tale .tt{margin:10px 0 4px;font-size:18px;font-weight:900}\n.twn .tale .tb{margin:0;font-size:16px;font-weight:700;line-height:1.8}\n.twn .tale .tf{margin-top:10px;background:#eef8fd;border-radius:14px;padding:8px 12px}\n.twn .tale .tf small{font-size:12px;font-weight:900;color:#2a8ac8}\n.twn .tale .tf p{margin:2px 0 0;font-size:14px;font-weight:700;line-height:1.7}\n.twn .tale .tdots{display:flex;gap:6px;justify-content:center;margin:10px 0 6px}\n.twn .tale .tdots i{width:8px;height:8px;border-radius:50%;background:#e2d4b8}\n.twn .tale .tdots i.on{background:#e8a23a}\n.twn .tale .tact{display:flex;gap:8px;justify-content:center}\n.twn .tale .tact button{all:unset;cursor:pointer;padding:10px 14px;border-radius:14px;background:#f3e9d4;font-size:15px;font-weight:900;min-height:24px}\n.twn .tale .tact .tnext{background:#e8608a;color:#fff}\n.twn .tale .tact button:disabled{opacity:.35;cursor:default}\n@keyframes twnpop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}\n.twn .say{position:absolute;left:0;top:0;pointer-events:none;background:#fffaf0;color:#5a3e26;font-size:15px;font-weight:900;border-radius:14px;padding:6px 11px;box-shadow:0 3px 0 rgba(90,60,30,.3);max-width:min(70vw,280px);translate:-50% -100%;opacity:0;transition:opacity .25s;line-height:1.45;text-align:center}\n.twn .say::after{content:\"\";position:absolute;left:50%;bottom:-7px;translate:-50% 0;border:8px solid transparent;border-top-color:#fffaf0;border-bottom:0}\n.twn .say.on{opacity:1}\n.twn .joy{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:4px solid rgba(255,250,240,.8);background:rgba(255,250,240,.2);pointer-events:none}\n.twn .joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,250,240,.92);box-shadow:0 3px 0 rgba(90,60,30,.25)}\n.twn .load{position:absolute;inset:0;display:grid;place-items:center;background:#f6e2c4;color:#8a5a2a;font-size:18px;font-weight:900;transition:opacity .8s}\n.twn .load.done{opacity:0;pointer-events:none}\n.twnpill{position:fixed;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:60;all:unset;position:fixed;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:60;cursor:pointer;background:#e8a23a;color:#fff;font-family:var(--display,sans-serif);font-weight:900;font-size:16px;border-radius:20px;padding:10px 18px;box-shadow:0 4px 0 #b87a1a}\n"; document.body.appendChild(st); })();
+/* 2026-12-07 まち（3Dの ためし）。index.html の さいごで よみこむ。見た目（CSS）も ここから 入れる。2026-12-08 先人の 住人と むかしばなし、うわさの 人たち、町の 浜の びん。2026-12-10 はじめは 時計塔の 前から。2026-12-12 おんがくの いえ、遠くの ぼかしを 3わり よわく */
+(function () { const st = document.createElement("style"); st.textContent = "\n/* 2026-12-07 まち（3Dの ためし・家族版だけ） */\n#tabbar.tabbar { grid-template-columns: repeat(5, 1fr) !important; }\n#tabbar.tabbar:has(button[data-tab=\"umi\"]:not([hidden])) { grid-template-columns: repeat(6, 1fr) !important; }\nhtml.twn-on body > *:not(.twn){display:none!important}\n.twn{position:fixed;inset:0;z-index:9600;background:#f6e2c4;font-family:var(--display,\"Zen Maru Gothic\",sans-serif);-webkit-user-select:none;user-select:none;overflow:hidden}\n.twn *{box-sizing:border-box;min-width:0}\n.twn [hidden]{display:none!important}\n.twn #twn-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}\n.twn .top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}\n.twn .ttl{background:#fffaf0;color:#5a3e26;border-radius:16px;padding:6px 14px 7px;box-shadow:0 3px 0 rgba(90,60,30,.22)}\n.twn .ttl b{display:block;white-space:nowrap;font-size:18px;font-weight:900;line-height:1.25}\n.twn .ttl small{display:block;white-space:nowrap;font-size:12px;font-weight:700;opacity:.7}\n.twn .tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;pointer-events:auto;max-width:220px}\n.twn .tb{all:unset;cursor:pointer;background:rgba(255,250,240,.94);color:#5a3e26;font-size:14px;font-weight:900;border-radius:14px;padding:9px 12px;box-shadow:0 3px 0 rgba(90,60,30,.2);text-align:center}\n.twn .tb.back{background:#2a8ac8;color:#fff;box-shadow:0 3px 0 #17609a}\n.twn .tb[aria-pressed=false]{opacity:.6}\n.twn .panel{display:none}\n.twn .bot{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;justify-items:center;gap:10px;pointer-events:none}\n.twn .hint{background:rgba(255,250,240,.94);color:#5a3e26;font-size:14px;font-weight:700;border-radius:14px;padding:6px 12px;transition:opacity .8s;text-align:center;line-height:1.5}\n.twn .enter{all:unset;pointer-events:auto;cursor:pointer;background:#e8608a;color:#fff;font-size:18px;font-weight:900;border-radius:22px;padding:13px 22px;box-shadow:0 4px 0 #b83e66;text-align:center;animation:twnpop .5s ease-out}\n.twn .enter.lock{background:#a89a88;box-shadow:0 4px 0 #7a6e60;font-size:15px}\n.twn .hall{position:absolute;inset:0;display:grid;place-items:end center;padding:16px 12px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(40,24,60,.45)}\n.twn .hall .hin{position:relative;width:min(100%,440px);max-height:84vh;display:flex;flex-direction:column;background:#2a2048;color:#fff8e8;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 rgba(20,10,40,.35);animation:twnpop .35s ease-out}\n.twn .hall .hcur{height:26px;flex:none;background:repeating-linear-gradient(90deg,#c8343a 0 18px,#a82430 18px 22px);border-bottom:5px solid #e8b84a;border-radius:0 0 50% 50%/0 0 16px 16px}\n.twn .hall .hhd{padding:8px 16px 6px;text-align:center;flex:none}\n.twn .hall .hhd small{display:block;font-size:12px;font-weight:700;color:#e8b84a}\n.twn .hall .hhd b{display:block;font-size:22px;font-weight:900}\n.twn .hall .hhd p{margin:4px 0 0;font-size:12px;font-weight:700;opacity:.8}\n.twn .hall .hlist{overflow:auto;padding:4px 12px 8px;display:grid;gap:8px}\n.twn .hall .hsec{margin:8px 2px 0;font-size:13px;font-weight:900;color:#e8b84a}\n.twn .hall .htr{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;background:#3a2e62;border-radius:14px;padding:10px 12px}\n.twn .hall .htr.sec{background:#33304a;border:2px dashed #6a5a9a}\n.twn .hall .htr.on{background:#fff8e8;color:#2a2048}\n.twn .hall .hic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e8b84a;color:#2a2048;font-size:14px;font-weight:900}\n.twn .hall .htx{flex:1;display:flex;flex-direction:column;gap:2px}\n.twn .hall .htx b{font-size:16px;font-weight:900}\n.twn .hall .htx small{font-size:12px;font-weight:700;opacity:.75}\n.twn .hall .htx em{font-style:normal;font-size:12px;line-height:1.55;margin-top:4px}\n.twn .hall .heq{flex:none;display:flex;gap:3px;align-items:flex-end;height:20px}\n.twn .hall .heq i{width:4px;background:#c8343a;border-radius:2px;animation:twneq .8s ease-in-out infinite}\n.twn .hall .heq i:nth-child(2){animation-delay:.2s}.twn .hall .heq i:nth-child(3){animation-delay:.4s}\n@keyframes twneq{0%,100%{height:5px}50%{height:20px}}\n.twn .hall .hclose{all:unset;cursor:pointer;flex:none;margin:6px 12px 12px;text-align:center;background:#e8b84a;color:#2a2048;font-size:16px;font-weight:900;border-radius:14px;padding:12px}\n.twn .tale{position:absolute;inset:0;display:grid;place-items:end center;padding:16px 12px calc(env(safe-area-inset-bottom,0px) + 16px);background:rgba(60,40,20,.25)}\n.twn .tale .tin{width:min(100%,440px);max-height:78vh;overflow:auto;background:#fffaf0;color:#5a3e26;border-radius:22px;padding:14px 16px 12px;box-shadow:0 6px 0 rgba(90,60,30,.25);animation:twnpop .35s ease-out}\n.twn .tale .thd{display:flex;align-items:center;gap:10px}\n.twn .tale .tface svg{width:56px;height:56px;display:block;border-radius:50%}\n.twn .tale .thd small{display:block;font-size:12px;font-weight:700;opacity:.7}\n.twn .tale .thd b{font-size:18px;font-weight:900}\n.twn .tale .tt{margin:10px 0 4px;font-size:18px;font-weight:900}\n.twn .tale .tb{margin:0;font-size:16px;font-weight:700;line-height:1.8}\n.twn .tale .tf{margin-top:10px;background:#eef8fd;border-radius:14px;padding:8px 12px}\n.twn .tale .tf small{font-size:12px;font-weight:900;color:#2a8ac8}\n.twn .tale .tf p{margin:2px 0 0;font-size:14px;font-weight:700;line-height:1.7}\n.twn .tale .tdots{display:flex;gap:6px;justify-content:center;margin:10px 0 6px}\n.twn .tale .tdots i{width:8px;height:8px;border-radius:50%;background:#e2d4b8}\n.twn .tale .tdots i.on{background:#e8a23a}\n.twn .tale .tact{display:flex;gap:8px;justify-content:center}\n.twn .tale .tact button{all:unset;cursor:pointer;padding:10px 14px;border-radius:14px;background:#f3e9d4;font-size:15px;font-weight:900;min-height:24px}\n.twn .tale .tact .tnext{background:#e8608a;color:#fff}\n.twn .tale .tact button:disabled{opacity:.35;cursor:default}\n@keyframes twnpop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}\n.twn .say{position:absolute;left:0;top:0;pointer-events:none;background:#fffaf0;color:#5a3e26;font-size:15px;font-weight:900;border-radius:14px;padding:6px 11px;box-shadow:0 3px 0 rgba(90,60,30,.3);max-width:min(70vw,280px);translate:-50% -100%;opacity:0;transition:opacity .25s;line-height:1.45;text-align:center}\n.twn .say::after{content:\"\";position:absolute;left:50%;bottom:-7px;translate:-50% 0;border:8px solid transparent;border-top-color:#fffaf0;border-bottom:0}\n.twn .say.on{opacity:1}\n.twn .joy{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:4px solid rgba(255,250,240,.8);background:rgba(255,250,240,.2);pointer-events:none}\n.twn .joy i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,250,240,.92);box-shadow:0 3px 0 rgba(90,60,30,.25)}\n.twn .load{position:absolute;inset:0;display:grid;place-items:center;background:#f6e2c4;color:#8a5a2a;font-size:18px;font-weight:900;transition:opacity .8s}\n.twn .load.done{opacity:0;pointer-events:none}\n.twnpill{position:fixed;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:60;all:unset;position:fixed;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:60;cursor:pointer;background:#e8a23a;color:#fff;font-family:var(--display,sans-serif);font-weight:900;font-size:16px;border-radius:20px;padding:10px 18px;box-shadow:0 4px 0 #b87a1a}\n"; document.body.appendChild(st); })();
 
 /* 2026-12-07 まち（3Dの ためし・家族版だけ）：木の おもちゃの 町を 紙の キャラで あるく。
    「まち」タブで ひらく。つりぐやさん → どうぐの おみせ、おもちゃやさん → たからの ガチャ。
@@ -455,6 +455,593 @@ const LOCB = {
         '<ellipse cx="34" cy="118" rx="8" ry="14" fill="#9a6a44" transform="rotate(10 34 118)"/><ellipse cx="86" cy="120" rx="8" ry="14" fill="#9a6a44" transform="rotate(-20 86 120)"/>' + head; } },
 };
 
+/* 2026-12-12 おんがくの いえ：BGM試聴室の 曲（つかわれなかった 曲も ふくむ）。ゲームに ない 曲は ここから ならす */
+/* ウミナゾ BGM エンジン：Web Audio で その場で 合成（音ファイル なし） */
+(function (G) {
+  const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const midi = s => { const m = /^([A-G])([#b]?)(-?\d)$/.exec(s); return 12 * (+m[3] + 1) + NOTE[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0); };
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const CH = { // 和音（ルート音とタイプ）
+    C: [0, 4, 7], Cm: [0, 3, 7], D: [2, 6, 9], Dm: [2, 5, 9], E: [4, 8, 11], Em: [4, 7, 11], F: [5, 9, 12], G: [7, 11, 14], Gm: [7, 10, 14],
+    A: [9, 13, 16], Am: [9, 12, 16], Bb: [10, 14, 17], B: [11, 15, 18], Bm: [11, 14, 18]
+  };
+
+  /* ---------- 楽器 ---------- */
+  function env(c, g, t, a, peak, d, sus, rel, end) {
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a);
+    g.gain.linearRampToValueAtTime(peak * sus, t + a + d);
+    g.gain.setValueAtTime(peak * sus, Math.max(t + a + d, end)); g.gain.linearRampToValueAtTime(0.0001, Math.max(t + a + d, end) + rel);
+  }
+  function osc(c, type, f, t, end, det = 0) { const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; o.start(t); o.stop(end + 0.6); return o; }
+  function noiseBuf(c) { if (c._nb) return c._nb; const len = c.sampleRate, b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; c._nb = b; return b; }
+  function noise(c, t, dur, out, vol, type, f, q = 1) { const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = noiseBuf(c); fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(out); s.start(t); s.stop(t + dur + 0.05); }
+  function vib(c, o, t, rate, cents, delay) { const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = rate; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(cents, t + delay + 0.2); l.connect(lg); lg.connect(o.detune); l.start(t); l.stop(t + 30); }
+
+  const INST = {
+    flute(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), g = c.createGain(); const o = osc(c, "triangle", f, t, end), o2 = osc(c, "sine", f * 2, t, end); const g2 = c.createGain(); g2.gain.value = 0.18; vib(c, o, t, 5.2, 9, 0.18); vib(c, o2, t, 5.2, 9, 0.18); o.connect(g); o2.connect(g2); g2.connect(g); env(c, g, t, 0.04, v, 0.1, 0.8, 0.12, end - 0.04); g.connect(out); },
+    brass(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.Q.value = 2; fl.frequency.setValueAtTime(500, t); fl.frequency.linearRampToValueAtTime(2600, t + 0.06); fl.frequency.linearRampToValueAtTime(1500, t + 0.25);
+      [-7, 7].forEach(d => { const o = osc(c, "sawtooth", f, t, end, d); vib(c, o, t, 5.5, 7, 0.25); o.connect(fl); }); fl.connect(g); env(c, g, t, 0.025, v, 0.15, 0.7, 0.1, end - 0.03); g.connect(out); },
+    strings(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.frequency.value = 1700; [-10, 0, 10].forEach(d => osc(c, "sawtooth", f, t, end, d).connect(fl)); fl.connect(g); env(c, g, t, 0.18, v, 0.2, 0.85, 0.35, end); g.connect(out); },
+    lead(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.frequency.value = 3200; const o1 = osc(c, "square", f, t, end), o2 = osc(c, "sawtooth", f, t, end, 6); vib(c, o1, t, 6, 10, 0.2); vib(c, o2, t, 6, 10, 0.2); o1.connect(fl); o2.connect(fl); fl.connect(g); env(c, g, t, 0.01, v, 0.08, 0.75, 0.06, end - 0.02); g.connect(out); },
+    pizz(c, out, n, t, dur, v) { const f = hz(n), g = c.createGain(), o = osc(c, "triangle", f, t, t + 0.5); o.connect(g); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); g.connect(out); },
+    harp(c, out, n, t, dur, v) { const f = hz(n), g = c.createGain(), o = osc(c, "triangle", f, t, t + 0.9), o2 = osc(c, "sine", f * 2, t, t + 0.9); const g2 = c.createGain(); g2.gain.value = 0.3; o.connect(g); o2.connect(g2); g2.connect(g); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.8); g.connect(out); },
+    bass(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.Q.value = 3; fl.frequency.setValueAtTime(1400, t); fl.frequency.exponentialRampToValueAtTime(380, t + 0.12); osc(c, "sawtooth", f, t, end).connect(fl); osc(c, "square", f / 2, t, end).connect(fl); fl.connect(g); env(c, g, t, 0.005, v, 0.08, 0.6, 0.04, end - 0.02); g.connect(out); },
+    softbass(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), g = c.createGain(); osc(c, "triangle", f, t, end).connect(g); env(c, g, t, 0.01, v, 0.2, 0.5, 0.12, end - 0.05); g.connect(out); },
+    kick(c, out, n, t, dur, v) { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.25); },
+    snare(c, out, n, t, dur, v) { noise(c, t, 0.16, out, v, "highpass", 1400); const o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.06); g.gain.setValueAtTime(v * 0.6, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.1); },
+    hat(c, out, n, t, dur, v) { noise(c, t, n ? 0.18 : 0.035, out, v, "highpass", 7500); },
+    shaker(c, out, n, t, dur, v) { noise(c, t, 0.06, out, v, "bandpass", 6500, 1.5); },
+    tom(c, out, n, t, dur, v) { const o = c.createOscillator(), g = c.createGain(), f = hz(n); o.frequency.setValueAtTime(f * 1.6, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.12); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.32); },
+    crash(c, out, n, t, dur, v) { noise(c, t, 1.4, out, v, "highpass", 5000); },
+    deeppad(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.frequency.value = 520; fl.Q.value = 1.5; [-9, 9].forEach(d => osc(c, "sawtooth", f, t, end, d).connect(fl)); osc(c, "sine", f / 2, t, end).connect(fl); fl.connect(g); env(c, g, t, 0.9, v, 0.4, 0.9, 0.9, end); g.connect(out); },
+    cello(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.frequency.value = 900; [-6, 6].forEach(d => { const o = osc(c, "sawtooth", f, t, end, d); vib(c, o, t, 4.5, 8, 0.4); o.connect(fl); }); fl.connect(g); env(c, g, t, 0.35, v, 0.3, 0.85, 0.5, end - 0.1); g.connect(out); },
+    ping(c, out, n, t, dur, v) { const g = c.createGain(), o = osc(c, "sine", hz(n), t, t + 1.6); o.connect(g); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5); g.connect(out); },
+    organ(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), g = c.createGain(), fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 2400;
+      [[1, 1], [2, .5], [4, .22], [3, .12]].forEach(([m, a]) => { const o = osc(c, "sine", f * m, t, end), gg = c.createGain(); gg.gain.value = a; o.connect(gg); gg.connect(fl); });
+      const sq = osc(c, "square", f, t, end), sg = c.createGain(); sg.gain.value = .08; sq.connect(sg); sg.connect(fl); fl.connect(g); env(c, g, t, 0.06, v, 0.1, 0.92, 0.35, end - 0.02); g.connect(out); },
+    pedal(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), g = c.createGain(); osc(c, "sine", f / 2, t, end).connect(g); const o = osc(c, "triangle", f, t, end), gg = c.createGain(); gg.gain.value = .6; o.connect(gg); gg.connect(g); env(c, g, t, 0.05, v, 0.1, 0.9, 0.3, end - 0.02); g.connect(out); },
+    timp(c, out, n, t, dur, v) { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(hz(n) * 1.1, t); o.frequency.exponentialRampToValueAtTime(hz(n), t + 0.08); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.75); noise(c, t, 0.05, out, v * 0.3, "lowpass", 400); },
+
+    // ---- 南の島 ----
+    steel(c, out, n, t, dur, v) { const f = hz(n), g = c.createGain(); [[1, 1], [2, .42], [4, .12], [3, .06]].forEach(([m, a]) => { const o = c.createOscillator(), gg = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f * m * 1.012, t); o.frequency.exponentialRampToValueAtTime(f * m, t + 0.03); gg.gain.value = a; o.connect(gg); gg.connect(g); o.start(t); o.stop(t + 1.3); }); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(v * 0.35, t + 0.18); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2); g.connect(out); },
+    uke(c, out, n, t, dur, v) { const f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.frequency.setValueAtTime(3200, t); fl.frequency.exponentialRampToValueAtTime(900, t + 0.25); osc(c, "triangle", f, t, t + 0.5).connect(fl); const sq = osc(c, "square", f, t, t + 0.5), sg = c.createGain(); sg.gain.value = 0.25; sq.connect(sg); sg.connect(fl); fl.connect(g); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4); g.connect(out); },
+    bongo(c, out, n, t, dur, v) { const o = c.createOscillator(), g = c.createGain(), f = hz(n); o.type = "sine"; o.frequency.setValueAtTime(f * 1.4, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.04); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.18); },
+    // ---- 渓流 ----
+    stream(c, out, n, t, dur, v) { const end = t + dur, s = c.createBufferSource(), f1 = c.createBiquadFilter(), f2 = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain(); s.buffer = noiseBuf(c); s.loop = true; f1.type = "bandpass"; f1.frequency.value = 2600; f1.Q.value = 0.8; f2.type = "highpass"; f2.frequency.value = 700; l.frequency.value = 0.35; lg.gain.value = v * 0.35; l.connect(lg); lg.connect(g.gain); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 1.2); g.gain.setValueAtTime(v, end - 1.2); g.gain.linearRampToValueAtTime(0.0001, end + 0.4); s.connect(f1); f1.connect(f2); f2.connect(g); g.connect(out); s.start(t); s.stop(end + 0.5); l.start(t); l.stop(end + 0.5); },
+    drop(c, out, n, t, dur, v) { const o = c.createOscillator(), g = c.createGain(), f = hz(n); o.type = "sine"; o.frequency.setValueAtTime(f * 0.7, t); o.frequency.exponentialRampToValueAtTime(f * 1.5, t + 0.05); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.15); },
+    koto(c, out, n, t, dur, v) { const f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "lowpass"; fl.frequency.setValueAtTime(4200, t); fl.frequency.exponentialRampToValueAtTime(1100, t + 0.4); const o1 = c.createOscillator(); o1.type = "sawtooth"; o1.frequency.setValueAtTime(f * 1.015, t); o1.frequency.exponentialRampToValueAtTime(f, t + 0.05); o1.start(t); o1.stop(t + 1.3); const o2 = osc(c, "triangle", f, t, t + 0.7); o1.connect(fl); o2.connect(fl); fl.connect(g); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(v * 0.3, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2); g.connect(out); },
+    bird(c, out, n, t, dur, v) { [0, 0.13, 0.26].forEach((d, k) => { const o = c.createOscillator(), g = c.createGain(), s = t + d; o.type = "sine"; o.frequency.setValueAtTime(2600 + k * 200, s); o.frequency.exponentialRampToValueAtTime(3600 + k * 300, s + 0.07); g.gain.setValueAtTime(0.0001, s); g.gain.linearRampToValueAtTime(v, s + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.09); o.connect(g); g.connect(out); o.start(s); o.stop(s + 0.1); }); },
+    // ---- 極寒 ----
+    reese(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain(); fl.type = "lowpass"; fl.Q.value = 4; fl.frequency.value = 520; l.frequency.value = 0.7; lg.gain.value = 260; l.connect(lg); lg.connect(fl.frequency); l.start(t); l.stop(end + 0.3);
+      [-16, 0, 16].forEach(d => osc(c, "sawtooth", f, t, end, d).connect(fl)); const sub = osc(c, "sine", f / 2, t, end), sg = c.createGain(); sg.gain.value = 0.9; sub.connect(sg); sg.connect(g); fl.connect(g); env(c, g, t, 0.01, v, 0.1, 0.8, 0.06, end - 0.02); g.connect(out); },
+    icebell(c, out, n, t, dur, v) { const f = hz(n), g = c.createGain(); [[1, 1], [2.76, .32], [5.4, .14], [8.9, .05]].forEach(([m, a]) => { const o = osc(c, "sine", f * m, t, t + 2), gg = c.createGain(); gg.gain.value = a; o.connect(gg); gg.connect(g); }); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8); g.connect(out); },
+    icepad(c, out, n, t, dur, v) { const end = t + dur, f = hz(n), fl = c.createBiquadFilter(), g = c.createGain(); fl.type = "bandpass"; fl.frequency.value = 2200; fl.Q.value = 0.6; [-12, 12].forEach(d => osc(c, "sawtooth", f, t, end, d).connect(fl)); osc(c, "triangle", f * 2, t, end, 5).connect(fl); fl.connect(g); env(c, g, t, 0.7, v, 0.3, 0.9, 0.8, end); g.connect(out); },
+    wind(c, out, n, t, dur, v) { const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = noiseBuf(c); s.loop = true; fl.type = "bandpass"; fl.Q.value = 5; fl.frequency.setValueAtTime(380, t); fl.frequency.exponentialRampToValueAtTime(1600, t + dur * 0.55); fl.frequency.exponentialRampToValueAtTime(500, t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + dur * 0.45); g.gain.linearRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(out); s.start(t); s.stop(t + dur + 0.05); },
+    rim(c, out, n, t, dur, v) { noise(c, t, 0.05, out, v, "bandpass", 3200, 4); },
+    dharp(c, out, n, t, dur, v) { const f = hz(n), g = c.createGain(), fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 3000;
+      const o = osc(c, "triangle", f, t, t + 2.8), o2 = osc(c, "sine", f * 2, t, t + 2.8, 7), o3 = osc(c, "sine", f * 3.01, t, t + 1.2), g2 = c.createGain(), g3 = c.createGain(); g2.gain.value = .26; g3.gain.value = .07;
+      o.connect(fl); o2.connect(g2); g2.connect(fl); o3.connect(g3); g3.connect(fl); fl.connect(g);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6); g.connect(out); },
+  };
+
+  /* ---------- 曲データの組み立て ---------- */
+  // メロディ表記: "D5:3 E5:1 -:2"（音:長さ[ステップ]、- は休み）
+  const UmiBGMmidi = midi;
+  const seq = (str, inst, vol, start = 0) => { const ev = []; let s = start; str.trim().split(/\s+/).forEach(tok => { const [n, d] = tok.split(":"); const L = +d; if (n !== "-") ev.push({ s, d: L, i: inst, n: midi(n), v: vol }); s += L; }); return ev; };
+
+  const SONGS = {
+    minato: { // 漁港の朝：村のゆったり 6/8
+      title: "漁港の朝", scene: "プレイヤー選び（漁港）", step: 60 / 70 / 3, bar: 6, bars: 16, echo: 0.32, build() {
+        const chords = ["F", "Dm", "Bb", "C", "F", "Am", ["Bb", "C"], "F", "Bb", "C", "Am", "Dm", "Gm", "C", "F", "C"];
+        const mel = "A4:2 C5:1 F5:2 E5:1 D5:3 C5:2 A4:1 Bb4:2 D5:1 F5:2 D5:1 C5:4 -:2 " +
+          "A4:2 C5:1 F5:2 G5:1 A5:3 G5:2 E5:1 F5:2 D5:1 E5:2 G5:1 F5:5 -:1 " +
+          "D5:2 F5:1 Bb5:2 A5:1 G5:3 E5:2 C5:1 C5:2 E5:1 A5:2 G5:1 F5:3 D5:3 " +
+          "Bb4:2 D5:1 G5:2 F5:1 E5:2 G5:1 C6:2 Bb5:1 A5:3 F5:2 C5:1 E5:2 G5:1 -:3";
+        let ev = seq(mel, "flute", 0.2);
+        chords.forEach((ch, b) => {
+          const parts = Array.isArray(ch) ? ch : [ch], w = 6 / parts.length;
+          parts.forEach((cn, k) => {
+            const r = CH[cn], s0 = b * 6 + k * w;
+            const bn = 36 + (r[0] % 12); ev.push({ s: s0, d: w > 3 ? 3 : w, i: "softbass", n: bn, v: 0.28 });
+            if (w >= 6) { let fn = 36 + (r[2] % 12); if (fn < bn) fn += 12; ev.push({ s: s0 + 3, d: 3, i: "softbass", n: fn, v: 0.22 }); }
+            [1, 2, 4, 5].forEach(o => { if (o < w) ev.push({ s: s0 + o, d: 1, i: "pizz", n: 60 + r[(o % 3)], v: 0.07 }); });
+            if (b >= 8) for (let o = 0; o < w; o++) ev.push({ s: s0 + o, d: 1, i: "harp", n: 72 + r[o % 3], v: 0.045 });
+          });
+          for (let o = 0; o < 6; o++) ev.push({ s: b * 6 + o, d: 1, i: "shaker", n: 0, v: o % 3 === 0 ? 0.05 : 0.025 });
+        });
+        return ev;
+      }
+    },
+    asase: { // 浅い海の ぼうけん：のどかで 明るい 4/4
+      title: "あさせの ぼうけん", scene: "岩場・砂地／サンゴ礁／川と森", step: 60 / 116 / 2, bar: 8, bars: 16, echo: 0.25, build() {
+        const chords = ["G", "D", "Em", "C", "G", "D", "C", "D", "Em", "C", "G", "D", "C", "D", "G", "D"];
+        const mel = "D5:2 G5:2 B5:3 A5:1 A5:3 F#5:1 D5:4 E5:2 G5:2 B5:2 A5:2 G5:4 E5:2 -:2 " +
+          "D5:2 G5:2 B5:3 D6:1 C6:3 B5:1 A5:4 G5:2 E5:2 C6:2 B5:2 A5:6 -:2 " +
+          "B5:3 A5:1 G5:2 E5:2 E5:2 G5:2 C6:4 B5:3 A5:1 G5:2 D5:2 F#5:2 A5:2 D6:4 " +
+          "E6:3 D6:1 C6:2 G5:2 F#5:2 A5:2 C6:2 B5:1 A5:1 G5:6 -:2 D5:2 E5:2 F#5:2 A5:2";
+        let ev = seq(mel, "flute", 0.2);
+        chords.forEach((cn, b) => {
+          const r = CH[cn], s0 = b * 8, bn = 36 + (r[0] % 12); let fn = 36 + (r[2] % 12); if (fn < bn) fn += 12;
+          [[0, bn], [3, bn], [4, fn], [6, bn + 12]].forEach(([k, n]) => ev.push({ s: s0 + k, d: 2, i: "softbass", n, v: 0.24 }));
+          [1, 3, 5, 7].forEach(k => r.forEach(x => ev.push({ s: s0 + k, d: 1, i: "pizz", n: 60 + (x % 12), v: 0.035 })));
+          [0, 4].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.32 }));
+          [2, 6].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.1 }));
+          for (let k = 0; k < 8; k++) ev.push({ s: s0 + k, d: 1, i: "shaker", n: 0, v: k % 2 ? 0.025 : 0.045 });
+          if (b >= 8) for (let k = 0; k < 8; k++) ev.push({ s: s0 + k, d: 1, i: "harp", n: 72 + r[k % 3] % 12 + (k > 3 ? 12 : 0), v: 0.035 });
+        });
+        return ev;
+      }
+    },
+    hikari: { // ひかりの 海：希望に みちた ふしぎ。ニ長調に リディアの ひびき（ソ♯）。ハープが のぼり、ベルが ひかる
+      title: "ひかりの 海", scene: "ふしぎな 海（ひかり）", step: 60 / 72 / 2, bar: 8, bars: 16, echo: 0.45, build() {
+        const C = [["D3", "A3", "D4", "F#4", "A4", "D5"], ["D3", "B3", "E4", "G#4", "B4", "E5"], ["B2", "F#3", "B3", "D4", "F#4", "B4"], ["G2", "D3", "A3", "B3", "D4", "G4"],
+          ["D3", "A3", "D4", "F#4", "A4", "D5"], ["D3", "B3", "E4", "G#4", "B4", "E5"], ["F#2", "C#3", "E3", "A3", "C#4", "E4"], ["A2", "E3", "A3", "D4", "E4", "A4"]];
+        const ev = [], P = [0, 1, 2, 3, 4, 5, 4, 3];   // まっすぐ 上へ のぼる ハープ
+        for (let b = 0; b < 16; b++) { const ch = C[b % 8], s0 = b * 8;
+          P.forEach((k, j) => ev.push({ s: s0 + j, d: 1, i: "dharp", n: midi(ch[k]), v: j === 0 ? .09 : .065 }));
+          ev.push({ s: s0, d: 8, i: "strings", n: midi(ch[2]), v: .025 }); ev.push({ s: s0, d: 8, i: "softbass", n: midi(ch[0]) - 12, v: .12 });
+          if (b % 2 === 0 && b < 8) ev.push({ s: s0 + 4, d: 2, i: "icebell", n: midi(ch[5]) + 12, v: .03 });   // きらっと ひかる ベル
+        }
+        ev.push(...seq("F#5:4 E5:2 D5:2 E5:4 G#5:4 A5:6 -:2 B5:4 A5:2 F#5:2 D5:4 E5:4 F#5:8 C#5:4 E5:4 A5:8", "icebell", .05, 64));
+        ev.push(...seq("F#5:4 E5:2 D5:2 E5:4 G#5:4 A5:6 -:2 B5:4 A5:2 F#5:2 D5:4 E5:4 F#5:8 C#5:4 E5:4 A5:8", "dharp", .05, 64));
+        return ev;
+      }
+    },
+    fushigi: { // ふしぎな 海：くちた しんでんの ある 深い 海。ニ短調に ナポリの 和音（E♭）を まぜた ふしぎな ひびき。たいこは なし
+      title: "しずむ しんでん", scene: "ふしぎな 海（しんでん）", step: 60 / 58 / 2, bar: 8, bars: 16, echo: 0.55, build() {
+        const C = [["D3", "A3", "D4", "E4", "F4", "A4"], ["Bb2", "F3", "A3", "D4", "F4", "A4"], ["G2", "D3", "E3", "Bb3", "D4", "G4"], ["A2", "E3", "G3", "C#4", "E4", "Bb4"],
+          ["D3", "A3", "D4", "F4", "A4", "D5"], ["Eb3", "Bb3", "D4", "G4", "Bb4", "D5"], ["G2", "D3", "A3", "Bb3", "D4", "G4"], ["A2", "E3", "A3", "D4", "E4", "A4"]];
+        const ev = [], P = [0, 1, 2, 3, 4, 3, 2, 1];   // 人形の 手：のぼって、すこし おりる
+        for (let b = 0; b < 16; b++) { const ch = C[b % 8], s0 = b * 8;
+          P.forEach((k, j) => ev.push({ s: s0 + j, d: 1, i: "dharp", n: midi(ch[k]), v: j === 0 ? .1 : .07 }));
+          ev.push({ s: s0, d: 8, i: "deeppad", n: midi(ch[0]) - 12, v: .045 }); ev.push({ s: s0, d: 8, i: "softbass", n: midi(ch[0]) - 12, v: .12 });
+          if (b % 4 === 2) ev.push({ s: s0 + 6, d: 1, i: "ping", n: 86, v: .035 });   // 遠くの 音（しんでんの 鐘のような）
+        }
+        // うしろ半分：高い ところで ゆっくり 旋律（オルゴールの ように）
+        ev.push(...seq("A5:4 G5:2 F5:2 E5:6 -:2 F5:4 E5:2 D5:2 C#5:6 -:2 D5:4 E5:2 F5:2 G5:4 Bb5:4 A5:8 -:8", "dharp", .085, 64));
+        return ev;
+      }
+    },
+    shinkai: { // 深海の ナゾ：ずっしり 沈む。光の とどかない 暗さ（イ・フリギア）
+      title: "しんかいの ナゾ", scene: "深海", step: 60 / 66 / 2, bar: 8, bars: 8, echo: 0.45, build() {
+        const chords = ["Am", "Bb", "Am", "Bb", "Dm", "Bb", "Gm", "Am"];
+        // 低い チェロの 旋律：長く のばし、上には のぼらない
+        const mel = "A3:8 Bb3:6 A3:2 G3:4 F3:4 E3:8 F3:4 E3:2 D3:2 F3:6 E3:2 D3:4 Bb2:4 A2:8";
+        let ev = seq(mel, "cello", 0.09);
+        chords.forEach((cn, b) => {
+          const r = CH[cn], s0 = b * 8;
+          ev.push({ s: s0, d: 8, i: "softbass", n: 33 + ((r[0] - 9 + 24) % 12) - (r[0] % 12 > 9 ? 0 : 0), v: 0.22 });
+          r.forEach(x => ev.push({ s: s0, d: 8, i: "deeppad", n: 45 + ((x - 9 + 24) % 12), v: 0.05 }));
+          ev.push({ s: s0, d: 1, i: "kick", n: 0, v: 0.26 }); ev.push({ s: s0 + 1, d: 1, i: "kick", n: 0, v: 0.14 }); // ドクン（心臓の音）
+          if (b % 4 === 0) ev.push({ s: s0 + 4, d: 1, i: "ping", n: 88, v: 0.05 }); // 遠くの ソナー
+          if (b === 3 || b === 7) ev.push({ s: s0, d: 1, i: "timp", n: 28, v: 0.32 });
+        });
+        [0, 1, 2, 3].forEach(k => ev.push({ s: 60 + k, d: 1, i: "timp", n: 33, v: 0.12 + k * 0.05 })); // 最後に 低い ロール
+        return ev;
+      }
+    },
+    rare3: { // ★3が かかった：てごたえ あり（ボスより 一段 かるい 緊張）
+      title: "てごたえ あり！", scene: "★3が かかったとき", step: 60 / 140 / 2, bar: 8, bars: 16, echo: 0.2, build() {
+        const chords = ["Am", "F", "G", "E", "Am", "F", "Dm", "E"];
+        const mel = "A4:2 C5:2 E5:3 D5:1 C5:2 A4:2 C5:4 B4:2 D5:2 G5:3 F5:1 E5:6 -:2 A4:2 C5:2 E5:2 A5:2 G5:2 F5:2 E5:2 C5:2 D5:2 F5:2 A5:2 G5:2 G#5:4 E5:2 B4:2 " +
+          "E5:2 A5:2 C6:3 B5:1 A5:2 F5:2 A5:4 G5:2 B5:2 D6:3 C6:1 B5:6 -:2 C6:2 B5:2 A5:2 E5:2 F5:2 A5:2 C6:2 A5:2 D6:3 C6:1 A5:2 F5:2 E5:2 G#5:2 B5:2 E6:2";
+        let ev = seq(mel, "brass", 0.09);
+        for (let b = 0; b < 16; b++) {
+          const r = CH[chords[b % 8]], s0 = b * 8, root = 45 + ((r[0] - 9 + 24) % 12);
+          [0, 0, 12, 0, 7, 0, 12, 0].forEach((o, k) => ev.push({ s: s0 + k, d: 1, i: "bass", n: root - 12 + o, v: 0.16 }));
+          for (let k = 0; k < 8; k++) ev.push({ s: s0 + k, d: 1, i: "pizz", n: 69 + ((r[[0, 1, 2, 1][k % 4]] - 9 + 24) % 12), v: 0.06 });
+          [0, 4].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.45 }));
+          [2, 6].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.17 }));
+          for (let k = 0; k < 8; k++) ev.push({ s: s0 + k, d: 1, i: "hat", n: 0, v: k % 2 ? 0.035 : 0.06 });
+          if (b % 8 === 7) [48, 47, 45, 43].forEach((tn, k) => ev.push({ s: s0 + 4 + k, d: 1, i: "tom", n: tn, v: 0.32 }));
+        }
+        return ev;
+      }
+    },
+    nushi: { // ★5：うみの ぬし。ゆっくり 厳かな オルガン → 10秒で 突然 速く 攻めてくる（2周目からは 速い部分だけ くりかえす）
+      title: "うみの ぬし", scene: "★5（でんせつ）が かかったとき", step: 60 / 175 / 4, bar: 16, len: 120 + 16 + 128, loopFrom: 136, echo: 0.42, build() {
+        const ev = [];
+        // ① 前半：BPM70 の ゆっくり（8分音符 = 5ステップ）
+        const slowMel = "G5:4 Eb5:2 C5:2 Ab5:6 G5:2 F5:4 Ab5:2 C6:2";
+        seq(slowMel, "organ", 0.07).forEach(e => ev.push({ ...e, s: e.s * 5, d: e.d * 5 }));
+        const CHX = { Cm: [0, 3, 7], Ab: [8, 12, 15], Fm: [5, 8, 12], G: [7, 11, 14], Bb: [10, 14, 17] };
+        ["Cm", "Ab", "Fm"].forEach((cn, b) => {
+          const r = CHX[cn], s0 = b * 40;
+          r.forEach(x => { const n = 55 + ((x - 7 + 24) % 12); ev.push({ s: s0, d: 40, i: "organ", n, v: 0.04 }); ev.push({ s: s0, d: 40, i: "organ", n: n - 12, v: 0.03 }); });
+          [0, 10, 20, 30].forEach(k => ev.push({ s: s0 + k, d: 10, i: "pedal", n: 36 + (r[0] % 12) - (r[0] % 12 > 6 ? 12 : 0), v: 0.2 }));
+          if (b === 0) { ev.push({ s: 0, d: 1, i: "timp", n: 36, v: 0.4 }); r.forEach(x => ev.push({ s: 0, d: 15, i: "brass", n: 48 + (x % 12), v: 0.05 })); }
+        });
+        // ② 切りかえ：高い 和音が 鳴った 瞬間、ティンパニが 一気に 加速（16ステップ）
+        [59, 62, 67, 71, 74].forEach(n => ev.push({ s: 120, d: 16, i: "organ", n, v: 0.05 }));
+        ev.push({ s: 120, d: 16, i: "pedal", n: 31, v: 0.24 }); ev.push({ s: 120, d: 1, i: "crash", n: 0, v: 0.12 });
+        for (let k = 0; k < 16; k++) ev.push({ s: 120 + k, d: 1, i: "timp", n: 31 + (k >> 2), v: 0.08 + k * 0.02 });
+        [48, 47, 45, 43].forEach((tn, k) => ev.push({ s: 132 + k, d: 1, i: "tom", n: tn, v: 0.4 }));
+        // ③ 後半：BPM175 で 攻めたてる（16分音符 = 1ステップ）。ここだけ ループ
+        const F0 = 136, chords = ["Cm", "Cm", "Ab", "Bb", "Cm", "Fm", "G", "G"];
+        const fast = "C6:2 G5:2 Eb5:2 G5:2 C6:2 D6:2 Eb6:4 D6:2 C6:2 B5:2 C6:2 G5:4 Eb5:4 Ab5:2 C6:2 Eb6:2 C6:2 Ab5:2 C6:2 Eb6:4 D6:2 F6:2 D6:2 Bb5:2 F5:4 Bb5:4 " +
+          "G5:2 C6:2 Eb6:2 G6:2 F6:2 Eb6:2 D6:4 C6:2 Ab5:2 F5:2 Ab5:2 C6:4 F6:4 D6:2 B5:2 G5:2 B5:2 D6:2 F6:2 D6:4 B5:8 D6:4 G5:4";
+        seq(fast, "organ", 0.055, F0).forEach(e => ev.push(e));
+        seq(fast.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "lead", 0.035, F0).forEach(e => ev.push(e));
+        chords.forEach((cn, b) => {
+          const r = CHX[cn], s0 = F0 + b * 16, root = 36 + (r[0] % 12) - (r[0] % 12 > 6 ? 12 : 0);
+          for (let k = 0; k < 16; k += 2) ev.push({ s: s0 + k, d: 2, i: "pedal", n: root + (k % 4 ? 12 : 0), v: 0.2 });
+          [0, 3, 6, 10].forEach(k => r.forEach(x => ev.push({ s: s0 + k, d: 2, i: "organ", n: 55 + ((x - 7 + 24) % 12), v: 0.035 })));
+          [0, 6, 8, 11, 14].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.55 }));
+          [4, 12].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.25 }));
+          for (let k = 0; k < 16; k += 2) ev.push({ s: s0 + k, d: 1, i: "hat", n: 0, v: 0.05 });
+          if (b % 4 === 0) { ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.1 }); ev.push({ s: s0, d: 1, i: "timp", n: 36, v: 0.35 }); }
+          if (b === 7) [52, 50, 48, 47, 45, 43, 41, 40].forEach((tn, k) => ev.push({ s: s0 + 8 + k, d: 1, i: "tom", n: tn, v: 0.36 }));
+        });
+        return ev;
+      }
+    },
+    kitanoumi: { // 北の海：雪山の 少し勇ましい 4/4
+      title: "北の海へ", scene: "北の海・外洋", step: 60 / 128 / 2, bar: 8, bars: 16, echo: 0.22, build() {
+        const chords = ["Dm", "C", "Bb", "C", "Dm", "C", "Bb", "A", "Gm", "Am", "Bb", "C", "Dm", "Bb", "C", "A"];
+        const mel = "D5:3 E5:1 F5:2 A5:2 G5:3 F5:1 E5:2 C5:2 D5:3 C5:1 D5:2 F5:2 E5:4 C5:2 E5:2 " +
+          "D5:3 E5:1 F5:2 A5:2 C6:3 Bb5:1 A5:2 G5:2 F5:2 G5:2 A5:2 D6:2 C#6:6 -:2 " +
+          "Bb5:3 A5:1 G5:2 D5:2 C6:3 Bb5:1 A5:2 E5:2 D6:3 C6:1 Bb5:2 F5:2 G5:2 A5:2 Bb5:2 C6:2 " +
+          "D6:6 A5:2 Bb5:3 A5:1 G5:2 F5:2 E5:2 G5:2 C6:2 E6:2 A5:4 -:2 A4:1 C#5:1";
+        let ev = seq(mel, "brass", 0.11);
+        chords.forEach((cn, b) => {
+          const r = CH[cn], s0 = b * 8, root = 48 + (r[0] % 12);
+          [0, 0, 12, 0, 0, 0, 12, 7].forEach((o, k) => ev.push({ s: s0 + k, d: 1, i: "bass", n: root - 12 + o, v: 0.2 }));
+          r.forEach(x => ev.push({ s: s0, d: 8, i: "strings", n: 57 + ((x - 9 + 24) % 12), v: 0.035 }));
+          [0, 3, 4].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.55 }));
+          [2, 6].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.22 }));
+          for (let k = 0; k < 8; k++) ev.push({ s: s0 + k, d: 1, i: "hat", n: 0, v: k % 2 ? 0.05 : 0.08 });
+          if (b % 8 === 7) { [50, 47, 45, 43].forEach((tn, k) => ev.push({ s: s0 + 4 + k, d: 1, i: "tom", n: tn, v: 0.4 })); }
+          if (b % 8 === 0) ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.08 });
+          if (b >= 8) for (let k = 0; k < 8; k++) ev.push({ s: s0 + k, d: 1, i: "harp", n: 74 + r[k % 3] - (r[0] > 6 ? 12 : 0), v: 0.04 });
+        });
+        return ev;
+      }
+    },
+    sango: { // サンゴ礁：南の 島。琉球音階（ド・ミ・ファ・ソ・シ）の スチールドラム
+      title: "サンゴの しま", scene: "サンゴ礁", step: 60 / 108 / 2, bar: 8, bars: 16, echo: 0.3, build() {
+        const chords = ["C", "F", "G", "C", "C", "F", "G", "C", "Am", "F", "G", "Em", "F", "G", "C", "G"];
+        const mel = "E5:2 F5:1 G5:1 C6:3 B5:1 C6:2 B5:1 G5:1 F5:2 E5:2 F5:2 G5:2 B5:3 G5:1 C6:6 -:2 " +
+          "E5:2 F5:1 G5:1 C6:3 E6:1 F6:2 E6:1 C6:1 B5:2 G5:2 F5:2 G5:1 F5:1 E5:2 F5:2 C5:6 -:2 " +
+          "C6:3 B5:1 G5:2 E5:2 F5:3 G5:1 C6:2 F6:2 E6:2 C6:2 B5:2 G5:2 B5:4 E5:4 " +
+          "F5:2 E5:1 F5:1 G5:2 C6:2 B5:2 G5:2 F5:2 B5:2 C6:6 E6:2 G5:4 B5:2 G5:2";
+        let ev = seq(mel, "steel", 0.13);
+        chords.forEach((cn, b) => {
+          const r = CH[cn], s0 = b * 8, bn = 36 + (r[0] % 12); let fn = 36 + (r[2] % 12); if (fn < bn) fn += 12;
+          [[0, bn, 3], [3, bn, 1], [4, fn, 2], [6, bn + 12, 2]].forEach(([k, n, d]) => ev.push({ s: s0 + k, d, i: "softbass", n, v: 0.26 }));
+          [1, 3, 5, 7].forEach(k => r.forEach((x, j) => ev.push({ s: s0 + k + j * 0.04, d: 1, i: "uke", n: 60 + (x % 12), v: 0.05 })));
+          [0, 3, 4].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.24 }));
+          [[2, 76], [3, 76], [5, 71], [6, 76], [7, 71]].forEach(([k, n]) => ev.push({ s: s0 + k, d: 1, i: "bongo", n, v: 0.12 }));
+          for (let k = 0; k < 8; k++) ev.push({ s: s0 + k, d: 1, i: "shaker", n: 0, v: k % 2 ? 0.05 : 0.025 });
+          if (b >= 8) for (let k = 0; k < 8; k += 2) ev.push({ s: s0 + k, d: 2, i: "harp", n: 72 + (r[(k / 2) % 3] % 12), v: 0.035 });
+          if (b === 15) ev.push({ s: s0 + 6, d: 1, i: "crash", n: 0, v: 0.04 });
+        });
+        return ev;
+      }
+    },
+    seseragi: { // 川と森：渓流の すずしい 空気。ヨナ抜きの 明るい 五音（レ・ミ・ファ#・ラ・シ）
+      title: "せせらぎの 森", scene: "川と森", step: 60 / 84 / 2, bar: 8, bars: 16, echo: 0.36, build() {
+        const chords = ["D", "Bm", "G", "A", "D", "Bm", "Em", "A", "G", "D", "Em", "Bm", "G", "A", "D", "D"];
+        const mel = "F#5:3 A5:1 B5:2 A5:2 F#5:4 E5:2 D5:2 E5:3 F#5:1 A5:2 B5:2 A5:6 -:2 " +
+          "F#5:3 A5:1 D6:2 B5:2 A5:3 B5:1 A5:2 F#5:2 E5:3 F#5:1 E5:2 D5:2 E5:6 -:2 " +
+          "B5:3 D6:1 E6:2 D6:2 A5:4 F#5:2 A5:2 B5:3 A5:1 F#5:2 E5:2 F#5:6 -:2 " +
+          "D5:2 E5:2 F#5:2 A5:2 B5:3 A5:1 E5:4 F#5:2 E5:2 D5:4 -:8";
+        let ev = seq(mel, "flute", 0.17);
+        [0, 32, 64, 96].forEach(s => ev.push({ s, d: 32, i: "stream", n: 0, v: 0.035 }));
+        chords.forEach((cn, b) => {
+          const r = CH[cn], s0 = b * 8, bn = 38 + ((r[0] - 2 + 12) % 12); let fn = bn + ((r[2] - r[0] + 12) % 12);
+          ev.push({ s: s0, d: 4, i: "softbass", n: bn, v: 0.2 }); ev.push({ s: s0 + 4, d: 4, i: "softbass", n: fn, v: 0.15 });
+          r.forEach(x => ev.push({ s: s0, d: 8, i: "strings", n: 62 + ((x - 2 + 12) % 12), v: 0.012 }));
+          const arp = [r[0], r[1], r[2], r[0] + 12, r[2], r[1] + 12, r[2] + 12, r[1] + 12];
+          arp.forEach((x, k) => ev.push({ s: s0 + k, d: 1, i: "koto", n: 62 + ((x - 2 + 24) % 24), v: k % 4 === 0 ? 0.06 : 0.04 }));
+          if (b % 2 === 1) ev.push({ s: s0 + 5, d: 1, i: "drop", n: 88 + (b * 5) % 7, v: 0.05 });
+          if (b % 4 === 2) ev.push({ s: s0 + 2.5, d: 1, i: "drop", n: 93, v: 0.04 });
+          if (b === 2 || b === 9 || b === 13) ev.push({ s: s0 + 6, d: 1, i: "bird", n: 0, v: 0.025 });
+          if (b >= 8) for (let k = 0; k < 8; k += 2) ev.push({ s: s0 + k + 1, d: 1, i: "harp", n: 74 + ((r[(k / 2) % 3] - 2 + 12) % 12), v: 0.025 });
+        });
+        return ev;
+      }
+    },
+    gokkan: { // 北の海：極寒。もう もどれない。ドラムンベース（BPM172）と 氷の ベル
+      title: "ごっかんの 海", scene: "北の海", step: 60 / 172 / 4, bar: 16, len: 64 + 256, loopFrom: 64, echo: 0.38, build() {
+        const ev = [];
+        // ① はじまり（4小節）：ふぶきの 音と 氷の ベルだけ。最後に スネアが つめよる
+        [0, 16, 32, 48].forEach(s => ev.push({ s, d: 16, i: "wind", n: 0, v: s === 48 ? 0.09 : 0.06 }));
+        [50, 53, 57, 62].forEach(n => ev.push({ s: 0, d: 64, i: "icepad", n, v: 0.025 }));
+        "A5:4 D6:4 F6:4 A6:12 G6:4 E6:4 C#6:8 -:24".split(" ").reduce((s, tok) => { const [n, d] = tok.split(":"); if (n !== "-") ev.push({ s, d: +d, i: "icebell", n: UmiBGMmidi(n), v: 0.09 }); return s + +d; }, 0);
+        ev.push({ s: 0, d: 64, i: "reese", n: 26, v: 0.1 });
+        for (let k = 0; k < 16; k++) ev.push({ s: 48 + k, d: 1, i: "snare", n: 0, v: 0.04 + k * 0.012 });
+        // ② 本編（16小節）：ここだけ ループ
+        const F0 = 64, chords = ["Dm", "Dm", "Bb", "Bb", "Gm", "Gm", "A", "A"];
+        const mel = "D6:6 A5:2 F6:6 E6:2 D6:8 -:4 A5:2 C6:2 D6:6 Bb5:2 F6:6 D6:2 C6:8 -:8 " +
+          "Bb5:6 G5:2 D6:6 Bb5:2 A5:4 G5:4 F5:4 G5:4 A5:8 C#6:4 E6:4 G6:8 E6:4 C#6:4";
+        seq(mel, "icebell", 0.1, F0).forEach(e => ev.push(e));
+        seq(mel, "icebell", 0.1, F0 + 128).forEach(e => ev.push(e));
+        seq(mel.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "lead", 0.028, F0 + 128).forEach(e => ev.push(e));
+        for (let b = 0; b < 16; b++) {
+          const cn = chords[b % 8], r = CH[cn], s0 = F0 + b * 16, root = 26 + ((r[0] - 2 + 12) % 12);
+          if (b % 2 === 0) r.forEach(x => ev.push({ s: s0, d: 32, i: "icepad", n: 62 + ((x - 2 + 12) % 12), v: 0.022 }));
+          [[0, 6], [6, 4], [10, 6]].forEach(([k, d]) => ev.push({ s: s0 + k, d, i: "reese", n: root + (k === 6 && b % 2 ? 12 : 0), v: 0.16 }));
+          [0, 10].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.6 }));
+          [4, 12].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.3 }));
+          [7, 15].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.06 }));
+          if (b % 4 === 3) { ev.push({ s: s0 + 6, d: 1, i: "kick", n: 0, v: 0.45 }); ev.push({ s: s0 + 14, d: 1, i: "snare", n: 0, v: 0.18 }); }
+          for (let k = 0; k < 16; k++) ev.push({ s: s0 + k, d: 1, i: k % 4 === 2 ? "hat" : "rim", n: 0, v: k % 4 === 2 ? 0.05 : 0.018 });
+          if (b % 4 === 0) { ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.07 }); ev.push({ s: s0, d: 32, i: "wind", n: 0, v: 0.05 }); }
+        }
+        return ev;
+      }
+    },
+    daiou: { // 七つの海の 大王：ドラムとベースの 超アップテンポ（BPM176）。2小節の まえぶれ → 16小節を ループ
+      title: "七つの海の 大王", scene: "大王が かかったとき", step: 60 / 176 / 4, bar: 16, len: 32 + 256, loopFrom: 32, echo: 0.22, build() {
+        const ev = [];
+        // ① まえぶれ（2小節）：うなる ベースと 風。スネアが つめよって、王冠の 音で 爆発
+        ev.push({ s: 0, d: 32, i: "reese", n: 28, v: 0.14 }); ev.push({ s: 0, d: 32, i: "wind", n: 0, v: 0.07 });
+        [0, 16].forEach(s => [52, 59, 64].forEach(n => ev.push({ s, d: 3, i: "brass", n, v: 0.07 })));
+        [0, 3, 6].forEach(s => ev.push({ s, d: 1, i: "kick", n: 0, v: 0.55 }));
+        for (let k = 0; k < 8; k++) ev.push({ s: 16 + k * 2, d: 1, i: "snare", n: 0, v: 0.08 + k * 0.02 });
+        for (let k = 0; k < 8; k++) ev.push({ s: 24 + k, d: 1, i: "snare", n: 0, v: 0.18 + k * 0.03 });
+        [28, 30].forEach(s => ev.push({ s, d: 1, i: "tom", n: s === 28 ? 50 : 45, v: 0.3 }));
+        // ② 本編（16小節）：ここを くりかえす
+        const F0 = 32, chords = ["Em", "Em", "C", "B", "Em", "C", "Am", "B", "Em", "Em", "C", "B", "Em", "C", "Am", "B"];
+        const melA = "E5:3 G5:3 B5:2 A5:2 G5:2 F#5:2 G5:2 E5:4 B4:4 E5:2 G5:2 B5:4 C6:3 B5:3 A5:2 G5:2 A5:2 B5:4 F#5:8 D#5:4 F#5:4 " +
+          "E5:3 G5:3 B5:2 E6:4 D6:4 C6:3 B5:3 A5:2 G5:4 A5:4 B5:3 A5:3 G5:2 F#5:4 A5:4 B5:12 -:4";
+        const melB = "E6:2 E6:2 D6:2 E6:2 G6:4 F#6:4 E6:2 D6:2 B5:4 G5:4 B5:4 C6:2 C6:2 B5:2 C6:2 E6:4 D6:4 B5:8 D#6:8 " +
+          "E6:3 B5:3 G5:2 E6:4 F#6:4 G6:4 F#6:4 E6:4 D#6:4 E6:4 B5:4 G5:4 B5:4 E6:12 -:4";
+        seq(melA, "lead", 0.075, F0).forEach(e => ev.push(e));
+        seq(melB, "lead", 0.08, F0 + 128).forEach(e => ev.push(e));
+        seq(melA.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "brass", 0.045, F0).forEach(e => ev.push(e));
+        seq(melB.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "brass", 0.05, F0 + 128).forEach(e => ev.push(e));
+        for (let b = 0; b < 16; b++) {
+          const cn = chords[b], r = CH[cn], s0 = F0 + b * 16, root = 28 + ((r[0] - 4 + 12) % 12);
+          // うなる ベース（リース）：はねる リズムと オクターブ
+          [[0, 3], [3, 3], [6, 2], [8, 3], [11, 3], [14, 2]].forEach(([k, d], j) => ev.push({ s: s0 + k, d, i: "reese", n: root + (j === 2 || j === 5 ? 12 : 0), v: 0.17 }));
+          // 和音の スタブ（うらで ズバッ）
+          [2, 10].forEach(k => r.forEach(x => ev.push({ s: s0 + k, d: 1, i: "brass", n: 64 + ((x - 4 + 12) % 12), v: 0.035 })));
+          // ドラム（ブレイクビーツ）
+          [0, 10].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.62 }));
+          if (b % 2) ev.push({ s: s0 + 7, d: 1, i: "kick", n: 0, v: 0.4 });
+          [4, 12].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.34 }));
+          [7, 9, 14].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.07 }));
+          for (let k = 0; k < 16; k++) ev.push({ s: s0 + k, d: 1, i: k % 2 ? "hat" : "rim", n: 0, v: k % 2 ? 0.055 : 0.022 });
+          if (b % 4 === 0) ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.08 });
+          if (b % 8 === 7) { for (let k = 8; k < 16; k++) ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.12 + (k - 8) * 0.03 }); [12, 14].forEach(k => ev.push({ s: s0 + k, d: 1, i: "tom", n: k === 12 ? 50 : 45, v: 0.28 })); }
+        }
+        return ev;
+      }
+    },
+    tanken: { // 2026-11-18 たから タブ：冒険に 出る 前の 勇ましい マーチ（オリジナル）。1周 約33秒、5小節めから くりかえす
+      title: "たんけんの はじまり", scene: "たから タブ（ガチャを まわす 前）", step: 60 / 116 / 4, bar: 16, bars: 16, loopFrom: 64, echo: 0.16, build() {
+        const ev = [];
+        seq("-:8 G3:3 G3:1 C4:4 D4:12 -:4 -:8 G3:3 G3:1 D4:4 E4:8 F4:4 G4:4", "brass", 0.07).forEach(e => ev.push(e));
+        for (let b = 0; b < 4; b++) { const s0 = b * 16; [36, 43].forEach(n => ev.push({ s: s0, d: 16, i: "strings", n, v: 0.035 })); [0, 8].forEach(k => ev.push({ s: s0 + k, d: 2, i: "timp", n: b % 2 ? 31 : 36, v: 0.18 + b * 0.03 }));
+          [0, 3, 4, 8, 11, 12].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.05 + b * 0.02 })); }
+        for (let k = 56; k < 64; k++) ev.push({ s: k, d: 1, i: "snare", n: 0, v: 0.08 + (k - 56) * 0.025 });
+        const chords = ["C", "C", "F", "C", "Am", "F", "G", "G", "Am", "F", "Dm", "G"];
+        const mel = "G4:3 C5:1 D5:4 E5:4 G5:4 F5:3 E5:1 D5:4 C5:8 A4:3 C5:1 F5:4 A5:6 G5:2 E5:3 D5:1 C5:4 G5:8 " +
+          "A4:3 C5:1 E5:4 A5:4 G5:4 F5:3 A5:1 C6:4 A5:4 F5:4 G5:3 F5:1 E5:4 D5:4 B4:4 D5:4 G5:4 G5:2 A5:2 B5:4 " +
+          "C6:6 B5:2 A5:8 A5:3 G5:1 F5:4 C6:8 D6:3 C6:1 A5:4 F5:4 D5:4 G5:4 B5:4 D6:4 G5:4";
+        seq(mel, "brass", 0.075, 64).forEach(e => ev.push(e));
+        seq(mel.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "strings", 0.03, 64).forEach(e => ev.push(e));
+        for (let b = 0; b < 12; b++) {
+          const r = CH[chords[b]], s0 = 64 + b * 16, root = 36 + r[0] - (r[0] > 7 ? 12 : 0), fifth = root + 7, bridge = b >= 8;
+          [0, 4, 8, 12].forEach((k, j) => ev.push({ s: s0 + k, d: 3, i: "bass", n: j % 2 ? fifth : root, v: 0.15 }));
+          [2, 6, 10, 14].forEach(k => r.forEach(x => ev.push({ s: s0 + k, d: 2, i: "strings", n: 60 + (x % 12), v: 0.022 })));
+          [0, 8].forEach(k => ev.push({ s: s0 + k, d: 2, i: "timp", n: root, v: 0.22 }));
+          [0, 3, 4, 6, 8, 11, 12, 14].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: k % 4 ? 0.07 : 0.16 }));
+          [0, 8].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.45 }));
+          if (b === 0 || b === 8) ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.09 });
+          if (bridge) r.forEach(x => ev.push({ s: s0, d: 16, i: "strings", n: 48 + (x % 12), v: 0.025 }));
+          if (b === 11) { for (let k = 8; k < 16; k++) ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.1 + (k - 8) * 0.025 }); [12, 14].forEach(k => ev.push({ s: s0 + k, d: 1, i: "tom", n: k === 12 ? 50 : 45, v: 0.3 })); }
+        }
+        return ev;
+      }
+    },
+    takara: { // 2026-11-18 たからさがし（ガチャ）専用：ワクワク・ドキドキ。1周 約15秒（8小節）、3小節めから くりかえす
+      title: "しんでんの たからさがし", scene: "たから（ガチャ）（前の 曲。いまは つかわない）", step: 60 / 132 / 4, bar: 16, bars: 8, loopFrom: 32, echo: 0.14, build() {
+        const ev = [];
+        seq("D4:2 E4:2 F#4:2 G#4:2 A4:2 C#5:2 D5:2 E5:2 F#5:2 G#5:2 A5:2 C#6:2 D6:4 E6:4", "harp", 0.07).forEach(e => ev.push(e));
+        [[0, 50], [16, 52]].forEach(([s, n]) => [n - 12, n - 5, n, n + 4].forEach(x => ev.push({ s, d: 16, i: "strings", n: x, v: 0.03 })));
+        for (let b = 0; b < 2; b++) { [0, 3, 8, 11].forEach(k => ev.push({ s: b * 16 + k, d: 1, i: "kick", n: 0, v: k % 8 ? 0.38 : 0.55 })); }
+        for (let k = 16; k < 32; k += 1) ev.push({ s: k, d: 1, i: "snare", n: 0, v: 0.03 + (k - 16) * 0.016 });
+        for (let k = 0; k < 32; k += 2) ev.push({ s: k, d: 1, i: "timp", n: 38, v: 0.06 + k * 0.006 });
+        ev.push({ s: 24, d: 8, i: "brass", n: 57, v: 0.04 }); ev.push({ s: 24, d: 8, i: "brass", n: 61, v: 0.035 });
+        const chords = ["D", "Bm", "G", "A", "Em", "A"], mel =
+          "D5:2 F#5:2 A5:4 F#5:2 A5:2 D6:4 C#6:4 B5:2 A5:2 F#5:4 B5:4 G5:2 B5:2 D6:4 B5:2 D6:2 G6:4 F#6:4 E6:4 C#6:4 A5:4 " +
+          "E5:2 G5:2 B5:2 E6:2 D6:2 B5:2 G5:2 B5:2 A5:2 C#6:2 E6:2 A6:2 G6:4 E6:4";
+        seq(mel, "lead", 0.075, 32).forEach(e => ev.push(e));
+        seq(mel.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "flute", 0.05, 32).forEach(e => ev.push(e));
+        for (let b = 0; b < 6; b++) {
+          const r = CH[chords[b]], s0 = 32 + b * 16, root = 38 + ((r[0] - 2 + 12) % 12) - (r[0] > 7 ? 12 : 0), build = b >= 4;
+          for (let j = 0; j < 16; j += 2) ev.push({ s: s0 + j, d: 2, i: "bass", n: root + (j % 4 === 2 ? 12 : 0), v: 0.16 });
+          for (let j = 0; j < 16; j++) ev.push({ s: s0 + j, d: 1, i: "pizz", n: 62 + ((r[j % 3] - 2 + 12) % 12) + (j % 8 >= 4 ? 12 : 0), v: 0.045 });
+          r.forEach(x => ev.push({ s: s0, d: 16, i: "strings", n: 62 + ((x - 2 + 12) % 12), v: 0.025 }));
+          [0, 3, 8, 11].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: k % 8 ? 0.4 : 0.58 }));
+          [4, 12].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.24 }));
+          for (let j = 0; j < 16; j += 2) ev.push({ s: s0 + j, d: 1, i: "hat", n: j % 4 === 2 ? 1 : 0, v: 0.045 });
+          for (let j = 1; j < 16; j += 2) ev.push({ s: s0 + j, d: 1, i: "shaker", n: 0, v: 0.025 });
+          if (b === 0) ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.1 });
+          if (build) {
+            [0, 4, 8, 12].forEach(k => r.forEach(x => ev.push({ s: s0 + k, d: 2, i: "brass", n: 62 + ((x - 2 + 12) % 12), v: 0.04 })));
+            if (b === 5) { for (let k = 0; k < 16; k++) ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.08 + k * 0.016 }); [8, 10, 12, 14].forEach((k, i) => ev.push({ s: s0 + k, d: 1, i: "tom", n: 52 - i * 3, v: 0.32 })); ev.push({ s: s0, d: 16, i: "timp", n: 45, v: 0.25 }); }
+          }
+        }
+        return ev;
+      }
+    },
+    iseki: { // 2026-11-18 ガチャ曲の こうほA：いせきの おいかけっこ（ニ短調・ギャロップ）。1周 約17秒（10小節）、3小節めから くりかえす
+      title: "いせきの おいかけっこ", scene: "たから（ガチャ）を まわしたとき（こうほA）", step: 60 / 140 / 4, bar: 16, bars: 10, loopFrom: 32, echo: 0.14, build() {
+        const ev = [], gal = (s0, n, v, i = "bass") => [0, 4, 8, 12].forEach(k => [[0, 2], [2, 1], [3, 1]].forEach(([o, d]) => ev.push({ s: s0 + k + o, d, i, n, v })));
+        // 1〜2小節め：いせきの 入り口。ひくい 弦が「タッタカ タッタカ」と かけだし、角笛が よぶ
+        for (let b = 0; b < 2; b++) { gal(b * 16, 38, 0.12 + b * 0.03); ev.push({ s: b * 16, d: 16, i: "strings", n: 50, v: 0.03 }); ev.push({ s: b * 16, d: 16, i: "strings", n: 57, v: 0.025 }); [0, 8].forEach(k => ev.push({ s: b * 16 + k, d: 2, i: "timp", n: 38, v: 0.2 + b * 0.05 })); }
+        seq("-:8 A3:2 A3:2 D4:4 -:4 F4:2 E4:2 D4:4 A3:4", "brass", 0.07).forEach(e => ev.push(e));
+        for (let k = 16; k < 32; k++) ev.push({ s: k, d: 1, i: "snare", n: 0, v: 0.04 + (k - 16) * 0.017 });
+        [24, 26, 28, 30].forEach((k, i) => ev.push({ s: k, d: 1, i: "tom", n: 50 - i * 3, v: 0.3 }));
+        // 3〜10小節め：にげろ！ 勇ましい おいかけっこの テーマ（Dm → B♭ → C → A ／ Dm → B♭ → Gm → A）
+        const chords = ["Dm", "Bb", "C", "A", "Dm", "Bb", "Gm", "A"], mel =
+          "D5:3 D5:1 F5:4 A5:6 G5:2 F5:3 E5:1 D5:4 Bb4:8 C5:3 E5:1 G5:4 C6:6 Bb5:2 A5:4 G5:2 F5:2 E5:4 C#5:4 " +
+          "D5:3 F5:1 A5:4 D6:6 C6:2 Bb5:3 A5:1 G5:4 F5:4 D5:4 G5:3 Bb5:1 D6:4 C6:2 Bb5:2 A5:2 G5:2 A5:8 E5:4 C#6:4";
+        seq(mel, "brass", 0.075, 32).forEach(e => ev.push(e));
+        seq(mel, "lead", 0.035, 32).forEach(e => ev.push(e));
+        seq(mel.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "strings", 0.03, 32).forEach(e => ev.push(e));
+        for (let b = 0; b < 8; b++) {
+          const r = CH[chords[b]], s0 = 32 + b * 16, o = (r[0] - 2 + 12) % 12, root = 38 + o - (o > 6 ? 12 : 0), late = b >= 4;
+          gal(s0, root, 0.15);
+          r.forEach(x => ev.push({ s: s0, d: 16, i: "strings", n: 62 + ((x - 2 + 12) % 12), v: 0.024 }));
+          [0, 8].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.55 }));
+          [4, 12].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.22 }));
+          [0, 4, 8, 12].forEach(k => [2, 3].forEach(j => ev.push({ s: s0 + k + j, d: 1, i: "hat", n: 0, v: 0.04 })));   // ギャロップの きざみ
+          ev.push({ s: s0, d: 2, i: "timp", n: root + 12 > 50 ? root : root + 12, v: 0.22 });
+          if (b === 0 || b === 4) ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.1 });
+          if (late) [0, 6, 12].forEach(k => r.forEach(x => ev.push({ s: s0 + k, d: 2, i: "brass", n: 50 + ((x - 2 + 12) % 12), v: 0.035 })));   // 後半：ブラスの「ジャン・ジャン」
+          if (b === 7) { for (let k = 0; k < 16; k++) ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.08 + k * 0.016 }); [8, 10, 12, 14].forEach((k, i) => ev.push({ s: s0 + k, d: 1, i: "tom", n: 52 - i * 3, v: 0.32 })); }
+        }
+        return ev;
+      }
+    },
+    chizu: { // 2026-11-18 ガチャ曲の こうほB：たからの 地図を ひらけ（ハ長調・勇ましい マーチ）。「たんけんの はじまり」の 角笛の 形を うけつぐ。1周 約19秒（10小節）、3小節めから くりかえす
+      title: "たからの 地図を ひらけ", scene: "たから（ガチャ）を まわしたとき（こうほB）", step: 60 / 128 / 4, bar: 16, bars: 10, loopFrom: 32, echo: 0.16, build() {
+        const ev = [];
+        // 1〜2小節め：地図を ひろげる。ティンパニの ロールが ふくらみ、「たんけんの はじまり」と 同じ 角笛（ソ・ソ・ド・レ）が 高く ひびく
+        for (let k = 0; k < 32; k++) ev.push({ s: k, d: 1, i: "timp", n: 43, v: 0.05 + k * 0.007 });
+        seq("G4:3 G4:1 C5:4 D5:4 E5:4 E5:3 E5:1 G5:4 C6:8", "brass", 0.075).forEach(e => ev.push(e));
+        [[0, "C"], [16, "G"]].forEach(([s, c]) => CH[c].forEach(x => ev.push({ s, d: 16, i: "strings", n: 48 + x, v: 0.03 })));
+        seq("C5:1 E5:1 G5:1 C6:1 E6:1 G6:1 C7:2", "harp", 0.05, 24).forEach(e => ev.push(e));
+        for (let k = 24; k < 32; k++) ev.push({ s: k, d: 1, i: "snare", n: 0, v: 0.08 + (k - 24) * 0.025 });
+        // 3〜10小節め：勇ましい テーマ（C → Am → F → G ／ C → Em → F → G）。「ターン・タ」と はねる 行進の リズム
+        const chords = ["C", "Am", "F", "G", "C", "Em", "F", "G"], mel =
+          "E5:3 G5:1 C6:4 B5:2 A5:2 G5:4 A5:3 C6:1 E6:4 D6:4 C6:4 C6:3 A5:1 F5:4 A5:2 C6:2 F6:4 E6:4 D6:4 B5:4 G5:4 " +
+          "E5:3 G5:1 C6:4 E6:6 D6:2 B5:3 G5:1 E5:4 G5:4 B5:4 A5:3 C6:1 F6:4 E6:2 D6:2 C6:4 D6:6 C6:2 B5:4 G5:4";
+        seq(mel, "brass", 0.075, 32).forEach(e => ev.push(e));
+        seq(mel.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "strings", 0.03, 32).forEach(e => ev.push(e));
+        for (let b = 0; b < 8; b++) {
+          const r = CH[chords[b]], s0 = 32 + b * 16, root = 36 + r[0] - (r[0] > 7 ? 12 : 0), late = b >= 4;
+          [0, 4, 8, 12].forEach((k, j) => ev.push({ s: s0 + k, d: 3, i: "bass", n: j % 2 ? root + 7 : root, v: 0.15 }));
+          [2, 6, 10, 14].forEach(k => r.forEach(x => ev.push({ s: s0 + k, d: 1, i: "pizz", n: 60 + (x % 12), v: 0.04 })));
+          [0, 8].forEach(k => ev.push({ s: s0 + k, d: 2, i: "timp", n: root, v: 0.22 }));
+          [0, 3, 4, 6, 8, 11, 12, 14].forEach(k => ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: k % 4 ? 0.07 : 0.17 }));
+          [0, 8].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.5 }));
+          for (let j = 0; j < 16; j += 2) ev.push({ s: s0 + j, d: 1, i: "hat", n: j % 4 === 2 ? 1 : 0, v: 0.035 });
+          if (b === 0 || b === 4) ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.1 });
+          if (late) for (let j = 0; j < 16; j += 2) ev.push({ s: s0 + j, d: 2, i: "harp", n: 72 + (r[(j / 2) % 3] % 12) + (j >= 8 ? 12 : 0), v: 0.035 });   // 後半：ハープが きらきら
+          if (b === 7) { for (let k = 8; k < 16; k++) ev.push({ s: s0 + k, d: 1, i: "snare", n: 0, v: 0.1 + (k - 8) * 0.025 }); [12, 14].forEach(k => ev.push({ s: s0 + k, d: 1, i: "tom", n: k === 12 ? 50 : 45, v: 0.3 })); }
+        }
+        return ev;
+      }
+    },
+    hikariuo: { // 2026-11-18 ガチャ曲の こうほC：やみを すすむ ひかりの さかな。ニ長調に リディアの ひびき（ソ♯）。こわさより 興味が 先に 立つ。1周 約20秒（10小節）、3小節めから くりかえす
+      title: "やみを すすむ ひかりの さかな", scene: "たから（ガチャ）を まわしたとき（11/18 この曲に 決定）", step: 60 / 120 / 4, bar: 16, bars: 10, loopFrom: 32, echo: 0.34, build() {
+        const ev = [];
+        [38, 45].forEach(n => ev.push({ s: 0, d: 32, i: "deeppad", n, v: 0.05 }));
+        ev.push({ s: 0, d: 32, i: "softbass", n: 26, v: 0.1 });
+        [0, 12].forEach(s => ev.push({ s, d: 1, i: "ping", n: 86, v: 0.03 }));
+        seq("-:8 A5:2 -:2 D6:2 -:2 E6:2 G#6:2 A6:4 B6:2 C#7:2 D7:4 -:4", "icebell", 0.045).forEach(e => ev.push(e));
+        for (let k = 16; k < 32; k += 2) ev.push({ s: k, d: 1, i: "shaker", n: 0, v: 0.012 + (k - 16) * 0.002 });
+        for (let k = 24; k < 32; k++) ev.push({ s: k, d: 1, i: "dharp", n: [62, 64, 66, 68, 69, 71, 73, 74][k - 24], v: 0.05 });
+        const C = [[38, 50, 54, 57], [40, 52, 56, 59], [35, 47, 50, 54], [33, 45, 49, 52], [38, 50, 54, 57], [40, 52, 56, 59], [31, 43, 47, 50], [33, 45, 49, 52]], mel =
+          "A4:2 D5:2 E5:2 F#5:4 A5:2 G#5:2 A5:2 B5:4 G#5:2 E5:2 F#5:2 G#5:2 B5:4 D6:6 C#6:2 B5:4 F#5:4 E5:2 F#5:2 A5:2 C#6:2 E6:8 " +
+          "F#6:4 E6:2 D6:2 A5:4 F#5:4 G#5:2 B5:2 E6:4 D6:2 B5:2 G#5:4 B5:2 D6:2 G6:6 F#6:2 E6:4 C#6:2 E6:2 A6:8 -:4";
+        seq(mel, "icebell", 0.08, 32).forEach(e => ev.push(e));
+        seq(mel.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "flute", 0.055, 32).forEach(e => ev.push(e));
+        for (let b = 0; b < 8; b++) {
+          const c = C[b], s0 = 32 + b * 16, late = b >= 4;
+          for (let j = 0; j < 16; j += 2) ev.push({ s: s0 + j, d: 2, i: "softbass", n: c[0] + (j % 8 === 6 ? 12 : 0), v: 0.17 });
+          ev.push({ s: s0, d: 16, i: "deeppad", n: c[0], v: 0.04 });
+          c.slice(1).forEach(n => ev.push({ s: s0, d: 16, i: "strings", n: n + 12, v: 0.02 }));
+          [0, 1, 2, 3, 2, 1, 2, 3].forEach((k, j) => ev.push({ s: s0 + j * 2, d: 2, i: "dharp", n: c[k] + 24, v: j ? 0.04 : 0.055 }));
+          [0, 10].forEach(k => ev.push({ s: s0 + k, d: 1, i: "kick", n: 0, v: 0.42 }));
+          [4, 12].forEach(k => ev.push({ s: s0 + k, d: 1, i: "rim", n: 0, v: 0.08 }));
+          for (let j = 1; j < 16; j += 2) ev.push({ s: s0 + j, d: 1, i: "shaker", n: 0, v: 0.022 });
+          if (b % 2 === 1) ev.push({ s: s0 + 8, d: 1, i: "ping", n: 86, v: 0.022 });
+          if (late) { ev.push({ s: s0, d: 2, i: "timp", n: c[0] + 12, v: 0.14 }); ev.push({ s: s0 + 8, d: 1, i: "snare", n: 0, v: 0.08 }); }
+          if (b === 4) ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.06 });
+          if (b === 7) for (let k = 8; k < 16; k++) ev.push({ s: s0 + k, d: 1, i: "dharp", n: [74, 76, 78, 80, 81, 83, 85, 86][k - 8], v: 0.05 });
+        }
+        return ev;
+      }
+    },
+    boss: { // ★4・★5ヒット：ボス戦の 速い 曲 4/4（16分）
+      title: "おおものが かかった！", scene: "★4が かかったとき", step: 60 / 168 / 4, bar: 16, bars: 16, echo: 0.15, build() {
+        const chords = ["Em", "C", "D", "B", "Em", "C", ["Am", "B"], "B"];
+        const melA = "B4:3 E5:3 G5:2 F#5:2 E5:2 B4:4 C5:3 E5:3 G5:2 A5:4 G5:4 F#5:3 A5:3 D6:2 C6:4 A5:4 B5:8 A5:2 G5:2 F#5:2 D#5:2 " +
+          "E5:3 G5:3 B5:2 A5:2 G5:2 E5:4 E6:6 D6:2 C6:4 B5:4 A5:4 C6:4 B5:4 D#6:4 B5:12 -:4";
+        const melB = "E5:2 E5:1 G5:3 B5:2 A5:2 G5:2 F#5:2 E5:2 G5:3 C6:3 E6:2 D6:4 C6:4 D6:3 F#6:3 A6:2 F#6:4 D6:4 D#6:8 F#6:4 B5:4 " +
+          "G6:3 F#6:3 E6:2 D6:2 C6:2 B5:4 C6:6 E6:2 G6:4 E6:4 C6:4 E6:4 D#6:4 F#6:4 E6:12 -:4";
+        let ev = seq(melA, "lead", 0.085).concat(seq(melB, "lead", 0.085, 128));
+        ev = ev.concat(seq(melA.replace(/(\D)(\d)(?=:)/g, (m, a, o) => a + (o - 1)), "brass", 0.05)); // 1オクターブ下で 重ねる（1回目）
+        for (let b = 0; b < 16; b++) {
+          const cn = chords[b % 8], parts = Array.isArray(cn) ? cn : [cn], s0 = b * 16;
+          parts.forEach((p, k) => {
+            const r = CH[p], w = 16 / parts.length, root = 40 + ((r[0] - 4 + 12) % 12);
+            const pat = [0, 0, 12, 0, 0, 12, 0, 0, 12, 0, 0, 12, 0, 12, 0, 12];
+            for (let j = 0; j < w; j++) ev.push({ s: s0 + k * w + j, d: 1, i: "bass", n: root + pat[j], v: 0.17 });
+            [0, 3, 10].forEach(j => { if (j < w) r.forEach(x => ev.push({ s: s0 + k * w + j, d: 2, i: "brass", n: 59 + ((x - 11 + 24) % 12), v: 0.04 })); });
+          });
+          [0, 6, 8, 11].forEach(j => ev.push({ s: s0 + j, d: 1, i: "kick", n: 0, v: 0.6 }));
+          [4, 12].forEach(j => ev.push({ s: s0 + j, d: 1, i: "snare", n: 0, v: 0.26 }));
+          for (let j = 0; j < 16; j += 2) ev.push({ s: s0 + j, d: 1, i: "hat", n: j % 4 === 2 ? 1 : 0, v: 0.05 });
+          if (b % 4 === 0) ev.push({ s: s0, d: 1, i: "crash", n: 0, v: 0.1 });
+          if (b % 8 === 7) [52, 52, 50, 50, 47, 47, 45, 43].forEach((tn, k) => ev.push({ s: s0 + 8 + k, d: 1, i: "tom", n: tn, v: 0.38 }));
+          if (b % 2 === 0) ev.push({ s: s0, d: 1, i: "timp", n: 40, v: 0.3 });
+        }
+        return ev;
+      }
+    }
+  };
+
+  /* ---------- 再生 ---------- */
+  function makeBus(c, echoAmt) {
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(c.destination);
+    const master = c.createGain(); master.gain.value = 0.7; master.connect(comp);
+    const dl = c.createDelay(1), fb = c.createGain(), wet = c.createGain(), lp = c.createBiquadFilter();
+    dl.delayTime.value = 0.21; fb.gain.value = 0.32; wet.gain.value = echoAmt; lp.type = "lowpass"; lp.frequency.value = 2600;
+    const send = c.createGain(); send.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(master);
+    const dry = c.createGain(); dry.connect(master); dry.connect(send);
+    return { input: dry, master };
+  }
+  function scheduleOnce(c, out, song, ev, t0, from, to) {
+    ev.forEach(e => { if (e.s >= from && e.s < to) INST[e.i](c, out, e.n, t0 + e.s * song.step, e.d * song.step, e.v); });
+  }
+  // オフライン描画用（WAV書き出し）
+  G.UmiBGMRoom = {
+    SONGS, INST,
+    render(c, id, loops = 1) { const song = SONGS[id], ev = song.build(), bus = makeBus(c, song.echo), L = song.len || song.bar * song.bars, lf = song.loopFrom || 0; let t = 0.05; for (let k = 0; k < loops; k++) { const from = k ? lf : 0; scheduleOnce(c, bus.input, song, ev, t - from * song.step, from, L); t += (L - from) * song.step; } return t; },
+    // その場で ループ再生（先読み スケジューラー）
+    player(c) {
+      let cur = null, timer = null, bus = null;
+      return {
+        play(id) {
+          this.stop(); const song = SONGS[id], ev = song.build(), L = song.len || song.bar * song.bars, lf = song.loopFrom || 0; bus = makeBus(c, song.echo);
+          bus.master.gain.setValueAtTime(0.0001, c.currentTime); bus.master.gain.exponentialRampToValueAtTime(0.7, c.currentTime + 0.4);
+          const t0 = c.currentTime + 0.1; let done = 0; cur = { id, song, ev, L, t0, bus };
+          timer = setInterval(() => { const ahead = (c.currentTime + 0.25 - t0) / song.step; while (done < ahead) { const s = done < L ? done : lf + (done - L) % (L - lf), chunk = Math.min(L - s, 8); scheduleOnce(c, bus.input, song, ev, t0 + (done - s) * song.step, s, s + chunk); done += chunk; } }, 50);
+        },
+        stop() { if (timer) clearInterval(timer); timer = null; if (bus) { const b = bus; b.master.gain.cancelScheduledValues(c.currentTime); b.master.gain.setValueAtTime(b.master.gain.value, c.currentTime); b.master.gain.linearRampToValueAtTime(0.0001, c.currentTime + 0.4); setTimeout(() => { try { b.master.disconnect(); } catch (e) {} }, 600); } bus = null; cur = null; },
+        get playing() { return cur && cur.id; }
+      };
+    }
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+  const HALL_INFO = {
+    minato: { notes: "村の 朝のような ゆったりした 曲。フルートの メロディに、はじく 弦と ハープ。後半は ハープの 分散和音が 重なって、少しずつ 明るくなります。", tags: ["6/8拍子", "ゆったり", "ヘ長調", "約27秒で 1周"] },
+    asase: { notes: "浅い海や 川で 冒険を はじめる、のどかで 明るい 曲。フルートの メロディに、はねる ベースと 軽い ドラム。後半は ハープが 重なります。", tags: ["4/4拍子", "BPM116", "ト長調", "約33秒で 1周"] },
+    shinkai: { notes: "光の とどかない 深海に、ずっしり 沈んでいく 曲。低い チェロが ゆっくり 下がっていき、くぐもった 和音と 心臓のような 低い音、遠くの ソナーの 音が ひびきます。", tags: ["4/4拍子", "BPM66", "イ・フリギア（暗い 旋法）", "約29秒で 1周"] },
+    rare3: { notes: "★3が かかった時の「おっ！」の 曲。ボス戦より 一段 かるい 緊張感で、はじく 弦の きざみと 8ビートの ドラムに ブラスの メロディ。", tags: ["4/4拍子", "BPM140", "イ短調", "約27秒で 1周"] },
+    nushi: { notes: "★5（でんせつ）が かかった時の 曲。重く 厳かな パイプオルガンで ゆっくり 始まり、高い 和音が 鳴った 瞬間に ティンパニが 加速して、一気に 速い テンポで 攻めたてて きます。2周目からは 速い 部分だけを くりかえします。", tags: ["前半 BPM70 → 後半 BPM175", "ハ短調", "前半 約10秒＋後半 約11秒"] },
+    kitanoumi: { notes: "雪山へ 向かうような、少し 勇ましい 曲。ブラスの 主旋律に、8分音符で 走る ベースと ドラム。8小節ごとに タムの 決めで 盛りあがります。", tags: ["4/4拍子", "BPM128", "ニ短調", "約30秒で 1周"] },
+    boss: { notes: "★4が かかった時の ボス戦の 曲。16分音符で きざむ ベース、シンコペーションの ブラス、ティンパニ。2周目は メロディが 1段 高く なります。", tags: ["4/4拍子", "BPM168", "ホ短調", "約23秒で 1周"] }
+  };
+  HALL_INFO.sango = { notes: "サンゴ礁の 曲。南の 島の かぜを イメージして、沖縄の 琉球音階（ド・ミ・ファ・ソ・シ）で メロディを 作りました。スチールドラムの メロディに、裏拍で ちゃっ ちゃっと 鳴る ウクレレ、ボンゴと シェイカー。後半は ハープの 分散和音が 重なります。", tags: ["4/4拍子", "BPM108", "ハ長調・琉球音階", "約36秒で 1周"] };
+  HALL_INFO.seseragi = { notes: "川と森の 曲。渓流の すずしい 空気と、さらさら 流れる 水の 音。明るい 五つの 音（レ・ミ・ファ#・ラ・シ）だけで 作った フルートの メロディに、琴のような はじく 音の 分散和音。ときどき 水の しずくが ぽちゃん、遠くで 小鳥が 鳴きます。ドラムは 入れず、ゆったり 落ちつける 曲に しました。", tags: ["4/4拍子", "BPM84", "ニ長調・五音音階", "約46秒で 1周"] };
+  HALL_INFO.daiou = { notes: "七つの海の 大王が かかった時の 曲。うなる ベースと 風の 音から はじまり、王冠の ような ブラスの 和音。スネアが だんだん 速く つめよって、タムの「ドドン」で 本編へ。本編は BPM176の ドラムンベース。はねる ブレイクビーツと うなる リースベースの 上で、ミのマイナーの 勇ましい「王の テーマ」が 鳴る。後半は 一段 高く、たたみかけるように 攻める。", tags: ["ドラムンベース", "BPM176", "ホ短調", "はじまり 約3秒＋本編 約22秒"] };
+  HALL_INFO.gokkan = { notes: "北の海の 曲。「寒い 地に 来てしまった。もう もどれない」。はじまりは ふぶきの 音と 氷の ベルだけ。スネアが つめよって、ドラムンベースの 速い ビートに なだれこみます。うなる 低い ベース（リース・ベース）と、すきとおった 氷の ベルの メロディ。2周目からは 本編だけを くりかえし、後半は メロディが 重なって 厚く なります。", tags: ["ドラムンベース", "BPM172", "ニ短調", "はじまり 約6秒＋本編 約22秒"] };
+  HALL_INFO.hikari = { notes: "ふしぎな海の 曲。希望に みちた ふしぎな 海を イメージして、ニ長調に リディアの ひびき（ソ♯）を まぜました。ハープの 分散和音が まっすぐ 上へ のぼり、ときどき 氷の ベルが きらっと 光ります。後半は ベルと ハープが 同じ メロディを なぞります。たいこは 入れていません。", tags: ["4/4拍子", "BPM72", "ニ長調・リディアの ひびき", "約53秒で 1周"] };
+  HALL_INFO.fushigi = { notes: "ふしぎな海の もう1曲。くちた しんでんが しずむ 深い 海を イメージして、ニ短調に ナポリの 和音（ミ♭）を まぜた ふしぎな ひびき。ハープが のぼって 少し おりる 形を くりかえし、遠くで しんでんの 鐘のような 音が 鳴ります。後半は 高い ところで オルゴールのような メロディ。ゲームでは いまは つかわず、これからの 冥王（めいおう）などの ために とってあります。", tags: ["4/4拍子", "BPM58", "ニ短調・ナポリの 和音", "約66秒で 1周"] };
+  HALL_INFO.tanken = { notes: "たから タブを ひらいた ときの 曲。これから なぞの しんでんへ ふなでする、という 冒険の 前の マーチ。はじめは 遠くで 角笛が よぶように ブラスが 鳴り、ひくい 弦と ティンパニ、小さな 行進の スネア。スネアが つめよって、シンバルと いっしょに 勇ましい ブラスの テーマ（「ターン・タ」と はねる 行進の リズム）。後半は マイナーに かわって なぞの 遺跡に せまり、タムで また テーマへ もどります。メロディは オリジナルです。", tags: ["4/4拍子・マーチ", "BPM116", "ハ長調", "約33秒で 1周"] };
+  HALL_INFO.takara = { notes: "たから（ガチャ）を まわした ときだけ 流れる 専用の 曲。つりの 曲は 止まります。はじめの 2小節は、ハープが ふしぎな ひびき（リディア）で のぼり、心臓の ような キックと ティンパニ、スネアが つめよる「ドキドキ」。3小節めで シンバルと いっしょに 明るい「ワクワク」の テーマ（レ→シのマイナー→ソ→ラ）。7・8小節めは ブラスの きざみと スネアが つめより、タムで 頂上へ。1周 約15秒で、演出が 長い ときは 3小節めから くりかえします。箱を あけた しゅんかんに 曲は 止まり、箱の いろごとの ファンファーレ（こうかおん）に かわります。", tags: ["4/4拍子", "BPM132", "ニ長調", "約15秒で 1周"] };
+  HALL_INFO.iseki = { notes: "ガチャ曲の こうほA。いせきの 中で 大きな 岩に おいかけられる ような、ドキドキの おいかけっこ。はじめの 2小節は、ひくい 弦が「タッタカ タッタカ」と 馬の ように かけだし、角笛が よびかけます。タムの「ドン・ドン・ドン・ドン」で テーマへ。テーマは レのマイナー（ニ短調）の 勇ましい ブラス。ずっと ギャロップの リズムで 走りつづけ、後半は ブラスの「ジャン・ジャン」が 加わって、最後は スネアと タムで 頂上へ。いまの 曲より 少し 速く、少し あやしい ふんいきです。", tags: ["4/4拍子・ギャロップ", "BPM140", "ニ短調", "約17秒で 1周"] };
+  HALL_INFO.chizu = { notes: "ガチャ曲の こうほB。「たんけんの はじまり」の つづきの お話として 作りました。はじめは ティンパニの ロールが ふくらむ 中、たんけんの はじまりと 同じ 角笛の 形（ソ・ソ・ド・レ）が 一段 高く 鳴り、ハープが きらっと 上がります。テーマは ハ長調の まっすぐな ヒーローの マーチで、「ターン・タ」と はねる 行進の リズムも たんけんの はじまりと おそろい。後半は ハープの きらきらが 重なり、タムで テーマへ もどります。明るく 堂々とした ほうです。", tags: ["4/4拍子・マーチ", "BPM128", "ハ長調", "約19秒で 1周"] };
+  HALL_INFO.hikariuo = { notes: "ガチャ曲の こうほC。まっくらな 深海を、光る 魚が こわがらずに どんどん すすんでいく 曲。この 魚にとって 暗さは こわさではなく、まだ 知らない ものへの 興味。はじめの 2小節は、ひくい やみの 音と 遠くの ソナーだけ。そこに 氷の ベルが ひとつずつ ともって、一すじの 光が すいっと のぼります。テーマは、光の 魚（氷の ベルと フルート）が 自由気ままに はねる メロディ。下では 8分音符の ベースが「まえへ まえへ」と すすみ、ハープが 光の つぶの ように きらめきます。ニ長調に まぜた ソ♯（リディア）が「こわい」ではなく「ふしぎ」の ひびき。後半は ティンパニが 加わって もっと 深く、最後は ハープが かけのぼって、見たことの ない ふしぎに たどりつきます。", tags: ["4/4拍子", "BPM120", "ニ長調・リディアの ひびき", "約20秒で 1周"] };
+
 let running = null;
 function loadThree() { return new Promise((res, rej) => { if (window.THREE) return res(); const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"; sc.onload = () => res(); sc.onerror = rej; document.head.appendChild(sc); }); }
 function getPlayers() { try { const P = players, c = cur; if (!P || !c || !P[c]) return null; const me0 = P[c]; let residents = []; try { residents = Object.keys(SJ).filter(k => me0.sj && me0.sj[k] && me0.sj[k].pg >= SJ[k].pages.length && me0.hats && me0.hats[SJ[k].hat]).map(k => ({ key: k, name: SJ[k].name })); } catch (e) {}
@@ -490,7 +1077,7 @@ function closeTown() { if (!running) return; const r = running; running = null; 
   document.documentElement.classList.remove("twn-on");
   try { if (r.prevTab && r.prevTab !== "tsuri" && typeof setTab === "function") setTab(r.prevTab); } catch (e) {} try { if (typeof BGM !== "undefined") { BGM.pause(false); BGM.update(); } } catch (e) {} }
 window.umiTownOpen = openTown;
-const OVERLAY = '<canvas id="twn-cv"></canvas>\n<div class="top">\n  <div class="ttl"><b>うみべの まち</b><small>3Dの ためし</small></div>\n  <div class="tools">\n    <button class="tb" id="twn-rotL" type="button" aria-label="カメラを 左に まわす">↺</button>\n    <button class="tb" id="twn-rotR" type="button" aria-label="カメラを 右に まわす">↻</button>\n    <button class="tb" id="twn-snd" type="button" aria-pressed="true">おと</button>\n    <button class="tb back" id="twn-back" type="button">もどる</button>\n  </div>\n</div>\n<div class="panel" id="twn-panel" hidden><div class="fps" id="twn-fps"></div><button type="button" id="twn-lightBtn" aria-pressed="false">かるく する</button><button id="twn-dbgBtn" hidden></button></div>\n<div class="joy" id="twn-joy" hidden><i></i></div>\n<div id="twn-says"></div>\n<div class="bot">\n  <div class="hint" id="twn-hint">ゆびで なぞると あるくよ。いきたい ところを タップしても いいよ<br>かいだんを のぼった 大通りに おみせが あるよ。うみべ や さんばしの さきにも いってみてね</div>\n  <button class="enter" id="twn-enter" type="button" hidden></button>\n  <div class="who" id="twn-who" hidden></div>\n</div>\n<div class="tale" id="twn-tale" hidden><div class="tin"><div class="thd"><span class="tface"></span><div><small>むかしばなし</small><b class="tname"></b></div></div><h3 class="tt"></h3><p class="tb"></p><div class="tf"><small></small><p></p></div><div class="tdots"></div><div class="tact"><button type="button" class="tprev">まえ</button><button type="button" class="tnext">つぎの おはなし</button><button type="button" class="tclose">おわる</button></div></div></div>\n<div class="load" id="twn-load">まちを じゅんび中…</div>';
+const OVERLAY = '<canvas id="twn-cv"></canvas>\n<div class="top">\n  <div class="ttl"><b>うみべの まち</b><small>3Dの ためし</small></div>\n  <div class="tools">\n    <button class="tb" id="twn-rotL" type="button" aria-label="カメラを 左に まわす">↺</button>\n    <button class="tb" id="twn-rotR" type="button" aria-label="カメラを 右に まわす">↻</button>\n    <button class="tb" id="twn-snd" type="button" aria-pressed="true">おと</button>\n    <button class="tb back" id="twn-back" type="button">もどる</button>\n  </div>\n</div>\n<div class="panel" id="twn-panel" hidden><div class="fps" id="twn-fps"></div><button type="button" id="twn-lightBtn" aria-pressed="false">かるく する</button><button id="twn-dbgBtn" hidden></button></div>\n<div class="joy" id="twn-joy" hidden><i></i></div>\n<div id="twn-says"></div>\n<div class="bot">\n  <div class="hint" id="twn-hint">ゆびで なぞると あるくよ。いきたい ところを タップしても いいよ<br>かいだんを のぼった 大通りに おみせが あるよ。うみべ や さんばしの さきにも いってみてね</div>\n  <button class="enter" id="twn-enter" type="button" hidden></button>\n  <div class="who" id="twn-who" hidden></div>\n</div>\n<div class="hall" id="twn-hall" hidden><div class="hin"><div class="hcur"></div><div class="hhd"><small>うみの おんがくかい</small><b>おんがくの いえ</b><p>ききたい 曲を タップしてね。もう いちど タップすると とまるよ</p></div><div class="hlist"></div><button type="button" class="hclose">そとに でる</button></div></div>\n<div class="tale" id="twn-tale" hidden><div class="tin"><div class="thd"><span class="tface"></span><div><small>むかしばなし</small><b class="tname"></b></div></div><h3 class="tt"></h3><p class="tb"></p><div class="tf"><small></small><p></p></div><div class="tdots"></div><div class="tact"><button type="button" class="tprev">まえ</button><button type="button" class="tnext">つぎの おはなし</button><button type="button" class="tclose">おわる</button></div></div></div>\n<div class="load" id="twn-load">まちを じゅんび中…</div>';
 function build(root, opts) {
   let alive = true, raf = 0; const offs = [];
   const on = (t, ev, fn) => { t.addEventListener(ev, fn); offs.push(() => t.removeEventListener(ev, fn)); };
@@ -663,12 +1250,16 @@ const HP = ["#fde3d0", "#dff0f8", "#fff3c8", "#e6f4dc", "#fde8ee", "#e8e2f8", "#
 const RP = ["#e2674c", "#3e8ec8", "#e8a23a", "#4aa874", "#d8608a", "#7a66c8", "#c8543a"];
 const TP = ["#fffaf0", "#fff4e0"];
 [[-21, -5.6, 4.2, 3.3, 2], [-15, -5.6, 4.6, 3.3, 1], [-8.8, -5.7, 4.2, 3.4, 2], [8.8, -5.7, 4.2, 3.4, 2], [15, -5.6, 4.6, 3.3, 1], [21, -5.6, 4.2, 3.3, 2],
- [-20.5, -14.2, 4.6, 3.6, 2], [-13.6, -14.4, 4.2, 3.6, 2], [-6.9, -14.6, 3.8, 3.4, 2], [6.9, -14.6, 3.8, 3.4, 2], [13.6, -14.4, 4.2, 3.6, 2], [20.5, -14.2, 4.6, 3.6, 2]].forEach((h, i) =>
+ [-20.5, -14.2, 4.6, 3.6, 2], [-13.6, -14.4, 4.2, 3.6, 2], [-6.9, -14.6, 3.8, 3.4, 2], [6.9, -14.6, 3.8, 3.4, 2], [13.6, -14.4, 4.2, 3.6, 2], [20.5, -14.2, 4.6, 3.6, 2]].forEach((h, i) => i === 7 ? hall(h[0], h[1]) :
   house(h[0], h[1], h[2], h[3], h[4], HP[i % HP.length], RP[(i * 3) % RP.length], TP[i % 2], RP[(i * 5 + 2) % RP.length], { shut: i % 3 ? RP[(i * 2 + 1) % RP.length] : null, sign: i === 4 ? "#3e8ec8" : i === 9 ? "#e2674c" : null }));
 
 /* ================= お店（つりぐやさん・おもちゃやさん） ================= */
 function signTex(kind) { const [c, g] = mk(256, 128); g.fillStyle = "#fffaf0"; g.beginPath(); g.roundRect(4, 4, 248, 120, 22); g.fill(); g.strokeStyle = "#5a3e26"; g.lineWidth = 7; g.stroke();
   g.lineCap = "round"; g.lineJoin = "round";
+  if (kind === "hall") { g.fillStyle = "#5a3e26"; g.font = "900 34px sans-serif"; g.textAlign = "center"; g.fillText("おんがくの いえ", 128, 112);
+    const nt = (x, y, col, two) => { g.fillStyle = col; g.strokeStyle = col; g.lineWidth = 7; g.lineCap = "round"; g.beginPath(); g.ellipse(x, y, 13, 9, -.4, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x + 11, y - 3); g.lineTo(x + 11, y - 56);
+      if (two) { g.lineTo(x + 46, y - 64); g.lineTo(x + 46, y - 11); g.stroke(); g.beginPath(); g.ellipse(x + 35, y - 8, 13, 9, -.4, 0, TAU); g.fill(); } else { g.quadraticCurveTo(x + 32, y - 46, x + 30, y - 26); g.stroke(); } };
+    nt(52, 74, "#e2674c", false); nt(100, 70, "#3e8ec8", true); nt(178, 74, "#e8a23a", false); nt(214, 66, "#4aa874", false); return new THREE.MeshStandardMaterial({ map: tex(c), roughness: .6 }); }
   if (kind === "tackle") { g.strokeStyle = "#8a5a32"; g.lineWidth = 12; g.beginPath(); g.moveTo(24, 112); g.lineTo(96, 18); g.stroke(); g.strokeStyle = "#3a2a24"; g.lineWidth = 4; g.beginPath(); g.moveTo(96, 18); g.quadraticCurveTo(128, 22, 132, 60); g.stroke();
     g.lineWidth = 7; g.beginPath(); g.arc(124, 68, 10, -.2, Math.PI); g.stroke();
     g.fillStyle = "#2a8ad8"; g.strokeStyle = "#174a7a"; g.lineWidth = 5; g.beginPath(); g.ellipse(196, 66, 44, 28, 0, 0, TAU); g.fill(); g.stroke(); g.beginPath(); g.moveTo(154, 66); g.lineTo(130, 42); g.lineTo(130, 90); g.closePath(); g.fill(); g.stroke();
@@ -700,6 +1291,39 @@ SHOPS.forEach(sp => { const fz = sp.z + sp.d / 2;
   obC(sp.x + (sp.key === "tackle" ? -1.5 : 1.55), fz + (sp.key === "tackle" ? 1.1 : .75), .45); obC(sp.x + (sp.key === "tackle" ? 1.45 : -1.55), fz + .7, .4); obC(sp.x + (sp.key === "tackle" ? 2.45 : -2.45), fz + 1.15, .55); sp.door = new V3(sp.x, Y_UP, fz + 1.05); });
 
 
+
+/* ================= おんがくの いえ（2026-12-12） ================= */
+var hallDoor, hallNotes;   // var：家の ならびを 作る ときに 先に つかうので
+function hall(x, z) { const w = 4.2, d = 3.6, fz = d / 2; hallNotes = hallNotes || [];
+  withBase(x, Y_UP, z, 0, () => {
+    put(RB(w + .6, .4, d + .6, .1), M("#cdb896"), 0, .2, 0);
+    put(RB(w, 3.4, d, .16), M("#f6eefc"), 0, .4 + 1.7, 0);
+    put(RB(w + .16, .22, d + .16, .07), M("#7a66c8"), 0, 3.85, 0); put(RB(w + .16, .18, d + .16, .06), M("#7a66c8"), 0, .5, 0);
+    const dome = G("hdome", () => new THREE.SphereGeometry(1.95, 32, 14, 0, TAU, 0, Math.PI / 2));
+    put(dome, M("#4aa8c8"), 0, 3.95, 0, { s: [1.05, .85, .9] });
+    put(CYL(.05, .05, 1, 6), DARK, 0, 5.9, 0); put(SPH(.2, 14, 10), M("#ffd84a", { p: { map: null, metalness: .3, roughness: .3 } }), 0, 5.6, 0);
+    put(RB(.6, .38, .05, .03), M("#e2674c"), .32, 6.2, 0);
+    // 入口：白い はしらと 紫の やね、赤い 大きな とびら
+    [-1, 1].forEach(sx => { put(CYL(.17, .2, 2.5, 14), M("#fffaf0"), sx * 1.25, .4 + 1.25, fz + .6); put(RB(.5, .16, .5, .05), M("#fffaf0"), sx * 1.25, .48, fz + .6); });
+    put(RB(3.3, .26, 1.3, .1), M("#7a66c8"), 0, 2.98, fz + .45);
+    put(RB(1.4, 2.1, .16, .1), M("#c8543a"), 0, .4 + 1.05, fz + .04); put(RB(.06, 2, .05, .02), M("#8a3a2a"), 0, .4 + 1.05, fz + .13);
+    [-.18, .18].forEach(dx => put(SPH(.06, 8, 6), M("#e8c060", { p: { map: null, metalness: .4, roughness: .3 } }), dx, 1.4, fz + .17));
+    put(RB(2.8, .16, 1.4, .06), M("#cdb896"), 0, .08, fz + .7);
+    // 丸い まど（よこと 前）
+    const rw = (wx, wy, wz, ry) => withBase(wx, wy, wz, ry, () => { put(CYL(.42, .42, .12, 20), M("#7a66c8"), 0, 0, 0, { r: [Math.PI / 2, 0, 0] }); put(CYL(.32, .32, .08, 20), mGlass, 0, 0, .05, { r: [Math.PI / 2, 0, 0], cast: false }); });
+    [-1.45, 1.45].forEach(wx => rw(wx, 2.0, fz + .02, 0)); rw(w / 2 + .02, 2.2, 0, Math.PI / 2); rw(-w / 2 - .02, 2.2, 0, -Math.PI / 2);
+    // かんばん
+    [-1, 1].forEach(sx => put(RB(.12, 1.3, .12, .04), WOODD, sx * 1.35, 4.25, fz + .25));
+    put(RB(3.3, 1.5, .18, .09), M("#7a66c8"), 0, 4.95, fz + .3); put(new THREE.PlaneGeometry(3, 1.3), signTex("hall"), 0, 4.95, fz + .4, { own: true, cast: false });
+  });
+  obB(x - w / 2 - .3, x + w / 2 + .3, z - d / 2 - .3, z + fz + .2); [-1, 1].forEach(sx => obC(x + sx * 1.25, z + fz + .6, .28));
+  hallDoor = new V3(x, Y_UP, z + fz + 1.45);
+  // ふわふわ うかぶ 音ぷ
+  ["#e2674c", "#3e8ec8", "#e8a23a", "#4aa874"].forEach((col, i) => { const [c, g] = mk(64, 64); g.fillStyle = col; g.strokeStyle = "#fffaf0"; g.lineWidth = 6; g.lineJoin = "round";
+    const note = () => { g.beginPath(); g.ellipse(22, 46, 11, 8, -.4, 0, TAU); if (i % 2) { g.moveTo(31, 44); g.lineTo(31, 10); g.lineTo(50, 16); g.lineTo(50, 40); g.moveTo(52, 40); g.ellipse(43, 42, 9, 7, -.4, 0, TAU); } else { g.moveTo(31, 44); g.lineTo(31, 8); g.quadraticCurveTo(46, 14, 48, 28); } };
+    note(); g.stroke(); note(); g.fill(); g.strokeStyle = col; g.lineWidth = 4; note(); g.stroke();
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(c), transparent: true })); sp.scale.set(.55, .55, 1); S.add(sp); hallNotes.push({ sp, x: x + (i - 1.5) * 1.1, z: z + fz + .4, y: Y_UP + 3.6, ph: i * 1.7 }); });
+}
 
 /* ================= 時計塔・風車・大きな木 ================= */
 withBase(0, Y_UP, -13.5, 0, () => {
@@ -971,9 +1595,9 @@ const VS = "varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,
 const BLUR = `uniform sampler2D tD; uniform sampler2D tDepth; uniform mat4 uPI; uniform mat4 uCW; uniform vec3 uP; uniform float uNear; uniform float uFar; uniform vec2 uRes; uniform vec2 uDir; uniform float uFocus; uniform float uAmt; varying vec2 vUv;
   vec3 blur(){ float d = texture2D(tDepth,vUv).x; vec4 vp = uPI*vec4(vUv*2.-1., d*2.-1., 1.); vp /= vp.w; vec3 wp = (uCW*vp).xyz; float dist = d > .9999 ? 999. : length((wp-uP)*vec3(1.,1.3,1.)); float k = smoothstep(4.5,14.,dist)*uAmt; vec2 st = uDir/uRes*k; vec3 c = texture2D(tD,vUv).rgb*.2270;
     c += (texture2D(tD,vUv+st*1.38).rgb+texture2D(tD,vUv-st*1.38).rgb)*.3162; c += (texture2D(tD,vUv+st*3.23).rgb+texture2D(tD,vUv-st*3.23).rgb)*.0703; return c; }`;
-const mBlurH = new THREE.ShaderMaterial({ uniforms: { tD: { value: null }, uRes: { value: new THREE.Vector2() }, uDir: { value: new THREE.Vector2(1, 0) }, uFocus: { value: 20 }, uAmt: { value: 2.6 }, tDepth: { value: null }, uNear: { value: .3 }, uFar: { value: 700 }, uPI: { value: new THREE.Matrix4() }, uCW: { value: new THREE.Matrix4() }, uP: { value: new THREE.Vector3() } }, vertexShader: VS,
+const mBlurH = new THREE.ShaderMaterial({ uniforms: { tD: { value: null }, uRes: { value: new THREE.Vector2() }, uDir: { value: new THREE.Vector2(1, 0) }, uFocus: { value: 20 }, uAmt: { value: 1.82 }, tDepth: { value: null }, uNear: { value: .3 }, uFar: { value: 700 }, uPI: { value: new THREE.Matrix4() }, uCW: { value: new THREE.Matrix4() }, uP: { value: new THREE.Vector3() } }, vertexShader: VS,
   fragmentShader: BLUR + "void main(){ gl_FragColor = vec4(blur(),1.); }", depthTest: false, depthWrite: false, toneMapped: false });
-const mBlurV = new THREE.ShaderMaterial({ uniforms: { tD: { value: null }, uRes: { value: new THREE.Vector2() }, uDir: { value: new THREE.Vector2(0, 1) }, uFocus: { value: 20 }, uAmt: { value: 2.6 }, tDepth: { value: null }, uNear: { value: .3 }, uFar: { value: 700 }, uPI: { value: new THREE.Matrix4() }, uCW: { value: new THREE.Matrix4() }, uP: { value: new THREE.Vector3() } }, vertexShader: VS,
+const mBlurV = new THREE.ShaderMaterial({ uniforms: { tD: { value: null }, uRes: { value: new THREE.Vector2() }, uDir: { value: new THREE.Vector2(0, 1) }, uFocus: { value: 20 }, uAmt: { value: 1.82 }, tDepth: { value: null }, uNear: { value: .3 }, uFar: { value: 700 }, uPI: { value: new THREE.Matrix4() }, uCW: { value: new THREE.Matrix4() }, uP: { value: new THREE.Vector3() } }, vertexShader: VS,
   fragmentShader: BLUR + `void main(){ vec3 c = blur(); c *= vec3(1.03,1.0,.95); float l = dot(c,vec3(.299,.587,.114)); c = mix(vec3(l),c,1.1);
     vec2 q = vUv-.5; c *= mix(1.,.82,smoothstep(.35,.85,length(q*vec2(1.1,1.))));
     gl_FragColor = vec4(c,1.);
@@ -1037,6 +1661,7 @@ function frame(now) {
     if (p.say) { p.sayT -= dt; if (p.sayT <= 0) p.say.classList.remove("on"); tmp.set(p.pos.x, p.pos.y + 1.75, p.pos.z).project(cam);
       const bw = p.say.offsetWidth / 2 + 8, sx = clamp((tmp.x + 1) / 2 * innerWidth, bw, innerWidth - bw); p.say.style.transform = "translate(" + sx.toFixed(0) + "px," + ((1 - tmp.y) / 2 * innerHeight).toFixed(0) + "px)"; }
   });
+  for (const n of hallNotes || []) { const k = (t * .35 + n.ph * .25) % 1; n.sp.position.set(n.x + Math.sin(t * 1.3 + n.ph) * .25, n.y + k * 2.2, n.z); n.sp.material.opacity = Math.sin(k * Math.PI); n.sp.material.rotation = Math.sin(t * 2 + n.ph) * .3; }
   if (bottleSpr) { bottleSpr.position.y = zoneY(1.8, 11.3) + .55 + Math.sin(t * 2.2) * .07; bottleSpr.material.rotation = Math.sin(t * 1.3) * .15; }
   // お店の 入口
   { let near = null; for (const sp of TRIG) if (sp.test(me.pos.x, me.pos.z)) near = sp;
@@ -1090,11 +1715,32 @@ function openTale(p) { taleP = p; p.greet = 1e9; const n = SJB[p.sjKey].tales.le
   const box = $("#twn-tale"); box.querySelector(".tface").innerHTML = (typeof sjFace === "function") ? sjFace(p.sjKey) : ""; box.querySelector(".tname").textContent = p.name; box.hidden = false; $("#twn-enter").hidden = true; showTale(); }
 $("#twn-tale").querySelector(".tprev").onclick = () => { if (taleI > 0) { taleI--; showTale(); } };
 $("#twn-tale").querySelector(".tnext").onclick = () => { taleI++; showTale(); };
+// 2026-12-12 おんがくの いえ：ゲームの BGMを ぜんぶ きける（つかわれなかった ひみつの 曲も）
+const hallPl = {}; let hallId = null, hallG = null;
+function hallSongs() { const G0 = (window.UmiBGM && window.UmiBGM.SONGS) || {}, R0 = (window.UmiBGMRoom && window.UmiBGMRoom.SONGS) || {};
+  const order = ["minato", "asase", "sango", "seseragi", "kitanoumi", "gokkan", "shinkai", "hikari", "fushigi", "rare3", "boss", "nushi", "daiou", "tanken", "hikariuo", "takara", "iseki", "chizu"];
+  return [...new Set([...order, ...Object.keys(G0), ...Object.keys(R0)])].filter(id => G0[id] || R0[id]).map(id => { const sg = G0[id] || R0[id];
+    return { id, title: sg.title || id, scene: sg.scene || "", secret: !G0[id] || /つかわない/.test(sg.scene || "") || ["takara", "iseki", "chizu"].includes(id) /* takara は 11/18 から ながれない 前の ガチャ曲 */, src: G0[id] ? "game" : "room" }; }).sort((a, b) => a.secret - b.secret); }
+function hallStop() { Object.values(hallPl).forEach(p => { try { p.stop(); } catch (e) {} }); hallId = null; hallRender(); }
+function hallPlay(sg) { initAudio(); if (!AC) return; if (!hallG) { hallG = AC.createGain(); hallG.gain.value = .55; hallG.connect(AC.destination); }
+  Object.values(hallPl).forEach(p => { try { p.stop(); } catch (e) {} });
+  const lib = sg.src === "game" ? window.UmiBGM : window.UmiBGMRoom; if (!lib) return;
+  if (!hallPl[sg.src]) { const g = hallG; hallPl[sg.src] = lib.player(new Proxy(AC, { get: (t, k) => k === "destination" ? g : (typeof t[k] === "function" ? t[k].bind(t) : t[k]) })); }
+  try { hallPl[sg.src].play(sg.id); hallId = sg.id; } catch (e) { console.error(e); hallId = null; } hallRender(); }
+function hallRender() { const box = $("#twn-hall"); if (!box || box.hidden) return; const L = hallSongs(), esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let sec = false; box.querySelector(".hlist").innerHTML = L.map(sg => { let h = ""; if (sg.secret && !sec) { sec = true; h += '<div class="hsec">ひみつの 曲（ゲームでは ながれない 曲）</div>'; }
+    const on = hallId === sg.id, inf = (typeof HALL_INFO !== "undefined" && HALL_INFO[sg.id]) || null;
+    return h + '<button type="button" class="htr' + (on ? " on" : "") + (sg.secret ? " sec" : "") + '" data-id="' + sg.id + '"><span class="hic">' + (on ? "■" : "▶") + '</span><span class="htx"><b>' + esc(sg.title) + '</b><small>' + esc(sg.secret ? "ひみつの 曲" : sg.scene) + '</small>' + (on && inf ? '<em>' + esc(inf.notes) + '</em>' : '') + '</span>' + (on ? '<span class="heq"><i></i><i></i><i></i></span>' : '') + '</button>'; }).join("");
+  box.querySelectorAll(".htr").forEach(b => b.onclick = () => { const sg = L.find(x => x.id === b.dataset.id); if (hallId === sg.id) hallStop(); else hallPlay(sg); }); }
+function openHall() { const box = $("#twn-hall"); box.hidden = false; $("#twn-enter").hidden = true; if (waveG) try { waveG.gain.setTargetAtTime(0, AC.currentTime, .3); } catch (e) {} hallRender(); }
+$("#twn-hall").querySelector(".hclose").onclick = () => { hallStop(); $("#twn-hall").hidden = true; nearShop = null; };
+offs.push(() => { Object.values(hallPl).forEach(p => { try { p.stop(); } catch (e) {} }); });
 $("#twn-tale").querySelector(".tclose").onclick = () => { $("#twn-tale").hidden = true; if (taleP) taleP.greet = 0; taleP = null; nearShop = null; };
 const TRIG = SHOPS.map(sp => ({ key: sp.key, act: sp.act, start: [sp.door.x, sp.door.z + .3], test: (x, z) => Math.hypot(x - sp.door.x, z - sp.door.z) < 1.15 })).concat([
   { key: "umi", act: "ふしぎな海へ いく", locked: !opts.umiOpen, lockMsg: "ふしぎな海は まだ ひらいて いないよ", start: [-2, 10.6], test: (x, z) => z > 10.9 && z < 12.6 && !(x > 11.5 && x < 14.9) },
   { key: "tsuri", act: "さんばしで つりを する", start: [13.2, 27.2], test: (x, z) => x > 12.2 && x < 14.2 && z > 26.6 }]);
-$("#twn-enter").onclick = () => { if (!nearShop || nearShop.locked) return; if (nearShop.key === "tale") { openTale(nearShop.p); return; } const k = nearShop.key; stop(); if (opts.onShop) opts.onShop(k); };
+if (hallDoor) TRIG.push({ key: "hall", act: "おんがくの いえで 曲を きく", start: [hallDoor.x, hallDoor.z + .3], test: (x, z) => Math.hypot(x - hallDoor.x, z - hallDoor.z) < 1.2 });
+$("#twn-enter").onclick = () => { if (!nearShop || nearShop.locked) return; if (nearShop.key === "tale") { openTale(nearShop.p); return; } if (nearShop.key === "hall") { openHall(); return; } const k = nearShop.key; stop(); if (opts.onShop) opts.onShop(k); };
 $("#twn-back").onclick = () => stop();
 (async () => {
   const P = opts.me || { av: "kuma", name: "" }; const myKey = await bakeChar(CH[P.av] ? P.av : "kuma", P.hat);
