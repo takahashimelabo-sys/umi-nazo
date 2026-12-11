@@ -3104,7 +3104,7 @@ const SEA_ART = {
     });
     return o + '<path d="M0 130 Q75 124 150 132 T300 128 V150 H0Z" fill="' + K("#d6c08e") + '"/>';
   },
-  ray(a, id, sil) {
+  ray(a, id, sil) { if (a.v === "torpedo") return TORPEDO_(a, sil);   // 2026-12-12 アンコシビレエイ
     const K = c => sil ? "#061019" : c; let o = "";
     /* 2026-11-11 メガネカスベ（v:"rhomb"）：ひし形の 体と 長く とがった 鼻先、左右の ひれに 1つずつ 黒っぽい 丸い もよう、しっぽの 先に 小さな 背びれ 2つ */
     if (a.v === "rhomb") {
@@ -3129,7 +3129,7 @@ const SEA_ART = {
     o += '<circle cx="232" cy="62" r="2.6" fill="#111"/><circle cx="232" cy="88" r="2.6" fill="#111"/>';
     return o;
   },
-  crab(a, id, sil) {
+  crab(a, id, sil) { if (a.giant) return GIANTCRAB_(a, sil);   // 2026-12-12 オーストラリアオオガニ
     const K = c => sil ? "#061019" : c, cx = 150, cy = 80; let o = "";
     const spider = a.v === "spider", legL = spider ? 120 : 34, bw = spider ? 30 : 34, bh = spider ? 26 : 26;
     /* 2026-11-11 写真で たしかめた カニの 描き分け：
@@ -4864,6 +4864,49 @@ SHARKS.push(...[
   K_("congotetra", "コンゴテトラ", "fish", 8, 2, "アフリカ・コンゴ川の まん中あたり", "小さな 虫、水草", "オスは 大人に なると ひれが のび、おびれの まん中が 羽の ように つき出る", "大きな うろこが 青・オレンジ・金色に かがやく、アフリカの カラシンの なかま。",
     { f: "fish", top: "#6a8ad0", bot: "#e8d8a0", fin: "#b8b0d8", tailCol: "#b8b0d8", h: .25, snout: "round", tail: "fork", tailMid: 26, d: [.4, .56, 24], an: [.08, .4, 12], eye: 5, mouth: "small", adipose: true, pat: [{ k: "stripe", y: 0, col: "#e8783a", w: 7, from: .1, to: .78 }, { k: "stripe", y: .3, col: "#e8c050", w: 5, from: .12, to: .7 }, { k: "scale" }] }),
 ]);
+/* 2026-12-12 発電生物と 大きな カニ（あおいの 図鑑から）：アンコシビレエイ（v:"torpedo"）と オーストラリアオオガニ（giant） */
+function TORPEDO_(a, sil) {
+  const K = c => sil ? "#061019" : c; let o = "";
+  o += '<path d="M96 70 L30 72 L30 80 L96 82Z" fill="' + K(a.top) + '"/>';
+  o += '<path d="M70 70 q6 -12 14 -2Z M48 71 q6 -11 13 -1Z" fill="' + K(a.top) + '"/>';
+  o += '<path d="M32 76 L8 56 Q4 76 8 96Z" fill="' + K(a.top) + '"/>';
+  o += '<path d="M78 82 Q88 98 98 86 M78 70 Q88 54 98 66" stroke="' + K(a.top) + '" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  o += '<ellipse cx="170" cy="76" rx="90" ry="62" fill="' + K(a.top) + '"/>';
+  if (sil) return o;
+  [-1, 1].forEach(s => o += '<path d="M222 ' + (76 + s * 14) + ' Q206 ' + (76 + s * 40) + ' 180 ' + (76 + s * 40) + ' Q198 ' + (76 + s * 22) + ' 222 ' + (76 + s * 14) + 'Z" fill="' + a.mark + '" opacity=".55"/>');
+  o += '<ellipse cx="150" cy="56" rx="60" ry="22" fill="#fff" opacity=".08"/>';
+  o += '<circle cx="232" cy="64" r="3" fill="#111"/><circle cx="232" cy="88" r="3" fill="#111"/><ellipse cx="220" cy="62" rx="3" ry="2" fill="#111" opacity=".6"/><ellipse cx="220" cy="90" rx="3" ry="2" fill="#111" opacity=".6"/>';
+  return o;
+}
+function GIANTCRAB_(a, sil) {
+  const K = c => sil ? "#061019" : c, cx = 150, cy = 84; let o = "";
+  for (let s = -1; s <= 1; s += 2) for (let i = 0; i < 4; i++) {
+    const x1 = cx + s * 36, y1 = cy - 2 + i * 7, kx = x1 + s * (34 - i * 3), ky = y1 - 14 + i * 4, ex = x1 + s * (52 - i * 6), ey = Math.min(146, y1 + 34 + i * 5);
+    o += '<path d="M' + x1 + ' ' + y1 + ' L' + kx + ' ' + ky + ' L' + ex + ' ' + ey + '" stroke="' + K(a.leg) + '" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (!sil) o += '<circle cx="' + ((x1 + kx) / 2) + '" cy="' + ((y1 + ky) / 2) + '" r="1.6" fill="' + a.body + '" opacity=".7"/><circle cx="' + kx + '" cy="' + ky + '" r="1.8" fill="' + a.body + '" opacity=".7"/>';
+  }
+  [-1, 1].forEach(s => { const big = s > 0 ? 1.55 : 1, x1 = cx + s * 26, y1 = cy - 18, x2 = cx + s * (44 + 10 * big), y2 = cy - 34 - 6 * big, hx = x2 + s * 14 * big, hy = y2 - 4;
+    o += '<path d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + '" stroke="' + K(a.leg) + '" stroke-width="' + (8 * big) + '" stroke-linecap="round"/>';
+    o += '<ellipse cx="' + hx + '" cy="' + hy + '" rx="' + (15 * big) + '" ry="' + (9 * big) + '" fill="' + K(a.leg) + '" transform="rotate(' + (s * -18) + ' ' + hx + ' ' + hy + ')"/>';
+    o += '<path d="M' + (hx + s * 10 * big) + ' ' + (hy - 4 * big) + ' q' + (s * 12 * big) + ' ' + (-2 * big) + ' ' + (s * 16 * big) + ' ' + (6 * big) + ' M' + (hx + s * 10 * big) + ' ' + (hy + 4 * big) + ' q' + (s * 10 * big) + ' ' + (6 * big) + ' ' + (s * 15 * big) + ' ' + (1 * big) + '" stroke="' + K(a.tip) + '" stroke-width="' + (4.5 * big) + '" fill="none" stroke-linecap="round"/>';
+    if (!sil) o += '<ellipse cx="' + (hx - s * 2) + '" cy="' + (hy - 3 * big) + '" rx="' + (9 * big) + '" ry="' + (3.5 * big) + '" fill="' + a.body + '" opacity=".55" transform="rotate(' + (s * -18) + ' ' + hx + ' ' + hy + ')"/>'; });
+  o += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="48" ry="30" fill="' + K(a.leg) + '"/>';
+  o += '<path d="M' + (cx - 48) + ' ' + (cy + 2) + ' Q' + (cx - 46) + ' ' + (cy - 30) + ' ' + cx + ' ' + (cy - 31) + ' Q' + (cx + 46) + ' ' + (cy - 30) + ' ' + (cx + 48) + ' ' + (cy + 2) + ' Q' + cx + ' ' + (cy - 6) + ' ' + (cx - 48) + ' ' + (cy + 2) + 'Z" fill="' + K(a.body) + '"/>';
+  if (sil) return o;
+  for (let k = 0; k < 30; k++) { const r1 = Math.abs(Math.sin(k * 12.99) * 437.5) % 1, r2 = Math.abs(Math.sin(k * 78.23) * 437.5) % 1, x = cx - 40 + r1 * 80, y = cy - 26 + r2 * 22; o += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="1.5" fill="' + a.spot + '" opacity=".75"/>'; }
+  o += '<ellipse cx="' + (cx - 10) + '" cy="' + (cy - 20) + '" rx="22" ry="6" fill="#fff" opacity=".18"/>';
+  o += '<circle cx="' + (cx - 7) + '" cy="' + (cy - 32) + '" r="2.8" fill="#111"/><circle cx="' + (cx + 7) + '" cy="' + (cy - 32) + '" r="2.8" fill="#111"/>';
+  return o;
+}
+SHARKS.push(...[
+  // 2026-12-12 あおいの 図鑑（発電生物・大きな カニ）から 3しゅ
+  K_("denkinamazu", "デンキナマズ", "fish", 122, 3, "アフリカの ナイル川や チャド湖など", "魚", "体を つつむ 発電器官で、450ボルトほどの 電気を 出す。魚では デンキウナギの 次に 強い", "電気で 魚を しびれさせて 食べる。むかしの エジプトの かべ画にも かかれて いる ナマズ。",
+    { f: "fish", top: "#9a8e84", bot: "#e6dcd0", fin: "#b0a294", tailCol: "#8a7e74", h: .24, tm: .85, snout: "round", tail: "trunc", an: [.08, .22, 10], eye: 3, mouth: "small", adipose: true, barbels: true, chinBarbels: true, longBarbels: 16, pat: [{ k: "spots", col: "#2e2824", n: 24, r: 3.2 }, { k: "bars", at: [.03], w: .04, col: "#2e2824" }] }),
+  K_("ankoshibire", "アンコシビレエイ", "ray", 180, 3, "大西洋の 海。深さ 800mまで", "魚", "220ボルトほどの 電気を 出す。シビレエイの なかまで いちばん 大きい", "頭の 両がわに 発電器官が ある。電気で 魚を しびれさせ、大きな 口で のみこむ。",
+    { f: "ray", v: "torpedo", top: "#4a3e3a", mark: "#7a6a60" }),
+  K_("ausoogani", "オーストラリアオオガニ", "crust", 150, 4, "オーストラリア南部の 海底（深さ 100〜400mほど）", "貝、ヒトデ、エビ・カニの なかま", "オスの 大きい ほうの はさみは、こうらの はばより 長く なる ことが ある", "あしを 広げると 1.5m、こうらの はば 46cm。重さでは タカアシガニに 次ぐ 世界最大級の カニ。タスマニアオオガニとも よばれる。",
+    { f: "crab", giant: true, body: "#c8302a", leg: "#f0e2c8", spot: "#f8dcd0", tip: "#1e1a1a" }),
+]);
 SHARKS.forEach((s, i) => s.no = String(i + 1).padStart(3, "0"));
 const byId = id => SHARKS.find(s => s.id === id);
 const sizeTxt = cm => cm >= 100 ? "最大 約" + (cm / 100) + "m" : "最大 約" + cm + "cm";
@@ -5085,7 +5128,7 @@ const TAXO_ADD_1113 = ";queenangel:条鰭類;komorizame:軟骨魚類;tarpon:条�
 const TAXO_ADD_1121 = ";sandoctopus:軟体動物;hashinagairuka:哺乳類;mairuka:哺乳類;himeumigame:爬虫類;galapagoszame:軟骨魚類;americaooakaika:軟体動物;nishinezumizame:軟骨魚類;salpa:尾索動物;minamiafricaottosei:哺乳類;californiaashika:哺乳類;americakabutogani:鋏角類;hawaiimimiika:軟体動物;australiakouika:軟体動物;weedyseadragon:条鰭類;nishilemonzame:軟骨魚類;seiuchi:哺乳類;weddellazarashi:哺乳類;nileperch:条鰭類;frontosa:条鰭類;herachouzame:条鰭類;elephantnose:条鰭類";
 const TAXO_ADD_1125 = ";onikamasu:条鰭類;caribmejiro:軟骨魚類;shinonomesakatazame:軟骨魚類;pinkgai:軟体動物;nassau:条鰭類;oniitomakiei:軟骨魚類;shiroshumoku:軟骨魚類;hanagondou:哺乳類;kouteipenguin:鳥類;taiseiyousake:条鰭類;minamizouazarashi:哺乳類;tategotoazarashi:哺乳類;hokkyokuiwana:条鰭類;pompeiiworm:環形動物;juumonjidako:軟体動物;hikariboya:尾索動物;orangeroughy:条鰭類;americamanatee:哺乳類;capepenguin:鳥類;galapagosashika:哺乳類";   // 2026-11-25
 const TAXO_ADD_1127 = ";integralkurage:刺胞動物;hanakuragemodoki:刺胞動物;kabutohengekurage:有櫛動物;choukurage:有櫛動物;deigohanagasakurage:刺胞動物;sugiurayakuchikurage:刺胞動物;chirimenkurage:刺胞動物;punctata:刺胞動物;pulmo:刺胞動物;mexicanmushroom:刺胞動物;hyougaraitohikikurage:刺胞動物;cotylorhiza:刺胞動物;minokurage:刺胞動物";   // 2026-11-27
-const TAXO_ADD_1205F = ";glasscat:条鰭類;blindcave:条鰭類;clownloach:条鰭類;yellowlab:条鰭類;rednose:条鰭類;diamondtetra:条鰭類;congotetra:条鰭類";
+const TAXO_ADD_1205F = ";denkinamazu:条鰭類;ankoshibire:軟骨魚類;ausoogani:甲殻類;glasscat:条鰭類;blindcave:条鰭類;clownloach:条鰭類;yellowlab:条鰭類;rednose:条鰭類;diamondtetra:条鰭類;congotetra:条鰭類";
 const TAXO = {}; (TAXO_RAW + TAXO_ADD_1113 + TAXO_ADD_1121 + TAXO_ADD_1125 + TAXO_ADD_1127 + TAXO_ADD_1205F + ";anomalocaris:節足動物").split(";").filter(Boolean).forEach(x => { const [id, g] = x.split(":"); TAXO[id] = g; });
 const GROUP_LABEL = { "哺乳類": "クジラ・イルカなどの なかま", "軟骨魚類": "サメ・エイの なかま", "条鰭類": "魚の なかま", "肉鰭類": "シーラカンス・ハイギョの なかま", "無顎類": "あごの ない 魚の なかま", "甲殻類": "エビ・カニの なかま", "鋏角類": "カブトガニの なかま", "軟体動物": "貝・イカ・タコの なかま", "刺胞動物": "クラゲ・サンゴの なかま", "有櫛動物": "クシクラゲの なかま", "棘皮動物": "ウニ・ヒトデ・ナマコの なかま", "尾索動物": "ホヤの なかま", "海綿動物": "カイメンの なかま", "環形動物": "ゴカイ・ハオリムシの なかま", "爬虫類": "カメ・ヘビの なかま", "両生類": "サンショウウオの なかま", "鳥類": "ペンギンの なかま", "節足動物": "エビ・カニの 遠い 親せき" };
 const EXTINCT = { megalodon: 1, anomalocaris: 1 };
@@ -5270,6 +5313,7 @@ SPOTS.reef.ids.push("mikadoumiushi");
 SPOTS.open.ids.push("kamasusawara");
 SPOTS.reef.ids.push("irukanji");
 SPOTS.river.ids.push("leaffish");
+SPOTS.river.ids.push("denkinamazu"); SPOTS.open.ids.push("ankoshibire"); SPOTS.deep.ids.push("ausoogani");   // 2026-12-12 あおいの 図鑑から
 SPOTS.river.ids.push("glasscat", "blindcave", "clownloach", "yellowlab", "rednose", "diamondtetra", "congotetra");   // 2026-12-05 サンピアザ水族館   // 2026-11-03 追加29   // 2026-11-03 追加28   // 2026-11-02 追加27（迅王）
 SPOTS.north.ids.push("ishiiruka");
 Object.entries(SPOTS).forEach(([k, sp]) => sp.ids.forEach(id => { const c = byId(id); if (!c) throw new Error("missing " + id); c.spot = k; }));
