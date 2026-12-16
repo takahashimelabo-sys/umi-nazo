@@ -1779,13 +1779,15 @@ function jellySVG(s, opt = {}) {
     return o + '</svg>';
   }
   if (a.special === "comb") {
-    if (a.twin) [[122, -1], [178, 1]].forEach(([x, sd], j) => { const d = wav(x, 92, 54, 7, j * 2, 4); o += '<path d="' + d + '" stroke="' + K("#f4c8d4") + '" stroke-width="1.6" fill="none" opacity="' + OP(.9) + '"/>'; if (!sil) for (let k = 8; k < 54; k += 6) { const yy = 92 + k, xx = x + Math.sin(k / 16 + j * 2) * 7 * (.3 + k / 54); o += '<path d="M' + f(xx) + ' ' + yy + ' q' + (sd * 9) + ' 2 ' + (sd * 14) + ' 9" stroke="#f8d8e2" stroke-width=".8" fill="none" opacity=".8"/>'; } });
-    if (a.lobes) [-1, 1].forEach(sg => o += '<path d="M' + (150 + sg * 6) + ' 82 Q' + (150 + sg * 44) + ' 92 ' + (150 + sg * 50) + ' 138 Q' + (150 + sg * 30) + ' 146 ' + (150 + sg * 4) + ' 134 Q' + (150 + sg * 14) + ' 110 ' + (150 + sg * 6) + ' 82Z" fill="' + K("#e2eef6") + '" opacity="' + OP(.55) + '" stroke="' + K("#c8dcea") + '" stroke-width="1.4"/>' + (sil ? "" : '<path d="M' + (150 + sg * 10) + ' 92 Q' + (150 + sg * 36) + ' 100 ' + (150 + sg * 40) + ' 130" stroke="#ffffff" stroke-width="1.2" fill="none" opacity=".6"/>'));   // 2026-11-11 カブトクラゲは 大きな 2まいの「そで」（口の ひれ）
-    const body = a.beroe ? "M150 18 Q198 22 198 82 Q198 116 182 124 Q166 118 150 120 Q134 118 118 124 Q102 116 102 82 Q102 22 150 18Z" : "M150 22 Q190 24 192 70 Q192 104 176 118 Q160 112 150 116 Q140 112 124 118 Q108 104 108 70 Q110 24 150 22Z";
-    o += '<path d="' + body + '" fill="' + K(a.beroe ? "#f8dfe6" : "#eef6fb") + '" opacity="' + OP(.35) + '" stroke="' + K("#ffffff") + '" stroke-width="1"/>';
+    if (a.twin) [[122, -1], [178, 1]].forEach(([x, sd], j) => { const d = wav(x, 92, 54, 7, j * 2, 4); o += '<path d="' + d + '" stroke="' + K(a.tcol || "#f4c8d4") + '" stroke-width="' + (a.tcol ? 2.6 : 1.6) + '" fill="none" opacity="' + OP(.9) + '"/>'; if (!sil) for (let k = 8; k < 54; k += 6) { const yy = 92 + k, xx = x + Math.sin(k / 16 + j * 2) * 7 * (.3 + k / 54); o += '<path d="M' + f(xx) + ' ' + yy + ' q' + (sd * 9) + ' 2 ' + (sd * 14) + ' 9" stroke="' + (a.tcol || "#f8d8e2") + '" stroke-width="' + (a.tcol ? 1.2 : .8) + '" fill="none" opacity=".8"/>'; } });   // 2026-12-05 tcol：しょくしゅの 色（トガリテマリクラゲは 赤）
+    if (a.horns) [-1, 1].forEach(sg => o += '<path d="M' + (150 + sg * 26) + ' 34 Q' + (150 + sg * 44) + ' 14 ' + (150 + sg * 72) + ' 6" stroke="' + K("#e6f0f8") + '" stroke-width="7" stroke-linecap="round" fill="none" opacity="' + OP(.55) + '"/>' + (sil ? "" : '<path d="M' + (150 + sg * 72) + ' 6 q' + (sg * 14) + ' 6 ' + (sg * 22) + ' 20" stroke="#ffffff" stroke-width="1" fill="none" opacity=".7"/>'));   // 2026-12-05 アカダマクラゲ：上に のびる 2本の とがった つの
+    if (a.lobes) { const L = a.lobeW || 1, lc = a.lobeCol || "#e2eef6"; [-1, 1].forEach(sg => o += '<path d="M' + (150 + sg * 6) + ' 82 Q' + f(150 + sg * 44 * L) + ' 92 ' + f(150 + sg * 50 * L) + ' 138 Q' + f(150 + sg * 30 * L) + ' 146 ' + (150 + sg * 4) + ' 134 Q' + (150 + sg * 14) + ' 110 ' + (150 + sg * 6) + ' 82Z" fill="' + K(lc) + '" opacity="' + OP(.55) + '" stroke="' + K("#c8dcea") + '" stroke-width="1.4"/>' + (sil ? "" : '<path d="M' + (150 + sg * 10) + ' 92 Q' + f(150 + sg * 36 * L) + ' 100 ' + f(150 + sg * 40 * L) + ' 130" stroke="#ffffff" stroke-width="1.2" fill="none" opacity=".6"/>')); }   // 2026-12-05 lobeW：そでの はば（チョウクラゲモドキは 大きい）   // 2026-11-11 カブトクラゲは 大きな 2まいの「そで」（口の ひれ）
+    const body = a.beroe ? "M150 18 Q198 22 198 82 Q198 116 182 124 Q166 118 150 120 Q134 118 118 124 Q102 116 102 82 Q102 22 150 18Z" : a.tip ? "M150 14 Q184 34 190 72 Q192 104 176 118 Q160 112 150 116 Q140 112 124 118 Q108 104 110 72 Q116 34 150 14Z" : "M150 22 Q190 24 192 70 Q192 104 176 118 Q160 112 150 116 Q140 112 124 118 Q108 104 108 70 Q110 24 150 22Z";   // 2026-12-05 tip：上が すこし とがった たまご形（トガリテマリクラゲ）
+    o += '<path d="' + body + '" fill="' + K(a.bodyCol || (a.beroe ? "#f8dfe6" : "#eef6fb")) + '" opacity="' + OP(a.bodyOp || .35) + '" stroke="' + K("#ffffff") + '" stroke-width="1"/>';
     if (sil) return o + '</svg>';
+    if (a.gut) o += a.beroe ? '<path d="M150 30 Q182 36 184 82 Q182 108 150 110 Q118 108 116 82 Q118 36 150 30Z" fill="' + a.gut + '" opacity=".75"/>' : '<ellipse cx="150" cy="84" rx="9" ry="14" fill="' + a.gut + '" opacity=".85"/>';   // 2026-12-05 gut：おなかの 色（シンカイウリクラゲは まっ赤な 胃）
     const cols = ["#ff5a7a", "#ffb84a", "#fff06a", "#6aff9a", "#5ad8ff", "#8a7aff"];
-    [-34, -20, -7, 7, 20, 34].forEach((dx, r) => { for (let k = 0; k < (a.lobes ? 10 : 14); k++) { const y = 32 + k * 6, x = 150 + dx * Math.sin(Math.PI * (.15 + .7 * k / 13)); o += '<rect x="' + f(x - 2.5) + '" y="' + f(y) + '" width="5" height="2" fill="' + cols[(k + r) % 6] + '" opacity=".9"/>'; } });
+    [-34, -20, -7, 7, 20, 34].forEach((dx, r) => { for (let k = 0; k < (a.lobes ? 10 : 14); k++) { const y = 32 + k * 6, x = 150 + dx * Math.sin(Math.PI * (.15 + .7 * k / 13)); o += '<rect x="' + f(x - 2.5) + '" y="' + f(y) + '" width="5" height="2" fill="' + cols[(k + r) % 6] + '" opacity=".9"/>'; if (a.dots && k % 3 === 1) o += '<circle cx="' + f(x + 4) + '" cy="' + (y + 2) + '" r="2.4" fill="#d8323a"/>'; } });   // 2026-12-05 dots：赤い 玉（アカダマクラゲ）
     o += '<ellipse cx="150" cy="44" rx="8" ry="6" fill="#ffffff" opacity=".35"/><path d="M150 60 L150 104" stroke="#ffffff" stroke-width="2" opacity=".35"/>';
     return o + '</svg>';
   }
@@ -1828,6 +1830,70 @@ function jellySVG(s, opt = {}) {
     const cols = ["#ff5a7a", "#ffb84a", "#fff06a", "#6aff9a", "#5ad8ff", "#8a7aff"];
     for (let k = 0; k < 16; k++) { const t = k / 16 * Math.PI * 2; o += '<rect x="' + f(150 + Math.cos(t) * 56 - 2) + '" y="' + f(78 + Math.sin(t) * 40 - 1) + '" width="4" height="2" fill="' + cols[k % 6] + '" opacity=".85"/>'; }
     o += '<circle cx="150" cy="78" r="5" fill="#fff" opacity=".7"/><ellipse cx="128" cy="52" rx="12" ry="6" fill="#fff" opacity=".35"/>';
+    return o + '</svg>';
+  }
+
+  if (a.special === "girdle") {   // 2026-12-05 オビクラゲ：すきとおった 長い 帯。ふちが にじ色に 光る
+    const top = "M18 70 C60 40 100 92 150 66 S238 40 282 66", bot = "M282 82 C238 56 200 106 150 82 S60 58 18 86";
+    o += '<path d="' + top + ' L282 82' + bot.replace("M282 82", "") + ' Z" fill="' + K("#e8f2fb") + '" opacity="' + OP(.38) + '" stroke="' + K("#ffffff") + '" stroke-width="1"/>';
+    if (sil) return o + '</svg>';
+    const cols = ["#ff5a7a", "#ffb84a", "#fff06a", "#6aff9a", "#5ad8ff", "#8a7aff"];
+    [[top, 0], [bot, 3]].forEach(([d, sh]) => cols.forEach((c, i) => o += '<path d="' + d + '" stroke="' + c + '" stroke-width="2" stroke-dasharray="4 20" stroke-dashoffset="' + ((i + sh) * 4) + '" fill="none" opacity=".9"/>'));
+    o += '<ellipse cx="150" cy="74" rx="6" ry="5" fill="#ffffff" opacity=".55"/>';
+    return o + '</svg>';
+  }
+  if (a.special === "siph") {   // 2026-12-05 クダクラゲの なかま：小さな うき（気胞体）・泳ぐ かね（泳鐘）・その下に ぶらさがる 小さな 個体たち
+    const t = a.siph, wv = (x, y, len, amp, ph) => wav(x, y, len, amp, ph, 4);
+    const fl = (x, y, rx, ry, c) => o += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + K("#eef6fb") + '" opacity="' + OP(.75) + '"/>' + (sil ? "" : '<ellipse cx="' + x + '" cy="' + (y - ry * .55) + '" rx="' + (rx * .55) + '" ry="' + (ry * .4) + '" fill="' + c + '"/>');
+    const bell = (x, y, w, h) => o += '<path d="M' + f(x - w) + ' ' + f(y) + ' Q' + f(x - w) + ' ' + f(y - h) + ' ' + f(x) + ' ' + f(y - h) + ' Q' + f(x + w) + ' ' + f(y - h) + ' ' + f(x + w) + ' ' + f(y) + ' Q' + f(x) + ' ' + f(y + 3) + ' ' + f(x - w) + ' ' + f(y) + 'Z" fill="' + K("#e4f0fa") + '" opacity="' + OP(.45) + '" stroke="' + K("#ffffff") + '" stroke-width="1"/>';
+    if (t === "elegans") {   // ナガヨウラククラゲ：とても 長い ひも。先に 小さな かねの かたまり
+      o += '<path d="M64 40 C110 20 140 110 196 74 S262 60 286 110" stroke="' + K("#eaf4fb") + '" stroke-width="2.6" fill="none" opacity="' + OP(.85) + '"/>';
+      for (let i = 0; i < 4; i++) bell(52 + (i % 2) * 8, 26 + i * 8, 8, 9);
+      fl(56, 16, 4, 5, "#e85a4a");
+      if (!sil) for (let i = 0; i < 30; i++) { const k = i / 29, x = 70 + k * 214, y = 40 + Math.sin(k * 6.2 - .6) * 34 + k * 40; o += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + (i % 3 ? 1.6 : 2.4) + '" fill="' + (i % 3 ? "#ffffff" : "#f0a050") + '"/><path d="M' + f(x) + ' ' + f(y) + ' l' + ((i % 2) * 4 - 2) + ' 8" stroke="#ffffff" stroke-width=".8" opacity=".6"/>'; }
+      return o + '</svg>';
+    }
+    if (t === "okenii") {   // ヨウラククラゲ：ガラスざいくの キュウリのような 柱。下に オレンジの 点
+      o += '<path d="M70 58 Q70 44 90 44 L228 44 Q248 44 250 62 Q248 82 228 84 L90 84 Q70 84 70 70Z" fill="' + K("#e4f0fa") + '" opacity="' + OP(.4) + '" stroke="' + K("#ffffff") + '" stroke-width="1.2"/>';
+      fl(256, 62, 4, 4, "#e85a4a");
+      if (sil) return o + '</svg>';
+      for (let i = 0; i < 13; i++) { const x = 84 + i * 12; o += '<path d="M' + x + ' 46 Q' + (x + 8) + ' 64 ' + x + ' 82" stroke="#ffffff" stroke-width="1" fill="none" opacity=".6"/>'; }
+      for (let i = 0; i < 14; i++) { const x = 82 + i * 11.5; o += '<path d="' + wv(x, 84, 16 + (i % 3) * 4, 2, i) + '" stroke="#f4f8fb" stroke-width="1" fill="none" opacity=".7"/><ellipse cx="' + f(x + 2) + '" cy="89" rx="3" ry="2.4" fill="' + (i % 2 ? "#f07a3a" : "#e8a040") + '"/>'; }
+      return o + '</svg>';
+    }
+    if (t === "forskalia") {   // トクサクラゲ：小さな かねが ぎっしり ならんだ 円すい。くるくる 回りながら 進む
+      for (let i = 0; i < 9; i++) { const y = 20 + i * 9, w = 10 + i * 2.6; [-1, 1].forEach(sg => bell(150 + sg * w * .55, y, w * .5, 9)); }
+      fl(150, 12, 3, 4, "#e85a4a");
+      if (sil) return o + '</svg>';
+      for (let i = 0; i < 12; i++) { const x = 118 + i * 6; o += '<path d="' + wv(x, 100, 20 + (i % 4) * 6, 3, i) + '" stroke="#ffffff" stroke-width="1" fill="none" opacity=".7"/><circle cx="' + f(x + Math.sin(i) * 3) + '" cy="' + (112 + (i % 3) * 6) + '" r="2" fill="' + (i % 2 ? "#f4c0d0" : "#ffffff") + '"/>'; }
+      o += '<path d="M128 30 Q150 50 172 30 M124 52 Q150 72 176 52 M120 74 Q150 94 180 74" stroke="#ffffff" stroke-width="1" fill="none" opacity=".35"/>';
+      return o + '</svg>';
+    }
+    if (t === "physophora") {   // バレンクラゲ：上に かねが 2れつ。下に オレンジの 指のような「スカート」
+      for (let i = 0; i < 4; i++) [-1, 1].forEach(sg => bell(150 + sg * 10, 26 + i * 12, 11, 12));
+      fl(150, 14, 3.5, 4, "#e85a4a");
+      for (let i = 0; i < 11; i++) { const t2 = Math.PI * (.08 + .84 * i / 10), x = 150 - Math.cos(t2) * 30; o += '<path d="M' + f(150 - Math.cos(t2) * 12) + ' 76 Q' + f(x) + ' 88 ' + f(150 - Math.cos(t2) * 34) + ' ' + f(100 + Math.sin(t2) * 14) + '" stroke="' + K(i % 2 ? "#f0a050" : "#f6c898") + '" stroke-width="6" stroke-linecap="round" fill="none" opacity="' + OP(.9) + '"/>'; }
+      if (sil) return o + '</svg>';
+      for (let i = 0; i < 6; i++) o += '<path d="' + wv(136 + i * 6, 96, 30, 3, i) + '" stroke="#ffffff" stroke-width=".9" fill="none" opacity=".6"/>';
+      o += '<ellipse cx="150" cy="80" rx="10" ry="6" fill="#f8d0a0"/>';
+      return o + '</svg>';
+    }
+    if (t === "rhizo") {   // コボウズニラ：たまごの 形の 小さな うき。長い みきから 毒の しょくしゅが たくさん 出る（かねは ない）
+      o += '<ellipse cx="150" cy="16" rx="7" ry="10" fill="' + K("#e8f4ec") + '" opacity="' + OP(.8) + '" stroke="' + K("#ffffff") + '" stroke-width="1"/>';
+      o += '<path d="M150 26 C142 60 160 90 148 146" stroke="' + K("#d8eede") + '" stroke-width="2.4" fill="none" opacity="' + OP(.9) + '"/>';
+      for (let i = 0; i < 9; i++) { const y = 36 + i * 11, x = 150 + Math.sin(i * 1.3) * 5, sg = i % 2 ? 1 : -1; o += '<path d="' + wv(x, y, 30 + (i % 3) * 8, 6, i) + '" stroke="' + K("#cfe8d6") + '" stroke-width="1.2" fill="none" opacity="' + OP(.75) + '"/>'; if (!sil) for (let k = 0; k < 3; k++) o += '<path d="M' + f(x + sg * (4 + k * 6)) + ' ' + f(y + 8 + k * 6) + ' q' + (sg * 6) + ' 3 ' + (sg * 8) + ' 9" stroke="#b8e0c4" stroke-width=".9" fill="none" opacity=".8"/>'; }
+      if (!sil) o += '<ellipse cx="150" cy="10" rx="3.5" ry="3" fill="#e8604a"/><ellipse cx="147" cy="16" rx="2" ry="4" fill="#ffffff" opacity=".6"/>';
+      return o + '</svg>';
+    }
+  }
+  if (a.special === "stalk") {   // 2026-12-05 オトヒメノハナガサ：海の 底から 立つ 長い え。先に 花のような 頭
+    if (!sil) o += '<path d="M0 140 Q150 132 300 140 L300 150 L0 150Z" fill="#5a5a4a" opacity=".55"/>';
+    o += '<path d="M196 142 C200 100 188 70 164 52" stroke="' + K("#e8e2dc") + '" stroke-width="9" stroke-linecap="round" fill="none" opacity="' + OP(.9) + '"/>';
+    for (let i = 0; i < 30; i++) { const t = Math.PI * (.55 + 1.5 * i / 29), r = 44 + (i % 3) * 5; o += '<path d="M150 46 Q' + f(150 + Math.cos(t) * r * .5) + ' ' + f(46 + Math.sin(t) * r * .45 - 10) + ' ' + f(150 + Math.cos(t) * r) + ' ' + f(52 + Math.sin(t) * r * .7) + '" stroke="' + K("#f2ece6") + '" stroke-width="2" stroke-linecap="round" fill="none" opacity="' + OP(.85) + '"/>'; }
+    o += '<ellipse cx="150" cy="46" rx="13" ry="11" fill="' + K("#f0b8b0") + '"/>';
+    if (sil) return o + '</svg>';
+    for (let i = 0; i < 12; i++) o += '<circle cx="' + f(150 + Math.cos(i) * 8) + '" cy="' + f(46 + Math.sin(i * 1.7) * 7) + '" r="2.2" fill="' + (i % 2 ? "#e8706a" : "#f8d0c8") + '"/>';
+    o += '<ellipse cx="144" cy="40" rx="4" ry="2.5" fill="#fff" opacity=".6"/>';
     return o + '</svg>';
   }
 
@@ -1883,13 +1949,17 @@ function jellySVG(s, opt = {}) {
   if (D.includes("mesh")) for (let i = 0; i < 46; i++) { const x = cx - W + ((i * 37) % (2 * W)), y = T + 4 + ((i * 23) % (H - 6)); o += '<path d="M' + x + ' ' + y + ' q4 -3 8 0 t8 0" stroke="#ffffff" stroke-width="1.3" fill="none" opacity=".55"/>'; }
   if (D.includes("edge")) o += '<path d="' + bell + '" fill="none" stroke="' + (a.edgeCol || "#9a6a3a") + '" stroke-width="16" opacity=".45"/>';
   if (D.includes("leopard")) { const rnd = k => { const v = Math.sin(k * 12.9898) * 43758.5453; return v - Math.floor(v); }; for (let i = 0; i < 46; i++) { const x = cx - W * .94 + rnd(i + 1) * W * 1.88, y = T + 4 + rnd(i + 101) * (H - 6), r = 1.8 + rnd(i + 201) * 1.8; o += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + r + '" fill="#6a4428" opacity=".85"/><circle cx="' + f(x + r * .9) + '" cy="' + f(y + r * .5) + '" r="' + (r * .45) + '" fill="#6a4428" opacity=".8"/>'; } }
+  if (D.includes("red4")) [-.5, -.17, .17, .5].forEach(k => { const x = cx + W * k * 1.5; o += '<path d="M' + f(cx + (x - cx) * .25) + ' ' + f(T + H * .2) + ' Q' + f(cx + (x - cx) * .75) + ' ' + f(T + H * .45) + ' ' + f(x) + ' ' + f(B - 4) + '" stroke="#e8323a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>'; });   // 2026-12-05 ニジクラゲ：赤い すじ
+  if (D.includes("lantern")) { o += '<path d="M' + (cx - W * .62) + ' ' + f(T + H * .22) + ' Q' + cx + ' ' + f(T + H * .08) + ' ' + (cx + W * .62) + ' ' + f(T + H * .22) + ' L' + (cx + W * .58) + ' ' + f(B - 6) + ' Q' + cx + ' ' + f(B) + ' ' + (cx - W * .58) + ' ' + f(B - 6) + 'Z" fill="#d8303a" opacity=".85"/>'; for (let i = 1; i < 6; i++) { const x = cx - W * .62 + W * 1.24 * i / 6; o += '<path d="M' + f(x) + ' ' + f(T + H * .2) + ' L' + f(x) + ' ' + f(B - 5) + '" stroke="#ff8a7a" stroke-width="1.6" opacity=".7"/>'; } }   // 2026-12-05 アカチョウチンクラゲ：赤い ちょうちん（胃）
+  if (D.includes("cone")) o += '<path d="M' + cx + ' ' + f(T + H * .06) + ' L' + f(cx + W * .52) + ' ' + f(B - 6) + ' Q' + cx + ' ' + f(B + 2) + ' ' + f(cx - W * .52) + ' ' + f(B - 6) + 'Z" fill="#8a1a2a" opacity=".9"/>';   // 2026-12-05 クロカムリクラゲ：中の こい赤むらさきの 円すい
   if (D.includes("cloud")) for (let i = 0; i < 9; i++) { const x = cx - W * .7 + ((i * 29) % (W * 1.4)), y = T + 8 + ((i * 13) % (H - 12)); o += '<ellipse cx="' + f(x) + '" cy="' + y + '" rx="' + (9 + i % 3 * 3) + '" ry="5" fill="#ffffff" opacity=".35"/>'; }
   o += '<path d="' + bell + '" fill="url(#' + id + 'r)"/></g>';
   o += '<path d="' + bell + '" fill="none" stroke="' + (a.rim || "#ffffff") + '" stroke-width="' + (a.rim ? 2.5 : 1) + '" opacity=".7"/>';
   if (a.rimDots) for (let i = 0; i <= 22; i++) { const x = cx - W + 2 * W * i / 22; o += '<circle cx="' + f(x) + '" cy="' + (B + 1) + '" r="1.8" fill="' + a.rimDots + '"/>'; }
   if (D.includes("hairs")) for (let i = 0; i < 34; i++) { const t = Math.PI * (.06 + .88 * i / 33), x = cx - Math.cos(t) * W * .98, y = B - Math.sin(t) * H * .98, dx = -Math.cos(t) * 7, dy = -Math.sin(t) * 7; o += '<path d="M' + f(x) + ' ' + f(y) + ' q' + f(dx * .6 + 2) + ' ' + f(dy * .6) + ' ' + f(dx) + ' ' + f(dy) + '" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".9"/>'; }
-  if (D.includes("scallop")) for (let i = 0; i <= 14; i++) { const x = cx - W + 2 * W * i / 14; o += '<path d="M' + f(x - W / 14) + ' ' + (B - 1) + ' q' + f(W / 14) + ' 7 ' + f(W / 7) + ' 0" stroke="#4a38c8" stroke-width="3" fill="none" opacity=".9"/>'; }
+  if (D.includes("scallop")) for (let i = 0; i <= 14; i++) { const x = cx - W + 2 * W * i / 14; o += '<path d="M' + f(x - W / 14) + ' ' + (B - 1) + ' q' + f(W / 14) + ' 7 ' + f(W / 7) + ' 0" stroke="' + (a.scCol || "#4a38c8") + '" stroke-width="3" fill="none" opacity=".9"/>'; }
   if (D.includes("upTent")) for (let i = 0; i < 16; i++) { const k = i / 15, x = cx - W * .92 + W * 1.84 * k, ys = B - 2 - Math.sin(Math.PI * k) * H * .1, sg = k < .5 ? -1 : 1; o += '<path d="M' + f(x) + ' ' + f(ys) + ' q' + f(sg * 2) + ' -14 ' + f(sg * 8) + ' -18 q' + f(sg * 4) + ' -2 ' + f(sg * 3) + ' 3" stroke="#a06a3a" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="' + f(x + sg * 11) + '" cy="' + f(ys - 15) + '" r="2.4" fill="#e66ab8"/>'; }
+  if (a.spokes) { const sp = a.spokes; for (let i = 0; i < sp.n; i++) { const k = i / (sp.n - 1), t = Math.PI * (sp.from + (sp.to - sp.from) * k), x0 = cx - Math.cos(t) * W * .9, y0 = T + H * sp.y, x1 = x0 - Math.cos(t) * sp.len, y1 = y0 - Math.sin(t) * sp.len * .9; o += '<path d="M' + f(x0) + ' ' + f(y0) + ' Q' + f((x0 + x1) / 2 + Math.cos(t) * 4) + ' ' + f((y0 + y1) / 2 + 6) + ' ' + f(x1) + ' ' + f(y1) + '" stroke="' + sp.col + '" stroke-width="' + sp.w + '" stroke-linecap="round" fill="none" opacity=".95"/>'; } }   // 2026-12-05 spokes：かさの 横から 外へ のびる しょくしゅ（ハッポウクラゲ・クロカムリクラゲ）
   if (a.glow) for (let i = 0; i <= 18; i++) { const x = cx - W + 2 * W * i / 18; o += '<circle cx="' + f(x) + '" cy="' + (B + 1) + '" r="2.4" fill="' + a.glow + '" filter="url(#' + id + 'b)"/><circle cx="' + f(x) + '" cy="' + (B + 1) + '" r="1" fill="#ffffff"/>'; }
   return o + '</svg>';
 }
@@ -4907,6 +4977,47 @@ SHARKS.push(...[
   K_("ausoogani", "オーストラリアオオガニ", "crust", 150, 4, "オーストラリア南部の 海底（深さ 100〜400mほど）", "貝、ヒトデ、エビ・カニの なかま", "オスの 大きい ほうの はさみは、こうらの はばより 長く なる ことが ある", "あしを 広げると 1.5m、こうらの はば 46cm。重さでは タカアシガニに 次ぐ 世界最大級の カニ。タスマニアオオガニとも よばれる。",
     { f: "crab", giant: true, body: "#c8302a", leg: "#f0e2c8", spot: "#f8dcd0", tip: "#1e1a1a" }),
 ]);
+/* 2026-12-05 クラゲ図鑑の 追加 18種。
+   写真は PCの 内蔵ブラウザで 1種 3まい いじょう（Google画像の 一らん：MBARI・NOAA・WoRMS・ウィキペディア・水族館など、本の 写真）を ならべて 見た。
+   事実は 英語版ウィキペディアと、ウィキペディアに ない ことは 研究機関（JAMSTEC・オランダ自然史博物館）や 水族館の ページ、本の 図鑑で たしかめた */
+SHARKS.push(
+  K_("togaritemari", "トガリテマリクラゲ", "jelly", 10, 2, "北極の 海と その まわり。日本では 北海道の 冬から 春", "小さな エビの なかま（カイアシ類など）", "クシクラゲの なかまは ふつう あたたかい 海が すき。でも この なかまは、こおりの 下の つめたい 海に すんでいる めずらしい クシクラゲ", "赤い 2本の しょくしゅは、とても ねばねば する。毒は ないので、さわっても さされない。",
+    { bg: "north", special: "comb", twin: true, tip: true, tcol: "#e8506a", bodyCol: "#f8e4ea" }),
+  K_("shinkaiuri", "シンカイウリクラゲ", "jelly", 7, 3, "北太平洋の 深い 海（水深 150〜750m）。日本や 北極の 海にも 多い", "ほかの クシクラゲ（まるのみ に する）", "大きな 口で、ほかの クシクラゲを まるごと のみこむ。食べて いない ときは、口を ねばねばで ぴったり とじて いる", "しょくしゅは 一生 ない。体の 中の 胃が まっ赤で、深い 海では まっ黒に 見えて 目立たない。",
+    { bg: "deep", special: "comb", beroe: true, gut: "#d8285a", bodyCol: "#f4d0e0", bodyOp: .45 }),
+  K_("kitakabuto", "キタカブトクラゲ", "jelly", 15, 2, "北大西洋（北極〜地中海）と 北太平洋の 北の 海", "目に 見えないほど 小さな プランクトン", "口の よこの 2まいの 大きな「そで」で、エサを じょうごのように 口へ あつめる", "体は すきとおるか、ミルクのように 少し 白い。くしの 板は 光る ことが できる。",
+    { bg: "north", special: "comb", lobes: true, lobeW: .85, bodyCol: "#f4f6f8", bodyOp: .5, lobeCol: "#f0f4f8" }),
+  K_("choukuragemodoki", "チョウクラゲモドキ", "jelly", 4, 3, "世界中の 海の まん中くらいの 深さ（水深 200〜1000m）", "小さな プランクトン", "ふだんは 立ったまま、または さかさまに じっと うかんで いる。にげる ときは 大きな そでを パタパタ させて 泳ぐ", "最初に つかまえたのは、深海を しらべる 船「アルビン」の パイロット。その人の 名前が 学名に ついている。",
+    { bg: "deep", special: "comb", lobes: true, lobeW: 1.35, lobeCol: "#cfe2f8", gut: "#c8323a", bodyCol: "#dcebfa" }),
+  K_("akadamakurage", "アカダマクラゲ", "jelly", 5, 3, "世界中の あたたかい 海の 海面ちかく", "小さな プランクトン", "体に ある 赤い 玉から、びっくり すると 赤茶色の しるを 出す。この しるは 海水に ふれると 青緑に 光る", "上に のびた 2本の とがった「つの」が とくちょう。",
+    { bg: "open", special: "comb", lobes: true, horns: true, dots: true }),
+  K_("obikurage", "オビクラゲ", "jelly", 150, 3, "世界中の あたたかい 海の 海の まん中くらいの 深さ", "小さな エビの なかま", "体を くねくね させて、帯（おび）のように 横むきに 泳ぐ。さわると 体の すじが 青緑に 光る", "クシクラゲの なかまで いちばん 大きく、1.5mに なる ことも ある。英語では「ビーナスの 帯」と よばれる。",
+    { bg: "open", special: "girdle" }),
+  K_("nagayourakukurage", "ナガヨウラククラゲ", "jelly", 200, 2, "本州の まん中より 南の 岸の 近く。世界の いろいろな 海", "小さな プランクトン", "1ぴきに 見えるが、たくさんの 小さな 個体が つながった「群体（ぐんたい）」。泳ぐ 係・食べる 係などに 分かれて いる", "つながった 体は 2mにも なる。名前の「ようらく」は、お寺の 仏さまを かざる 長い かざりの こと。",
+    { bg: "shore", special: "siph", siph: "elegans" }),
+  K_("kobouzunira", "コボウズニラ", "jelly", 1.2, 2, "世界中の あたたかい 海の 沖。海面ちかくを ただよう", "小魚や 魚の 子ども", "泳ぐ かねが ないので 泳げない。小さな うきで うかび、のびちぢみ する 長い みきで 海を ただよう", "しょくしゅの 毒が とても 強く、さされると いたい。とても 毒の 強い カツオノエボシに 近い なかま。",
+    { bg: "open", special: "siph", siph: "rhizo" }),
+  K_("yourakukurage", "ヨウラククラゲ", "jelly", 13, 2, "太平洋の 沖", "小さな プランクトン", "ガラスざいくの キュウリのような 体は、とう明な「泳ぐ かね」が たくさん ならんだ もの", "たくさんの 個体が つながった「群体（ぐんたい）」。下に ならぶ オレンジの 点も、それぞれ 食べる 係などの 個体。",
+    { bg: "open", special: "siph", siph: "okenii" }),
+  K_("tokusakurage", "トクサクラゲ", "jelly", 8, 3, "相模湾（さがみわん）・バハマ・地中海など。海の まん中くらいの 深さ", "小さな プランクトン", "群体は 海の 中を くるくる 回りながら 進む。あぶない ときは うしろ向きにも 泳げる", "たくさんの 小さな「泳ぐ かね」が 円すいの 形に ぎっしり ならぶ。",
+    { bg: "open", special: "siph", siph: "forskalia" }),
+  K_("barenkurage", "バレンクラゲ", "jelly", 10, 3, "北極と 南極を のぞく 世界中の 沖の 海面ちかく", "小さな プランクトン", "上は 2れつに ならんだ「泳ぐ かね」、下は オレンジの 指のような 太い 体が スカートのように ひろがる。英語では「フラダンスの スカート」と よばれる", "名前の「ばれん」は、昔の 火消しが もった 旗じるし「まとい」の かざりの こと。",
+    { bg: "open", special: "siph", siph: "physophora" }),
+  K_("atollagigantea", "アトラ・ギガンテア", "jelly", 15, 4, "北太平洋。インドネシアの セレベス海の 深さ 800mあたり", "まだ よく わかって いない", "あまり くわしい くらしは わかって いない、なぞの 深海の クラゲ", "名前の「アトラ」は、サンゴで できた わの 形の 島「アトール」から。かさの まわりに 小さな ひだが ぐるっと ならぶ。",
+    { bg: "deep", shape: "flat", T: 30, W: 60, col: "#b8302a", op: .92, pat: "crown", tent: { n: 22, len: 26, col: "#e2604a" }, trail: { n: 1, len: 70, col: "#f08a6a", w: 2.4 } }),
+  K_("nijikurage", "ニジクラゲ", "jelly", 4.5, 3, "世界中の 深い 海（水深 500m あたり）", "小さな プランクトン", "てきに おそわれると、自分で しょくしゅを 切りはなして にげる。切れた しょくしゅは 光って、てきの 目を ごまかす", "しょくしゅは 32本。英語では「きぬの クラゲ」と よばれる。",
+    { bg: "deep", shape: "tall", W: 40, col: "#dfe8f8", op: .35, pat: "canals", deco: ["red4"], tent: { n: 32, len: 46, col: "#f2f6ff" } }),
+  K_("otohimenohanagasa", "オトヒメノハナガサ", "jelly", 200, 4, "インド洋〜太平洋の 深い 海の 底（水深 数百〜数千m）。日本の 相模湾にも いる", "流れて くる 小さな 生きもの", "1875年に 千葉県の 沖で 見つかった。生きた すがたが はじめて 見られたのは 110年後の 1985年、深海を しらべる 船「しんかい2000」から", "クラゲの なかまで、群体を つくらない 1ぴきの 中では 世界一 大きい。高さは 1〜2m。",
+    { bg: "deep", special: "stalk" }),
+  K_("happoukurage", "ハッポウクラゲ", "jelly", 4.5, 3, "太平洋・大西洋・北極の 深い 海（水深 660〜1200m）", "小さな プランクトン", "8本の かたい しょくしゅを、かさの 横から 外へ ぴんと のばす", "体は うすい 赤で、中の 胃は こい 赤。食べた 光る 生きものの 光が 外に もれないためと 考えられている。",
+    { bg: "deep", shape: "dome", W: 40, col: "#e8706a", op: .6, pat: "gut", spokes: { n: 8, from: .08, to: .92, y: .45, len: 34, col: "#f6d0c8", w: 2.6 } }),
+  K_("akachouchinkurage", "アカチョウチンクラゲ", "jelly", 17, 3, "北太平洋・北大西洋・南極の つめたくて 深い 海（水深 450〜1000m）", "小さな プランクトン", "赤い 胃が ちょうちんのように のびたり ちぢんだり する。英語では「赤い ちょうちん クラゲ」と よばれる", "とう明な かさの 中に、まっ赤な ちょうちんが 入って いるように 見える。かさの 高さは 17cmほど。",
+    { bg: "deep", shape: "tall", W: 40, col: "#f0e6e0", op: .3, deco: ["lantern"], tent: { n: 22, len: 30, col: "#f08a5a" } }),
+  K_("kurokamurikurage", "クロカムリクラゲ", "jelly", 30, 3, "世界中の 深い 海と 地中海（水深 700m より 深い）", "小さな エビの なかまなど", "光が とても きらいで、暗い 深海から めったに 出て こない。おそわれると 体を 光らせる", "かぶとのような 形。しょくしゅは 12本で、前に むけて まげて いる ことが ある。",
+    { bg: "deep", shape: "tall", T: 10, W: 40, col: "#e8eef6", op: .4, deco: ["cone", "scallop"], scCol: "#c04a3a", spokes: { n: 12, from: .05, to: .95, y: .92, len: 40, col: "#e88a4a", w: 4 } }),
+  K_("yureikurage", "ユウレイクラゲ", "jelly", 50, 2, "本州の 太平洋がわ・瀬戸内海・中国の 海", "小魚や ほかの クラゲ", "しょくしゅは 10mまで のびる ことが ある。毒が あるので、海で 見つけても さわらない", "かさは 白っぽく、平たい 円ばんの 形。近ごろは 中国の 海などで 大発生する ことが ふえている。",
+    { bg: "shore", shape: "flat", W: 66, col: "#f4ecdc", op: .8, tent: { n: 60, len: 50, col: "#f6eee4" }, arms: { n: 6, len: 34, style: "frill", col: "#e8c09a" } })
+);
 SHARKS.forEach((s, i) => s.no = String(i + 1).padStart(3, "0"));
 const byId = id => SHARKS.find(s => s.id === id);
 const sizeTxt = cm => cm >= 100 ? "最大 約" + (cm / 100) + "m" : "最大 約" + cm + "cm";
@@ -5129,7 +5240,8 @@ const TAXO_ADD_1121 = ";sandoctopus:軟体動物;hashinagairuka:哺乳類;mairuk
 const TAXO_ADD_1125 = ";onikamasu:条鰭類;caribmejiro:軟骨魚類;shinonomesakatazame:軟骨魚類;pinkgai:軟体動物;nassau:条鰭類;oniitomakiei:軟骨魚類;shiroshumoku:軟骨魚類;hanagondou:哺乳類;kouteipenguin:鳥類;taiseiyousake:条鰭類;minamizouazarashi:哺乳類;tategotoazarashi:哺乳類;hokkyokuiwana:条鰭類;pompeiiworm:環形動物;juumonjidako:軟体動物;hikariboya:尾索動物;orangeroughy:条鰭類;americamanatee:哺乳類;capepenguin:鳥類;galapagosashika:哺乳類";   // 2026-11-25
 const TAXO_ADD_1127 = ";integralkurage:刺胞動物;hanakuragemodoki:刺胞動物;kabutohengekurage:有櫛動物;choukurage:有櫛動物;deigohanagasakurage:刺胞動物;sugiurayakuchikurage:刺胞動物;chirimenkurage:刺胞動物;punctata:刺胞動物;pulmo:刺胞動物;mexicanmushroom:刺胞動物;hyougaraitohikikurage:刺胞動物;cotylorhiza:刺胞動物;minokurage:刺胞動物";   // 2026-11-27
 const TAXO_ADD_1205F = ";denkinamazu:条鰭類;ankoshibire:軟骨魚類;ausoogani:甲殻類;glasscat:条鰭類;blindcave:条鰭類;clownloach:条鰭類;yellowlab:条鰭類;rednose:条鰭類;diamondtetra:条鰭類;congotetra:条鰭類";
-const TAXO = {}; (TAXO_RAW + TAXO_ADD_1113 + TAXO_ADD_1121 + TAXO_ADD_1125 + TAXO_ADD_1127 + TAXO_ADD_1205F + ";anomalocaris:節足動物").split(";").filter(Boolean).forEach(x => { const [id, g] = x.split(":"); TAXO[id] = g; });
+const TAXO_ADD_1205 = ";togaritemari:有櫛動物;shinkaiuri:有櫛動物;kitakabuto:有櫛動物;choukuragemodoki:有櫛動物;akadamakurage:有櫛動物;obikurage:有櫛動物;nagayourakukurage:刺胞動物;kobouzunira:刺胞動物;yourakukurage:刺胞動物;tokusakurage:刺胞動物;barenkurage:刺胞動物;atollagigantea:刺胞動物;nijikurage:刺胞動物;otohimenohanagasa:刺胞動物;happoukurage:刺胞動物;akachouchinkurage:刺胞動物;kurokamurikurage:刺胞動物;yureikurage:刺胞動物";   // 2026-12-05 クラゲ図鑑の 追加 18種
+const TAXO = {}; (TAXO_RAW + TAXO_ADD_1113 + TAXO_ADD_1121 + TAXO_ADD_1125 + TAXO_ADD_1127 + TAXO_ADD_1205F + TAXO_ADD_1205 + ";anomalocaris:節足動物").split(";").filter(Boolean).forEach(x => { const [id, g] = x.split(":"); TAXO[id] = g; });
 const GROUP_LABEL = { "哺乳類": "クジラ・イルカなどの なかま", "軟骨魚類": "サメ・エイの なかま", "条鰭類": "魚の なかま", "肉鰭類": "シーラカンス・ハイギョの なかま", "無顎類": "あごの ない 魚の なかま", "甲殻類": "エビ・カニの なかま", "鋏角類": "カブトガニの なかま", "軟体動物": "貝・イカ・タコの なかま", "刺胞動物": "クラゲ・サンゴの なかま", "有櫛動物": "クシクラゲの なかま", "棘皮動物": "ウニ・ヒトデ・ナマコの なかま", "尾索動物": "ホヤの なかま", "海綿動物": "カイメンの なかま", "環形動物": "ゴカイ・ハオリムシの なかま", "爬虫類": "カメ・ヘビの なかま", "両生類": "サンショウウオの なかま", "鳥類": "ペンギンの なかま", "節足動物": "エビ・カニの 遠い 親せき" };
 const EXTINCT = { megalodon: 1, anomalocaris: 1 };
 const TYOMI = { "冠クラゲ目": "かんむりくらげもく", "十脚目": "じっきゃくもく", "口脚目": "こうきゃくもく", "吸腔目": "きゅうこうもく", "有尾目": "ゆうびもく", "有鱗目": "ゆうりんもく", "等脚目": "とうきゃくもく", "裸殻翼足目": "らかくよくそくもく", "裸鰓目": "らさいもく", "軟クラゲ目": "やわくらげもく", "鯨偶蹄目": "くじらぐうていもく" };   // 2026-10-27 分類名は 漢字のまま 読みがなを そえる
@@ -5300,6 +5412,11 @@ SPOTS.shore.ids.push("integralkurage", "sugiurayakuchikurage", "chirimenkurage",
 SPOTS.reef.ids.push("deigohanagasakurage", "kabutohengekurage");
 SPOTS.open.ids.push("choukurage", "pulmo", "mexicanmushroom", "cotylorhiza");
 SPOTS.north.ids.push("hanakuragemodoki");
+// 2026-12-05 クラゲ図鑑の 追加 18種
+SPOTS.north.ids.push("togaritemari", "kitakabuto");
+SPOTS.shore.ids.push("nagayourakukurage", "yureikurage");
+SPOTS.open.ids.push("akadamakurage", "obikurage", "kobouzunira", "yourakukurage", "tokusakurage", "barenkurage");
+SPOTS.deep.ids.push("shinkaiuri", "choukuragemodoki", "atollagigantea", "nijikurage", "otohimenohanagasa", "happoukurage", "akachouchinkurage", "kurokamurikurage");
 // 2026-11-27 600種め
 SPOTS.shore.ids.push("ketos");
 SPOTS.reef.ids.push("anomalocaris");
