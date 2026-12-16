@@ -3366,7 +3366,7 @@ const SEA_ART = {
     }
     if (a.v === "sand") {
       /* 2026-11-22 写真で たしかめた：風船の ような まるい どう、頭の 上に もりあがった 目、つけ根が 太く 先が 細い 長い うで（うらに 白っぽい きゅうばん）。
-         砂の 上を はう ポーズ（11/22 よしやすさんが えらんだ 案A） */
+         砂の 上を はう ポーズ（11/22 案A） */
       const lt = shade(a.col, .35), dk = shade(a.col, -.22), suck = "#f4d2c4";
       const bez = (p, t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]); };
       const arm = (p, w0, w1, col, sk) => { let s = ""; const N = 18; let q0 = bez(p, 0);
@@ -4383,7 +4383,7 @@ const ADD24 = [
 ];
 SHARKS.push(...ADD24);
 
-/* ---- 追加25（2026-10-31）：あおいくんの リクエスト。クラゲ・ブンブク・深海 11しゅ ---- */
+/* ---- 追加25（2026-10-31）：リクエスト。クラゲ・ブンブク・深海 11しゅ ---- */
 TYPES.sponge = { name: "カイメン", ic: "綿", col: "#d8d0b8" };
 Object.assign(SEA_ART, {
   heart(a, id, sil) { // ブンブク（砂に もぐる ハート形の ウニ。横から 見た すがた）
@@ -4555,7 +4555,7 @@ const ADD27 = [
     { f: "whale", col: "#1c2026", belly: "#2a2e34", h: 24, head: "round", dorsal: "hump", dx: 150, pec: 12, px: 222, flank: "#f2f4f6", bellyLine: false })
 ];
 SHARKS.push(...ADD27);
-/* ---- 追加28（2026-11-03 蒼くんの リクエスト）：イルカンジクラゲ ---- */
+/* ---- 追加28（2026-11-03 リクエスト）：イルカンジクラゲ ---- */
 const ADD28 = [
   K_("irukanji", "イルカンジクラゲ", "jelly", 2.5, 4, "オーストラリア北部の 沖合。風や 海の 流れで、海水浴場の 近くまで 来る ことも ある", "プランクトンの 中の 小さな 魚や 生きもの", "さされても はじめは 虫に さされた くらいなのに、30分ほどで 命に かかわるほど 苦しく なる ことが ある", "かさは 大人でも 2.5cmほどの 小さな 箱形の クラゲ。4本の しょくしゅは 1mまで のびる。すきとおっていて、水の 中では ほとんど 見えない。",
     { bg: "open", shape: "box", col: "#d8ecf8", op: .3, W: 26, T: 40, B: 66, tentBox: { per: 1, len: 78, col: "#e8f4fc", thick: 1.2 } })
@@ -4819,8 +4819,8 @@ SHARKS.push(
     { f: "seal", col: "#8c7258", belly: "#b39a7e", ear: true, flip: true, whisk: "long", snout: 1, bigEye: 6 })
 );
 
-/* 2026-11-27 蒼くんの クラゲ図鑑から 13種。
-   写真は PCの 内蔵ブラウザで 1種 3まい いじょう（iNaturalist・加茂水族館・新江ノ島水族館・NOAA・美ら海水族館、蒼くんの 図鑑の 写真）を ならべて 見た。
+/* 2026-11-27 クラゲの 図鑑から 13種。
+   写真は PCの 内蔵ブラウザで 1種 3まい いじょう（iNaturalist・加茂水族館・新江ノ島水族館・NOAA・美ら海水族館、図鑑の 写真）を ならべて 見た。
    事実は 英語版ウィキペディアと、ウィキペディアに ない 種は 水族館や 研究機関の ページで たしかめた */
 SHARKS.push(
   K_("integralkurage", "インテグラルクラゲ", "jelly", 3, 4, "和歌山県の 田辺湾（たなべわん）など 日本の 海", "まだ よく わかって いない", "見つけたのは 13さいの 少年。2018年に 海で ふしぎな クラゲを 見つけ、家で そだてて しらべ、2025年に 新しい 種として 発表した", "まん中の 白い 生殖腺（せいしょくせん）が、数学の 記号「インテグラル（∫）」のように くるっと まいている のが 名前の 由来。",
@@ -4934,7 +4934,7 @@ SHARKS.push(...[
   K_("congotetra", "コンゴテトラ", "fish", 8, 2, "アフリカ・コンゴ川の まん中あたり", "小さな 虫、水草", "オスは 大人に なると ひれが のび、おびれの まん中が 羽の ように つき出る", "大きな うろこが 青・オレンジ・金色に かがやく、アフリカの カラシンの なかま。",
     { f: "fish", top: "#6a8ad0", bot: "#e8d8a0", fin: "#b8b0d8", tailCol: "#b8b0d8", h: .25, snout: "round", tail: "fork", tailMid: 26, d: [.4, .56, 24], an: [.08, .4, 12], eye: 5, mouth: "small", adipose: true, pat: [{ k: "stripe", y: 0, col: "#e8783a", w: 7, from: .1, to: .78 }, { k: "stripe", y: .3, col: "#e8c050", w: 5, from: .12, to: .7 }, { k: "scale" }] }),
 ]);
-/* 2026-12-12 発電生物と 大きな カニ（あおいの 図鑑から）：アンコシビレエイ（v:"torpedo"）と オーストラリアオオガニ（giant） */
+/* 2026-12-12 発電生物と 大きな カニ（図鑑から）：アンコシビレエイ（v:"torpedo"）と オーストラリアオオガニ（giant） */
 function TORPEDO_(a, sil) {
   const K = c => sil ? "#061019" : c; let o = "";
   o += '<path d="M96 70 L30 72 L30 80 L96 82Z" fill="' + K(a.top) + '"/>';
@@ -4969,7 +4969,7 @@ function GIANTCRAB_(a, sil) {
   return o;
 }
 SHARKS.push(...[
-  // 2026-12-12 あおいの 図鑑（発電生物・大きな カニ）から 3しゅ
+  // 2026-12-12 図鑑（発電生物・大きな カニ）から 3しゅ
   K_("denkinamazu", "デンキナマズ", "fish", 122, 3, "アフリカの ナイル川や チャド湖など", "魚", "体を つつむ 発電器官で、450ボルトほどの 電気を 出す。魚では デンキウナギの 次に 強い", "電気で 魚を しびれさせて 食べる。むかしの エジプトの かべ画にも かかれて いる ナマズ。",
     { f: "fish", top: "#9a8e84", bot: "#e6dcd0", fin: "#b0a294", tailCol: "#8a7e74", h: .24, tm: .85, snout: "round", tail: "trunc", an: [.08, .22, 10], eye: 3, mouth: "small", adipose: true, barbels: true, chinBarbels: true, longBarbels: 16, pat: [{ k: "spots", col: "#2e2824", n: 24, r: 3.2 }, { k: "bars", at: [.03], w: .04, col: "#2e2824" }] }),
   K_("ankoshibire", "アンコシビレエイ", "ray", 180, 3, "大西洋の 海。深さ 800mまで", "魚", "220ボルトほどの 電気を 出す。シビレエイの なかまで いちばん 大きい", "頭の 両がわに 発電器官が ある。電気で 魚を しびれさせ、大きな 口で のみこむ。",
@@ -5394,7 +5394,7 @@ SPOTS.shore.ids.push("kamairuka", "sunameri");
 SPOTS.river.ids.push("amazonkawairuka");
 SPOTS.shore.ids.push("amakusakurage", "kamikurage", "fuusenkurage", "okamebunbuku", "seitakabunbuku", "sukashikashipan");   // 2026-10-31 追加25
 SPOTS.reef.ids.push("ginkakurage");
-SPOTS.shore.ids.push("sandoctopus");   // 2026-11-22 あおいの リクエスト
+SPOTS.shore.ids.push("sandoctopus");   // 2026-11-22 リクエスト
 // 2026-11-21 世界の 海を ふやす 20種
 SPOTS.open.ids.push("hashinagairuka", "mairuka", "himeumigame", "galapagoszame", "americaooakaika", "nishinezumizame", "salpa");
 SPOTS.shore.ids.push("minamiafricaottosei", "californiaashika", "americakabutogani", "hawaiimimiika", "australiakouika");
@@ -5407,7 +5407,7 @@ SPOTS.open.ids.push("oniitomakiei", "shiroshumoku", "hanagondou");
 SPOTS.north.ids.push("kouteipenguin", "taiseiyousake", "minamizouazarashi", "tategotoazarashi", "hokkyokuiwana");
 SPOTS.deep.ids.push("pompeiiworm", "juumonjidako", "hikariboya", "orangeroughy");
 SPOTS.shore.ids.push("americamanatee", "capepenguin", "galapagosashika");
-// 2026-11-27 蒼くんの クラゲ図鑑から 13種
+// 2026-11-27 クラゲの 図鑑から 13種
 SPOTS.shore.ids.push("integralkurage", "sugiurayakuchikurage", "chirimenkurage", "punctata", "hyougaraitohikikurage", "minokurage");
 SPOTS.reef.ids.push("deigohanagasakurage", "kabutohengekurage");
 SPOTS.open.ids.push("choukurage", "pulmo", "mexicanmushroom", "cotylorhiza");
@@ -5430,7 +5430,7 @@ SPOTS.reef.ids.push("mikadoumiushi");
 SPOTS.open.ids.push("kamasusawara");
 SPOTS.reef.ids.push("irukanji");
 SPOTS.river.ids.push("leaffish");
-SPOTS.river.ids.push("denkinamazu"); SPOTS.open.ids.push("ankoshibire"); SPOTS.deep.ids.push("ausoogani");   // 2026-12-12 あおいの 図鑑から
+SPOTS.river.ids.push("denkinamazu"); SPOTS.open.ids.push("ankoshibire"); SPOTS.deep.ids.push("ausoogani");   // 2026-12-12 図鑑から
 SPOTS.river.ids.push("glasscat", "blindcave", "clownloach", "yellowlab", "rednose", "diamondtetra", "congotetra");   // 2026-12-05 サンピアザ水族館   // 2026-11-03 追加29   // 2026-11-03 追加28   // 2026-11-02 追加27（迅王）
 SPOTS.north.ids.push("ishiiruka");
 Object.entries(SPOTS).forEach(([k, sp]) => sp.ids.forEach(id => { const c = byId(id); if (!c) throw new Error("missing " + id); c.spot = k; }));
@@ -5450,7 +5450,7 @@ const mixHex = (h, t, k) => { const a = hex(h), b = hex(t); return "#" + a.map((
 const darkArt = a => JSON.parse(JSON.stringify(a), (k, v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? mixHex(v, "#121620", .7) : v);
 /* 海王シリーズ：SEASON_LEN ごとに 王の しゅるいが かわる（大王 → 毒王 → 大王 …） */
 const DOKU_BASES = ["chironex", "eboshi", "hyoumondako", "torafugu", "onidarumaokoze", "amboina", "gangaze"];   // 毒が 強い・姿が かぶらない 7しゅ
-const BOU_BASES = ["monhanashako", "oomejiro", "shachi", "redpiranha", "kamitsukigame", "denkiunagi", "datsu"];   // 気が あらい・姿が かぶらない 7しゅ（モンハナシャコは 蒼くんの 推し枠）
+const BOU_BASES = ["monhanashako", "oomejiro", "shachi", "redpiranha", "kamitsukigame", "denkiunagi", "datsu"];   // 気が あらい・姿が かぶらない 7しゅ（モンハナシャコは 推し枠）
 const JIN_BASES = ["bashoukajiki", "mekajiki", "kihada", "kamasusawara", "aozame", "tobiuo", "ishiiruka"];   // 2026-11-02 速く 泳ぐ ことで 名前が あがる 7しゅ（バショウカジキと メカジキは ライバル）
 const KAGE_BASES = ["mimicoctopus", "leafyseadragon", "kaeruankou", "kasu", "hirame", "kouika", "leaffish"];   // 2026-11-03 かくれる・ばけるのが 得意な 7しゅ（リーフフィッシュは サンピアザ水族館で 会った 魚）
 const WAZA_BASES = ["teppouuo", "harisenbon", "kobanzame", "mutsugorou", "honyadokari", "nokogiriei", "kakurekumanomi"];   // 2026-11-12 とくべつな 技を もつ 7しゅ（親切で、いつも やりすぎる 王さま）
@@ -6499,7 +6499,7 @@ function rodTier(p) {
   return Math.max(now, p.rodMax);
 }
 
-/* ---------- クラゲの 網（2026-11-02 蒼くんの アイデア）：クラゲを 200ひき つかまえると もらえる。さおの かわりに もちかえる
+/* ---------- クラゲの 網（2026-11-02）：クラゲを 200ひき つかまえると もらえる。さおの かわりに もちかえる
    クラゲだけが かかる（クラゲの 王も 出る。ほかの 王・でんせつは 出ない）。つよさは その時 いちばん いい さおと 同じ。クラゲの いない つり場では つかえない ---------- */
 const NET_N = 200;
 const netJelly = s => !!s && s.kind === "jelly";
@@ -10056,7 +10056,7 @@ function tkRoll(p) { const r = Math.random() * 100, fin = r < 35 ? 0 : r < 65 ? 
     pool = F === 4 ? (fish.length ? fish : (F = 3, scene)) : fish.length && Math.random() >= .3 ? fish : scene; }   // 七冠は 生きものだけ
   const big = F < 4 && Math.random() < .1;
   return { fin: F, k: pool[Math.floor(Math.random() * pool.length)] + "|" + TK_TIER[F] + (big ? "|big" : "") }; }
-/* 2026-11-21 なおし：10連で シールの 絵を 作るのに 時間が かかると、演出が はじまらず 画面が 止まった（みゆうの 端末）。
+/* 2026-11-21 なおし：10連で シールの 絵を 作るのに 時間が かかると、演出が はじまらず 画面が 止まった。
    5びょう まっても 作りおわらない ときは、まだの 絵は ふつうの 絵で 演出を はじめる。シールの 絵は うらで 作りつづける */
 const tkImgOr = k => tkImg(k) || (() => { const id = k.split("|")[0]; if (!tkArtOk(id)) return ""; let s = tkArt(id); if (!/xmlns=/.test(s)) s = s.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'); return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s); })();
 const tkReady = keys => { tkEnsure.stop = false; let t; return Promise.race([tkEnsure(keys, true), new Promise(r => t = setTimeout(() => { tkEnsure.stop = true; r(); }, 5000))]).finally(() => clearTimeout(t)); };   // 2026-11-22 まにあったら タイマーを 止める（前は 5びょう後に かならず「やめる」が 立ち、そのあと シール帳の 読みこみが 止まっていた）   // 5びょう たったら 作るのを いったん やめて 演出を なめらかに（のこりは あとで うらで 作る）
