@@ -475,6 +475,9 @@ input, textarea, select { font-size: max(16px, 1em); }
 .gbait { background: linear-gradient(180deg, #c8a8ff, #8a5ad8); } .gbait:disabled { opacity: .75; }
 .geff { background: var(--panel2); border-radius: 12px; padding: 4px 12px; font-size: 13px; font-weight: 800; color: #c96a1a; }
 #gok { width: 100%; }
+/* 2026-12-16 新しい なかまの おしらせ（挿絵） */
+.gnpic { width: 100%; max-width: 360px; justify-self: center; } .gnpic svg { display: block; width: 100%; height: auto; }
+.gbox.gnbook .gtitle { white-space: pre-line; line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) { .grays { animation: none; } }
 .rare-def { margin-top: 10px; background: var(--panel2); border-radius: 14px; padding: 8px 12px; font-size: 12px; }
 .rare-def summary { cursor: pointer; font-weight: 800; color: #4e8a3a; }
@@ -7018,11 +7021,28 @@ function guideCheck(p) {   // つった あとに よぶ。出す ものが あ�
   return g;
 }
 function showGifts(list) { giftQ = giftQ.concat(list); if ($("gift").hidden) nextGift(); }
+/* 2026-12-16 新しい なかまの おしらせ：図鑑に 足した ときに、つりの 画面で 1回だけ（プレイヤーごと・端末ごと）。
+   つぎに 生きものを 足した ときは、NEWS の 中身を 書きかえる だけで よい（id は まえと ちがう ものに。しゅるいの 数は ids から 出る）。
+   pic は 挿絵（日記と おなじ sjPic）：代表の 3しゅほどを 青い 影で、大小を つけて 重ねる */
+const NEWS = { id: "kurage-202612",
+  pic: { bg: "reef", u: 1, b: [["glow", 120, 66, 2.6], ["glow", 190, 40, 2.2], ["weed", 20, 150, .9], ["weed", 280, 150, .75]], c: [["akadamakurage", 243, 46, 86, 0, { sil: "#8accd8", r: 14 }], ["otohimenohanagasa", 190, 94, 172, 0, { sil: "#3f93b0" }], ["nijikurage", 112, 82, 260, 0, { sil: "#1e5f80", r: -10 }]], p: [["bubbles", 42, 66, .8]], alt: "新しい なかまの かげが 3つ、明るい 海の 中に うかんで いる" },
+  ids: ["togaritemari", "kitakabuto", "nagayourakukurage", "yureikurage", "akadamakurage", "obikurage", "kobouzunira", "yourakukurage", "tokusakurage", "barenkurage", "shinkaiuri", "choukuragemodoki", "atollagigantea", "nijikurage", "otohimenohanagasa", "happoukurage", "akachouchinkurage", "kurokamurikurage"] };
+function newsPop() {
+  const p = players[cur]; if (!p) return;
+  const k = "umi_news_" + cur; const seen = () => newsPop.seen === k || lsGet(k, "") === NEWS.id; if (seen()) return;
+  clearTimeout(newsPop.t); newsPop.t = setTimeout(() => {
+    if (document.getElementById("ttl") || document.querySelector(".twn")) { newsPop(); return; }   // タイトルや まちが 出て いる あいだは まつ
+    if (S.st !== "idle" || document.body.dataset.tab !== "tsuri" || !$("gift").hidden || !$("modal").hidden || !players[cur] || k !== "umi_news_" + cur || seen()) return;
+    const bk = players[cur].book || {};
+    newsPop.seen = k; lsSet(k, NEWS.id); if (!Object.keys(bk).length || NEWS.ids.filter(byId).every(id => bk[id])) return;   // はじめての 子には ぜんぶ 新しいので 出さない。ぜんぶ つった 子にも 出さない
+    showGifts([{ kind: "news" }]);
+  }, 1200);
+}
 function nextGift() {
   const g = giftQ.shift(); if (!g) { $("gift").hidden = true; return; }
   if (g.kind === "guide") { guideOpen(g); return; }
   $("gtitle").textContent = g.kind === "rumor" ? "でんせつの うわさを 聞いた！" : "あたらしい どうぐ！";
-  $("gok").textContent = "やったー！"; $("gift").querySelector(".gbox").classList.remove("awaken");
+  $("gok").textContent = "やったー！"; $("gift").querySelector(".gbox").classList.remove("awaken", "gnbook");
   if (g.kind === "awaken") {   // 実が 7こ そろった：イベントの はじまりと、王を よびよせる ヒント
     const sr = ser(), left = baitLeft("hikaru");
     $("gtitle").textContent = sr.title + "たちが 目を さました！";
@@ -7076,6 +7096,13 @@ function nextGift() {
       '<div class="gmsg">カードで 出会った 生きものたちが、自分だけの ふしぎな 海に 会いに 来てくれる。<br><small>下の「ふしぎな海」の タブから 行けるよ。まずは 3ひきまで よべるよ（ずかんが 100しゅ ふえるごとに 3びき ふえる）。（ゲームの お話）</small></div>';
     $("gok").textContent = "行ってみる！";
     { const prev = $("gok").onclick; $("gok").onclick = () => { $("gok").onclick = prev; if (prev) prev(); else nextGift(); if ($("gift").hidden) setTab("umi"); }; }
+    $("gift").hidden = false; setTimeout(() => { try { $("gok").focus(); } catch (e) {} }, 50); return;
+  }
+  if (g.kind === "news") {   // 2026-12-16 新しい なかまの おしらせ
+    const box = $("gift").querySelector(".gbox"); box.classList.remove("storm", "awaken"); box.classList.add("gnbook");
+    $("gtitle").textContent = "あたらしい なかまが\n" + NEWS.ids.filter(byId).length + "しゅ ふえたよ！";
+    $("gbody").innerHTML = '<div class="gnpic">' + sjPic(NEWS.pic) + '</div>';
+    $("gok").textContent = "さがしに 行く！";
     $("gift").hidden = false; setTimeout(() => { try { $("gok").focus(); } catch (e) {} }, 50); return;
   }
   if (g.kind === "newfruit") {   // はじめての 実
@@ -7871,8 +7898,11 @@ function sjPic(P) {
   const lay = a => (a || []).map(e => NOC.has(pk(e)) ? sjProp(e) : cray(sjProp(e))).join("");   // ひかりや すきとおった ものは クレヨンに しない
   let fg = "";
   const bk = lay(P.b);
-  (P.c || []).forEach(([cid, x, y, w, fl]) => { const s = byId(cid); if (!s) return; w *= 1.25; const h = w / 2;   // ずかんの 絵は まわりに よはくが あるので 少し 大きめに
-    fg += '<g transform="translate(' + x + ' ' + y + ')' + (fl ? ' scale(-1 1)' : '') + '"><svg x="' + (-w / 2) + '" y="' + (-h / 2) + '" width="' + w + '" height="' + h + '" viewBox="0 0 300 150" overflow="visible">' + creatureSVG(s, { nobg: true }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + '</svg></g>'; });
+  // 2026-12-16 ex：sil＝影の 絵（色）、o＝すけぐあい、r＝かたむき
+  (P.c || []).forEach(([cid, x, y, w, fl, ex]) => { const s = byId(cid), e = ex || {}; if (!s) return; w *= 1.25; const h = w / 2;   // ずかんの 絵は まわりに よはくが あるので 少し 大きめに
+    const ff = e.sil ? id + "f" + fg.length : "";   // 影は 黒では なく、海に なじむ 青で
+    if (ff) fg += '<filter id="' + ff + '" color-interpolation-filters="sRGB" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="' + e.sil + '"/><feComposite in2="SourceAlpha" operator="in"/></filter>';
+    fg += '<g' + (ff ? ' filter="url(#' + ff + ')"' : '') + (e.o ? ' opacity="' + e.o + '"' : '') + ' transform="translate(' + x + ' ' + y + ')' + (e.r ? ' rotate(' + e.r + ')' : '') + (fl ? ' scale(-1 1)' : '') + '"><svg x="' + (-w / 2) + '" y="' + (-h / 2) + '" width="' + w + '" height="' + h + '" viewBox="0 0 300 150" overflow="visible">' + creatureSVG(s, e.sil ? { nobg: true, sil: true } : { nobg: true }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + '</svg></g>'; });
   const fr = lay(P.p);
   // 2026-11-20 絵本の 1ページ：生きものと 小物は クレヨンの ふちと ぬりあと、ぜんたいを 少し ゆらして 手がきの 線に、
   // 水さいの にじみと 紙の きめを かさね、ふちは 紙に とけこむ ぎざぎざ（四角い わくに しない）
@@ -8201,7 +8231,7 @@ function say(m, s) { $("msg").textContent = m || ""; $("sub").textContent = s ||
 function pop(text, col) { const p = $("pop"); p.textContent = text; p.style.color = col; p.classList.remove("show"); void p.offsetWidth; p.classList.add("show"); }
 function shake() { if (reduce) return; const s = $("stage"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake"); }
 function btn(text, cls, dis) { const b = $("act"); b.textContent = text; b.className = "act" + (cls ? " " + cls : ""); b.disabled = !!dis; $("stage").classList.toggle("hasbtn", cls !== "go"); }
-function resetStage() { cancelAnimationFrame(raf); S = { st: "idle" }; renderSea(); if (typeof BGM !== "undefined") BGM.update(); $("stage").classList.remove("revealing"); $("ui").innerHTML = ""; drawScene(); spotTitle(); say("", omenNow() ? "うわさの 時間…なにかの 気配が する" : MAZUME[curHour()] ? MAZUME[curHour()] + "！ アタリが きやすいぞ" : "キャストして つりを はじめよう"); btn("キャストする"); lockSpots(false); }
+function resetStage() { cancelAnimationFrame(raf); S = { st: "idle" }; renderSea(); if (typeof BGM !== "undefined") BGM.update(); $("stage").classList.remove("revealing"); $("ui").innerHTML = ""; drawScene(); spotTitle(); newsPop(); say("", omenNow() ? "うわさの 時間…なにかの 気配が する" : MAZUME[curHour()] ? MAZUME[curHour()] + "！ アタリが きやすいぞ" : "キャストして つりを はじめよう"); btn("キャストする"); lockSpots(false); }
 
 let lastCastAt = 0;
 function countPlay() {
@@ -10219,6 +10249,7 @@ function setTab(t) {
   if (cur) tabY[cur] = window.scrollY;
   document.body.dataset.tab = t;
   document.querySelectorAll("#tabbar button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === t));
+  if (t === "tsuri") newsPop();   // 2026-12-16 新しい なかまの おしらせ
   window.scrollTo(0, tabY[t] || 0);
   if (t === "umi") umiOpen();
   if (t === "takara" || (t === "zukan" && $("zbox").classList.contains("seal"))) tkRender();
@@ -10237,7 +10268,7 @@ drawScene();
 spotTitle(); say("", "キャストして つりを はじめよう");
 if (!cur) showPlayers(true);
 renderAll();
-if (!cur) renderPlayers();
+if (!cur) renderPlayers(); else newsPop();
 initTheme(); renderLogo(); try { document.fonts.ready.then(renderLogo); document.fonts.addEventListener("loadingdone", () => renderLogo()); } catch (e) {}
 /* 公開版：記録は この端末（たんまつ）の 中だけに 保存する（共有データベースには つながない） */
 </script>
