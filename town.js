@@ -1786,7 +1786,7 @@ $("#twn-back").onclick = () => stop();
 (function addTab() {
   const bar = document.getElementById("tabbar"); if (!bar || bar.querySelector('[data-tab="machi"]')) return;
   const b = document.createElement("button"); b.dataset.tab = "machi"; b.setAttribute("aria-pressed", "false");
-  b.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 L16 5 L28 15" fill="#e2674c" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="7" y="14" width="18" height="13" rx="2" fill="#fff3c8" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="19" width="5" height="8" rx="1.5" fill="#6aa8dc" stroke="currentColor" stroke-width="1.4"/></svg><span>まち</span>';
+  b.innerHTML = '<img src="bg/dai-machi.webp?v=1" alt="" width="34" height="34"><span>まち</span>';
   b.onclick = e => { e.stopPropagation(); openTown(); }; bar.appendChild(b);
 })();
 })();
