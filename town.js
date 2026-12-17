@@ -1261,7 +1261,7 @@ const HP = ["#fde3d0", "#dff0f8", "#fff3c8", "#e6f4dc", "#fde8ee", "#e8e2f8", "#
 const RP = ["#e2674c", "#3e8ec8", "#e8a23a", "#4aa874", "#d8608a", "#7a66c8", "#c8543a"];
 const TP = ["#fffaf0", "#fff4e0"];
 [[-21, -5.6, 4.2, 3.3, 2], [-15, -5.6, 4.6, 3.3, 1], [-8.8, -5.7, 4.2, 3.4, 2], [8.8, -5.7, 4.2, 3.4, 2], [15, -5.6, 4.6, 3.3, 1], [21, -5.6, 4.2, 3.3, 2],
- [-20.5, -14.2, 4.6, 3.6, 2], [-13.6, -14.4, 4.2, 3.6, 2], [-6.9, -14.6, 3.8, 3.4, 2], [6.9, -14.6, 3.8, 3.4, 2], [13.6, -14.4, 4.2, 3.6, 2], [20.5, -14.2, 4.6, 3.6, 2]].forEach((h, i) => i === 7 ? hall(h[0], h[1]) :
+ [-20.5, -14.2, 4.6, 3.6, 2], [-13.6, -14.4, 4.2, 3.6, 2], [-6.9, -14.6, 3.8, 3.4, 2], [6.9, -14.6, 3.8, 3.4, 2], [13.6, -14.4, 4.2, 3.6, 2], [20.5, -14.2, 4.6, 3.6, 2]].forEach((h, i) => i === 7 ? hall(h[0], h[1]) : i === 11 ? bookshop(h[0], h[1]) :
   house(h[0], h[1], h[2], h[3], h[4], HP[i % HP.length], RP[(i * 3) % RP.length], TP[i % 2], RP[(i * 5 + 2) % RP.length], { shut: i % 3 ? RP[(i * 2 + 1) % RP.length] : null, sign: i === 4 ? "#3e8ec8" : i === 9 ? "#e2674c" : null }));
 
 /* ================= お店（つりぐやさん・おもちゃやさん） ================= */
@@ -1335,6 +1335,38 @@ function hall(x, z) { const w = 4.2, d = 3.6, fz = d / 2; hallNotes = hallNotes 
     note(); g.stroke(); note(); g.fill(); g.strokeStyle = col; g.lineWidth = 4; note(); g.stroke();
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(c), transparent: true })); sp.scale.set(.55, .55, 1); S.add(sp); hallNotes.push({ sp, x: x + (i - 1.5) * 1.1, z: z + fz + .4, y: Y_UP + 3.6, ph: i * 1.7 }); });
 }
+
+/* ================= えほんやさん（2026-12-18。いちど 見た できごとの 絵本を 読みかえす） ================= */
+var ehonDoor;
+function ehonSign(w, h, f) { const [c, g] = mk(w, h); g.fillStyle = "#fffaf0"; g.fillRect(0, 0, w, h); g.lineJoin = g.lineCap = "round"; f(g); return new THREE.MeshStandardMaterial({ map: tex(c), roughness: .7 }); }
+function bookshop(x, z) { const w = 4.6, d = 3.6, fz = d / 2, wh = 3.1, top = .4 + wh, GR = M("#5f9a78"), CR = M("#fdeecb");
+  const BC = ["#d9694f", "#e8b24a", "#5f9a78", "#5a8fc0", "#b584b4", "#e79a6a"];
+  withBase(x, Y_UP, z, 0, () => {
+    put(RB(w + .5, .4, d + .5, .1), M("#cdb896"), 0, .2, 0);
+    put(RB(w, wh, d, .18), CR, 0, .4 + wh / 2, 0); put(RB(w + .14, .18, d + .14, .06), GR, 0, .5, 0);
+    // やね：ひらいて ふせた 大きな 絵本
+    const a = .5, hw = w / 2 + .45, L = hw / Math.cos(a), rise = Math.tan(a) * hw;
+    const tri = new THREE.Shape(); tri.moveTo(-w / 2, 0); tri.lineTo(w / 2, 0); tri.lineTo(0, rise - .22); tri.closePath();
+    put(new THREE.ExtrudeGeometry(tri, { depth: d - .1, bevelEnabled: false }), CR, 0, top - .02, -d / 2 + .05, { own: true });
+    [-1, 1].forEach(s => { put(RB(L, .16, d + .9, .06), M("#d9694f"), s * hw / 2, top + rise / 2 + .2, .1, { r: [0, 0, -s * a] }); put(RB(L - .16, .12, d + .7, .04), M("#fffaf0"), s * (hw / 2 - .05), top + rise / 2 + .06, .1, { r: [0, 0, -s * a] }); });
+    put(CYL(.17, .17, d + .9, 12), M("#b8513c"), 0, top + rise + .2, .1, { r: [Math.PI / 2, 0, 0] });
+    // 入口と まど（まどの 中に 本）
+    put(RB(1.15, 1.95, .16, .12), M("#5a8fc0"), 0, .4 + .98, fz + .04); put(RB(.62, .74, .05, .04), mGlass, 0, 1.75, fz + .13, { cast: false }); put(SPH(.06, 8, 6), M("#e8c060", { p: { map: null } }), .4, 1.25, fz + .16);
+    put(RB(1.7, .16, .9, .06), M("#cdb896"), 0, .08, fz + .45);
+    [-1, 1].forEach(s => { const wx = s * 1.5; put(RB(1.22, 1.3, .14, .05), GR, wx, 1.72, fz + .02); put(RB(1, 1.08, .06, .02), M("#fff3d0"), wx, 1.72, fz + .07, { cast: false });
+      [1.22, 1.76].forEach((y, r) => { put(RB(1.04, .06, .2, .02), WOODD, wx, y, fz + .14); for (let i = 0; i < 5; i++) put(RB(.15, .34 + (i * 7 + r * 3) % 4 * .03, .14, .02), M(BC[(i + r * 2 + (s > 0 ? 3 : 0)) % 6]), wx - .38 + i * .19, y + .2, fz + .15, { cast: false, r: [0, 0, i === 4 ? .16 : 0] }); }); });
+    // ひさし（しましま）
+    for (let i = 0; i < 9; i++) put(RB(.52, .1, .95, .04), M(i % 2 ? "#fffaf0" : "#5f9a78"), -2.08 + i * .52, 2.68, fz + .46, { r: [.34, 0, 0] });
+    // かんばん
+    put(RB(3.5, 1.02, .16, .09), GR, 0, 3.5, fz + .22); put(new THREE.PlaneGeometry(3.28, .82), ehonSign(384, 96, g => { g.fillStyle = "#5a3e26"; g.font = "900 46px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("えほんやさん", 220, 51);
+      [["#d9694f", -1], ["#e8b24a", 1]].forEach(([c, s]) => { g.fillStyle = c; g.beginPath(); g.moveTo(44, 30); g.quadraticCurveTo(44 + s * 16, 18, 44 + s * 32, 24); g.lineTo(44 + s * 32, 70); g.quadraticCurveTo(44 + s * 16, 64, 44, 76); g.closePath(); g.fill(); }); }), 0, 3.5, fz + .31, { own: true, cast: false });
+    // よこの まどと、店さきの 本の 台
+    [-1, 1].forEach(s => withBase(s * (w / 2 + .02), 1.95, 0, s * Math.PI / 2, () => { put(RB(1.1, 1.2, .12, .05), GR, 0, 0, 0); put(RB(.86, .96, .06, .02), mGlass, 0, 0, .05, { cast: false }); }));
+    withBase(1.65, 0, fz + 1.05, 0, () => { put(RB(1.15, .5, .62, .05), WOOD, 0, .25, 0); for (let i = 0; i < 4; i++) put(RB(.24, .34, .07, .02), M(BC[(i * 2 + 1) % 6]), -.4 + i * .27, .64, 0, { r: [-.25, 0, 0] }); });
+    withBase(-1.7, 0, fz + .95, 0, () => { [["#5a8fc0", .62, .1], ["#e8b24a", .56, -.12], ["#d9694f", .5, .2]].forEach(([c, b, r], i) => { put(RB(b, .13, b * .76, .03), M(c), 0, .08 + i * .14, 0, { r: [0, r, 0] }); }); });
+  });
+  obB(x - w / 2 - .25, x + w / 2 + .25, z - d / 2 - .25, z + fz + .2); obC(x + 1.65, z + fz + 1.05, .6); obC(x - 1.7, z + fz + .95, .4);
+  ehonDoor = new V3(x, Y_UP, z + fz + 1.3); }
 
 /* ================= 時計塔・風車・大きな木 ================= */
 withBase(0, Y_UP, -13.5, 0, () => {
@@ -1583,6 +1615,7 @@ function initAudio() { try { if (AC) { if (AC.state !== "running") AC.resume(); 
   const src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true; const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420; waveG = AC.createGain(); waveG.gain.value = 0; src.connect(lp).connect(waveG).connect(master); src.start(); } catch (e) { AC = null; } }
 // まちの 曲：「おと」と、ゲームの「きょく」の どちらも オンの ときだけ。おんがくの いえでは とめる
 const TUNE_V = .2; let tuneSrc = null, tuneG = null, tuneReady = false;
+function tuneSoft(q) { if (tuneG) try { tuneG.gain.setTargetAtTime(q ? TUNE_V * .4 : TUNE_V, AC.currentTime, .3); } catch (e) {} }
 function tuneGo() { const want = tuneReady && alive && soundOn && $("#twn-hall").hidden && typeof BGM !== "undefined" && BGM.on; if (!want) { tuneStop(); return; } tunePlay(TUNE_V); }
 function tunePlay(v) { if (!AC || tuneSrc) return;
   if (!tuneBuf) { loadTune(AC).then(() => { if (alive) v === TUNE_V ? tuneGo() : hallId === "hiru" && tunePlay(v); }, () => {}); return; }   // よみこめなくても、まちは あそべる
@@ -1643,6 +1676,7 @@ function tryMove(p, dx, dz) { const y0 = p.pos.y, ok = (x, z) => free(x, z) && M
   const nx = p.pos.x + dx, nz = p.pos.z + dz; if (ok(nx, nz)) { p.pos.x = nx; p.pos.z = nz; return true; } if (ok(nx, p.pos.z)) { p.pos.x = nx; return true; } if (ok(p.pos.x, nz)) { p.pos.z = nz; return true; } return false; }
 const angLerp = (a, b, k) => { let d = ((b - a + Math.PI) % TAU + TAU) % TAU - Math.PI; return a + d * k; };
 function frame(now) {
+  if (window.__umiTownPause) { last = now; fpsT = now; frames = 0; if (alive) raf = requestAnimationFrame(frame); return; }   // 2026-12-18 絵本を 読んで いる あいだは 3D を 止める（スマホを 熱く しない）
   const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; const t = clock;
   frames++; if (now - fpsT > 1000) { const fv = Math.round(frames * 1000 / (now - fpsT)); fpsEl.textContent = fv + " コマ/びょう"; frames = 0; fpsT = now; if (clock > 2.5 && QL > 0) { lowCnt = fv < 45 ? lowCnt + 1 : 0; if (lowCnt >= 2) { QL--; lowCnt = 0; resize(); } } }
   camYaw += (camYawT - camYaw) * Math.min(1, dt * 4); fwd.set(-Math.sin(camYaw), 0, -Math.cos(camYaw)); rgt.set(Math.cos(camYaw), 0, -Math.sin(camYaw));
@@ -1760,8 +1794,15 @@ $("#twn-tale").querySelector(".tclose").onclick = () => { $("#twn-tale").hidden 
 const TRIG = SHOPS.map(sp => ({ key: sp.key, act: sp.act, start: [sp.door.x, sp.door.z + .3], test: (x, z) => Math.hypot(x - sp.door.x, z - sp.door.z) < 1.15 })).concat([
   { key: "umi", act: "ふしぎな海へ いく", locked: !opts.umiOpen, lockMsg: "ふしぎな海は まだ ひらいて いないよ", start: [-2, 10.6], test: (x, z) => z > 10.9 && z < 12.6 && !(x > 11.5 && x < 14.9) },
   { key: "tsuri", act: "さんばしで つりを する", start: [13.2, 27.2], test: (x, z) => x > 12.2 && x < 14.2 && z > 26.6 }]);
+if (ehonDoor) TRIG.push({ key: "ehon", act: "えほんやさんで お話を 読む", start: [ehonDoor.x, ehonDoor.z + .3], test: (x, z) => Math.hypot(x - ehonDoor.x, z - ehonDoor.z) < 1.2 });
 if (hallDoor) TRIG.push({ key: "hall", act: "おんがくの いえで 曲を きく", start: [hallDoor.x, hallDoor.z + .3], test: (x, z) => Math.hypot(x - hallDoor.x, z - hallDoor.z) < 1.2 });
-$("#twn-enter").onclick = () => { if (!nearShop || nearShop.locked) return; if (nearShop.key === "tale") { openTale(nearShop.p); return; } if (nearShop.key === "hall") { openHall(); return; } const k = nearShop.key; stop(); if (opts.onShop) opts.onShop(k); };
+// 2026-12-18 えほんやさん：本だなと 読む しくみ（ehon.js）は はいる ときだけ よみこむ
+let ehonBusy = false;
+function openEhon() { if (ehonBusy) return; ehonBusy = true; tuneSoft(true); $("#twn-enter").hidden = true; if (waveG) try { waveG.gain.setTargetAtTime(0, AC.currentTime, .3); } catch (e) {}
+  const end = () => { ehonBusy = false; tuneSoft(false); nearShop = null; for (const k in keys) keys[k] = 0; }, go = () => { if (alive) window.UmiEhon.open(root, { onClose: end }); };
+  if (window.UmiEhon) { go(); return; }
+  const sc = document.createElement("script"); sc.src = "ehon.js?v=20261218a"; sc.onload = go; sc.onerror = () => { sc.remove(); end(); $("#twn-hint").textContent = "絵本を よみこめなかったよ。もう いちど ためしてね"; $("#twn-hint").style.opacity = 1; }; document.head.appendChild(sc); }
+$("#twn-enter").onclick = () => { if (!nearShop || nearShop.locked) return; if (nearShop.key === "tale") { openTale(nearShop.p); return; } if (nearShop.key === "hall") { openHall(); return; } if (nearShop.key === "ehon") { openEhon(); return; } const k = nearShop.key; stop(); if (opts.onShop) opts.onShop(k); };
 $("#twn-back").onclick = () => stop();
 (async () => {
   const P = opts.me || { av: "kuma", name: "" }; const myKey = await bakeChar(CH[P.av] ? P.av : "kuma", P.hat);

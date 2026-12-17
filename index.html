@@ -5681,7 +5681,8 @@ const SEASON_TEST = (new URLSearchParams(location.search).get("season") || "");
 const seasonIdx = (t = Date.now()) => t < SEASON_START ? 0 : Math.floor((t - SEASON_START) / SEASON_LEN);
 const seasonKey = () => SERIES[SEASON_TEST] ? SEASON_TEST : SEASON_ORDER[seasonIdx() % SEASON_ORDER.length];
 const seasonEndTxt = () => { const d = new Date(SEASON_START + (seasonIdx() + 1) * SEASON_LEN - 1); return (d.getMonth() + 1) + "月" + d.getDate() + "日"; };
-const ser = () => SERIES[seasonKey()];
+let serY = null;   // えほんやさんで 読みかえす とき：その 本の 王
+const ser = () => SERIES[serY || seasonKey()];
 const seasonLastDay = () => !SERIES[SEASON_TEST] && SEASON_START + (seasonIdx() + 1) * SEASON_LEN - Date.now() <= 864e5;   // 日曜（さいごの 日）
 const nextSer = () => SERIES[SEASON_ORDER[(seasonIdx() + 1) % SEASON_ORDER.length]];
 const KINGS = [];
@@ -5985,7 +5986,7 @@ const SER_TXT = {
     desc: "海から ながれてきた、すきとおった 緑の 実。手に のせると、すうっと すけて 見えなく なる。", desc4: "あつまるほど、海の どこかから くすくす 笑う 声が する 気がする…。", tint: ["#123a24", "#0a2416"], gc: "#2f9a4a",
     size: "（体は ふつう。かくれるのは 王さま級）", fx: "かくれる ことに かけては 王さま級。だれにも 見つけて もらえず、本当は さみしい 王さま。", feat: "かくれるのが 得意な 生きものの 中に、ごく まれに あらわれる 王さま。かくれんぼの実が 海を みたすと、どこかに すがたを あらわす…はず。" }
 };
-const fruitSvg = () => SER_TXT[seasonKey()].svg();
+const fruitSvg = () => SER_TXT[serY || seasonKey()].svg();
 const FRUIT_MSG = n => SER_TXT[seasonKey()].msg[n === 1 ? 0 : n <= 3 ? 1 : n <= 5 ? 2 : 3];
 /* 2026-10-26 実は 王ごとに べつべつに とっておく。季節が かわったら、前の 実は しまって、その 季節の 実に もちかえる */
 const numMap = o => { const r = {}; if (o && typeof o === "object") SEASON_ORDER.forEach(k => { const v = +o[k]; if (Number.isFinite(v) && v >= 0) r[k] = Math.min(99, Math.floor(v)); }); return r; };
@@ -7275,7 +7276,7 @@ function nextGiftIn() {
       (hints.length ? '<div class="ghint"><b>つぎは</b><ul>' + hints.map(h => '<li>' + h + '</li>').join("") + '</ul></div>' : "") +
       (parts.length ? '<button class="shopbtn gbait" id="gkg">すぐ つかう</button>' : "");
     const gk = $("gkg"); if (gk) gk.onclick = () => { parts.forEach(pt => setEq(pt, g.key)); gk.textContent = "もちかえた！"; gk.disabled = true; };
-    renderAll();
+    if (!$("gift").classList.contains("yomi")) renderAll();
     $("gift").hidden = false; setTimeout(() => { try { $("gok").focus(); } catch (e) {} }, 50); return;
   }
   if (g.kind === "storm") {
@@ -7285,7 +7286,7 @@ function nextGiftIn() {
       '<div class="gname">あらしの日</div><div class="gmsg">が「うみの ようす」に あらわれた！</div>' +
       '<div class="gtalk">あらしの日は、風と 波に ながされて、さおと リールが まったく きかない。<br>でも そこで つりあげた 生きものの カードには、あらしの スタンプが おされるよ。ぎょたく帳にも「あらしの日」の ページが ふえた。</div>' +
       '<div class="geff">道具に「あらしの もんしょう」を つける ちょうせんも はじまる</div>';
-    renderAll();
+    if (!$("gift").classList.contains("yomi")) renderAll();
     $("gift").hidden = false; setTimeout(() => { try { $("gok").focus(); } catch (e) {} }, 50); return;
   }
   if (g.kind === "emblem") {
@@ -9693,21 +9694,21 @@ function umiFish(p, n) {   // 絵に 出す 生きもの：海に よんで い�
   const okF = s => s && !umiSurf[(umiSrc(s), s.id)] && umiMode(s) !== "walk", ft = umiSel(p).map(umiById).filter(okF), fr = ft.slice(0, n); for (const s of umiGot(p)) { if (fr.length >= n) break; if (!fr.includes(s) && s.cm < 400 && okF(s)) fr.push(s); }
   return fr;
 }
-function awaShow() {
+function awaShow(a0 = awaFrom, a1 = AWA_T.length - 1, done = null) {   // done：えほんやさんで 読みかえす とき（記録は かえない）
   const p = players[cur], B = $("awast"); if (!p || awaP >= 0) return;
   const fr = umiFish(p, 6);
   const fs = fr.slice(0, 4), RG = [[30, 60, 1], [52, 55, 1], [75, 61, 1], [73, 80, -1], [49, 87, -1], [26, 79, -1]], at = [[6, 12, 1], [70, 24, -1], [74, 62, -1], [4, 44, 1]];
   B.innerHTML = '<div class="awv"><div class="aww"><i class="c"></i><i class="c b"></i><i class="h"></i><i class="awn"></i><i class="awl"></i><i class="s"></i><i class="m"></i></div><div class="awq">' + fr.map((s, i) => '<img alt="" src="' + umiSrc(s) + '" style="left:' + RG[i][0] + '%;top:' + RG[i][1] + '%;--f:' + RG[i][2] + ';animation-delay:-' + i * 1.3 + 's">').join("") + '</div><div class="awg">' + fs.map((s, i) => '<img alt="" src="' + umiSrc(s) + '" style="left:' + at[i][0] + '%;top:' + at[i][1] + '%;--f:' + at[i][2] + ';animation-delay:-' + i * 2 + 's">').join("") + '</div><div class="awk"></div><div class="awp"><span>' + avatarSVG(p.av, p.hat) + '</span><i></i></div><div class="awo"><i></i></div><div class="awb">' +
-    [[-30, 9], [14, 14], [-8, 7], [32, 10], [-46, 12], [4, 8]].map(([x, z], i) => '<i style="--x:' + x + 'px;--z:' + z + 'px;--d:' + (i * .17).toFixed(2) + 's"></i>').join("") + '</div><div class="awf"></div><div class="awkami"></div></div><div class="awc"><div aria-live="polite"><h3 id="awh"></h3><p id="awt"></p></div><div class="awr"><button type="button" id="awskip">とばす</button><span class="dots" aria-hidden="true">' + AWA_T.map(() => "<i></i>").join("") + '</span><button type="button" id="awnext">つぎへ</button></div></div>';
-  let ok = 0; const go = n => { if (n >= AWA_T.length) return end(); awaP = n; const sc = B.dataset.p = AWA_T[n][2] || String(n - 3); $("awh").textContent = AWA_T[n][0]; $("awt").innerHTML = AWA_T[n][1]; B.querySelectorAll(".dots i").forEach((d, i) => d.classList.toggle("on", i === n));
-    $("awskip").style.visibility = n === AWA_T.length - 1 ? "hidden" : ""; $("awnext").textContent = n === AWA_T.length - 1 ? "海へ 行こう" : "つぎへ"; ok = Date.now() + (sc === "2" ? 1400 : 600); if (sc === "2") SFX.awa(); else if (["n1", "1", "3"].includes(sc)) SFX.plop(); };   // れんだで ページを とばさない
-  const end = () => { awaP = -1; B.hidden = true; B.innerHTML = ""; document.documentElement.style.overflow = ""; const q = players[cur]; if (q && (q.umiAwa || 0) < 2) { q.umiAwa = 2; q.at = Date.now(); pushPlayer(cur, x => ({ umiAwa: 2, at: x.at })); } window.scrollTo(0, 0); umiGo(); };
-  B.onclick = e => { if (e.target.closest("#awskip")) return end(); if (Date.now() >= ok && (awaP < AWA_T.length - 1 || e.target.closest("#awnext"))) go(awaP + 1); };
+    [[-30, 9], [14, 14], [-8, 7], [32, 10], [-46, 12], [4, 8]].map(([x, z], i) => '<i style="--x:' + x + 'px;--z:' + z + 'px;--d:' + (i * .17).toFixed(2) + 's"></i>').join("") + '</div><div class="awf"></div><div class="awkami"></div></div><div class="awc"><div aria-live="polite"><h3 id="awh"></h3><p id="awt"></p></div><div class="awr"><button type="button" id="awskip">とばす</button><span class="dots" aria-hidden="true">' + AWA_T.slice(a0 && !done ? 0 : a0, a1 + 1).map(() => "<i></i>").join("") + '</span><button type="button" id="awnext">つぎへ</button></div></div>';
+  let ok = 0; const go = n => { if (n > a1) return end(); awaP = n; const sc = B.dataset.p = AWA_T[n][2] || String(n - 3); $("awh").textContent = AWA_T[n][0]; $("awt").innerHTML = AWA_T[n][1]; B.querySelectorAll(".dots i").forEach((d, i) => d.classList.toggle("on", i === (done ? n - a0 : n)));
+    $("awskip").textContent = done ? "とじる" : "とばす"; $("awskip").style.visibility = n === a1 ? "hidden" : ""; $("awnext").textContent = n === a1 ? (done ? "おしまい" : "海へ 行こう") : "つぎへ"; ok = Date.now() + (sc === "2" ? 1400 : 600); if (sc === "2") SFX.awa(); else if (["n1", "1", "3"].includes(sc)) SFX.plop(); };   // れんだで ページを とばさない
+  const end = () => { awaP = -1; B.hidden = true; B.innerHTML = ""; document.documentElement.style.overflow = ""; if (done) return done(); const q = players[cur]; if (q && (q.umiAwa || 0) < 2) { q.umiAwa = 2; q.at = Date.now(); pushPlayer(cur, x => ({ umiAwa: 2, at: x.at })); } window.scrollTo(0, 0); umiGo(); };
+  B.onclick = e => { if (e.target.closest("#awskip")) return end(); if (Date.now() >= ok && (awaP < a1 || e.target.closest("#awnext"))) go(awaP + 1); };
   B.onkeydown = e => { if (e.key === "Escape") end(); };
-  B.dataset.p = AWA_T[awaFrom][2]; B.hidden = false; document.documentElement.style.overflow = "hidden"; go(awaFrom); try { $("awnext").focus({ preventScroll: true }); } catch (e) {}
+  B.dataset.p = AWA_T[a0][2] || String(a0 - 3); B.hidden = false; document.documentElement.style.overflow = "hidden"; go(a0); try { $("awnext").focus({ preventScroll: true }); } catch (e) {}
 }
 function umiOpen() {
-  const p = players[cur]; if (!p) return; $("awyomu").onclick = awaShow; if ((p.umiAwa || 0) < 2) awaShow();   // 1=あわの お話だけ 見た、2=見つける お話も 見た
+  const p = players[cur]; if (!p) return; $("awyomu").onclick = () => awaShow(); if ((p.umiAwa || 0) < 2) awaShow();   // 1=あわの お話だけ 見た、2=見つける お話も 見た
   { const h = curHour(), band = timeBand(h); $("ucol").dataset.band = band; umiCap();   // 空：つりの 時間と おなじ
     const day = band === "day" || band === "mazume", t = day ? Math.min(1, Math.max(0, (h - 4) / 15)) : ((h + 6) % 24) / 12, c = $("ucel");
     c.style.left = (8 + t * 84).toFixed(1) + "%"; c.style.top = "calc(80px + (100% - 80px) * " + (.86 - Math.sin(Math.min(1, t) * Math.PI) * .48).toFixed(3) + ")"; }   // 題名（日記の 本）の 下を 通る
