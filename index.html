@@ -1451,7 +1451,7 @@ body[data-tab="umi"] #keshiki { display: none; }
 body[data-tab="umi"] #topcap { height: env(safe-area-inset-top, 0px); background-color: var(--ut, #8fd0e8); }   /* 時計の まわりの 帯：ふしぎな 海では その 海の 空の 色（umiCap）。時計の ない 画面では 出さない */
 body[data-theme][data-tab="umi"] { background: #5d62a3; }
 body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; }
-.t-umi { --utab: calc(56px + max(22px, 10px + env(safe-area-inset-bottom, 0px)) + env(safe-area-inset-top, 0px)); --uh: max(300px, calc(100vh - var(--utab))); --sk: calc(var(--uh) * .16); --ud: calc(var(--uh) * .62); --uu: 1; --dana: 155px; --us: #5d62a3; --us2: #777bb8; position: relative; display: block; color: var(--ink); }
+.t-umi { --utab: calc(56px + max(22px, 10px + env(safe-area-inset-bottom, 0px)) + env(safe-area-inset-top, 0px)); --uh: max(300px, calc(100vh - var(--utab))); --sk: max(calc(var(--uh) * .16), min(150px, calc(var(--uh) * .3))); --ud: calc(var(--uh) * .62); --uu: 1; --dana: 155px; --us: #5d62a3; --us2: #777bb8; position: relative; display: block; color: var(--ink); }
 @supports (height: 100svh) { .t-umi { --uh: max(300px, calc(100svh - var(--utab))); } }
 .ubg, .ubg > *, .usky > *, .uwater > * { position: absolute; display: block; } .ubg { inset: 0; overflow: hidden; pointer-events: none; }
 .usky { left: 0; right: 0; top: 0; height: var(--sk); overflow: hidden; background: linear-gradient(180deg, #8fd0e8, #e6f0e4); }
@@ -1474,12 +1474,10 @@ body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; 
 .t-umi[data-band="mazume"] .udark { background: #ff8a3a; opacity: .1; } .t-umi[data-band="twilight"] .udark { opacity: .22; } .t-umi[data-band="night"] .udark { opacity: .36; } .t-umi[data-band="night"] .ukami { opacity: .4; } .t-umi[data-band="twilight"] .ukami { opacity: .6; }
 .t-umi[data-band="mazume"] .uhikari { opacity: .2; } .t-umi[data-band="twilight"] .uhikari { opacity: .1; } .t-umi[data-band="night"] .uhikari { opacity: .05; }
 .usea { position: relative; height: var(--uh); overflow: hidden; }
-#umititle { position: absolute; left: 16px; right: 16px; top: 10px; margin: 0; font-family: var(--display); font-size: 17px; font-weight: 900; line-height: 1.4; color: #4a4a6e; text-shadow: 0 0 5px #fffb, 0 0 2px #fffc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 0; z-index: 2; }
-.t-umi:is([data-band="night"], [data-band="twilight"]) #umititle { color: #fff4d8; text-shadow: 0 1px 4px #0a1238; }
 .uzl { position: absolute; left: 16px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #fffc; text-shadow: 0 1px 3px #17406a99; }
 .udown, .uback { font: inherit; font-family: var(--display); font-size: 14px; font-weight: 900; white-space: nowrap; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: #fffaf0f2; color: #5a3e26; cursor: pointer; } .udown { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 500; } .uback { position: sticky; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 5; justify-self: center; box-shadow: 0 2px 8px #1a204a55; }
 .udown b, .uback b { font-size: 10px; margin-inline: 4px; color: #e07a4a; } .udown:active { transform: translateX(-50%) translateY(2px); } :is(.udown, .uback):focus-visible { outline: 3px solid var(--win); }
-@media (max-height: 499px) { .usoko, .uzl { display: none; } #umititle { top: 4px; } }
+@media (max-height: 499px) { .usoko, .uzl { display: none; } #ucol .usea .dai { top: 4px; } }
 .upick { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 760px; margin: 0 auto; padding: 16px 16px 112px; }
 .ucard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 12px; border-radius: 20px; background: #fffaf0f7; } .ustory { font-size: 12.5px; line-height: 1.8; color: #6f5f48; }
 .uttl { display: block; width: 100%; padding: 8px 12px; border-radius: 14px; border: 2px solid #ecdcb8; background: #fff; color: #6a4e34; font-family: var(--display); font-weight: 900; font-size: 13px; cursor: pointer; } .uttl[aria-pressed="true"] { background: #fff3c4; border-color: #f0c040; color: #7a4a00; }
@@ -1491,6 +1489,50 @@ body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; 
 .stage.revealing .act:active { box-shadow: 0 1px 0 6px #ffdb8f; } .reveal .t3 { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin-inline: -8px; } .reveal .t3 :is(.t2, .gain) { font-size: 12.5px; white-space: nowrap; } .reveal .t3 .skillb { font-size: 11px; padding-inline: 7px; margin-left: 2px; }
 .rmore { display: none; } .stage.revealing .rmore:not([hidden]) { display: block; position: sticky; z-index: 3; bottom: calc(var(--tabh) + 66px); width: max-content; height: 30px; margin: -30px auto 0; padding: 0 14px; border: 0; border-radius: 999px; background: #fffaf0f2; color: #5a3e26; font: inherit; font-family: var(--display); font-size: 13px; font-weight: 900; box-shadow: 0 2px 8px #5a3e2644; cursor: pointer; } .rmore b { font-size: 10px; margin-right: 4px; color: #e07a4a; }
 @media (prefers-reduced-motion: reduce) { .stage.t-tsuri.revealing .act { animation: none; } }
+/* 2026-12-17 どうぐの 画面：つり画面と おなじく、はいけいの 絵の 上に カードを ならべる。
+   ならびは「いま つかう もの → あと 少しの 目標 → エサと ルアー → 読みもの・いちらん（おすと ひらく）」 */
+.tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 64px; color: var(--ink); }
+/* 2026-12-17 ページの 題名：日記の 本の ような 1まい（bg/dai-hon.webp を のばす）。左に 読まなくても わかる 絵、小さく 名前、大きく ページの 名前。どの ページも 同じ 字の 大きさ */
+.dai { display: flex; align-items: center; gap: 8px; min-width: 0; height: 60px; margin: 0; padding: 0 16px 2px 32px; color: var(--ink); border-image: url("bg/dai-hon.webp?v=1") 16 32 18 72 fill / 8px 16px 9px 33px stretch; }
+.dai > img { flex: 0 1 46px; min-width: 30px; width: 46px; height: 46px; object-fit: contain; } .dai h2 { display: grid; flex: 1 0 auto; margin: 0; font-family: var(--display); font-weight: 900; line-height: 1.25; white-space: nowrap; }
+.dai small { width: 0; min-width: 100%; font-size: 12px; color: #7d674c; overflow: hidden; text-overflow: ellipsis; } .dai b.daiw { font-size: 22px; font-weight: 900; letter-spacing: .02em; }
+.dai .dair { flex: none; display: flex; align-items: baseline; gap: 2px; font-size: 13px; font-weight: 800; color: #6f5f48; white-space: nowrap; } .dai .dair b { font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; } .dai .dair svg { width: 20px; height: 20px; align-self: center; margin-right: 2px; }
+.zs, .dai img.zs, .seal .zb, .seal .dai img.zb { display: none; } .seal .zs { display: inline; } .seal .dai img.zs { display: block; } .seal .dai .dair { display: none; }
+.usea .dai { position: absolute; left: 16px; right: 16px; top: 16px; max-width: 528px; margin: 0 auto; z-index: 2; }
+.dgcard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; background: #fffaf0e6; border-radius: 20px; padding: 10px 12px 12px; } .dgcard h3 { margin: 0; font-family: var(--display); font-size: 15px; line-height: 1.3; }
+.dgeq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dgtile { font: inherit; color: var(--ink); min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 6px; text-align: center; background: #fff; border: 2px solid #ecdcb8; border-radius: 14px; cursor: pointer; }
+.dgtile i { height: 54px; } .dgtile > b { font-family: var(--display); font-size: 14.5px; font-weight: 900; line-height: 1.35; color: #4e8a3a; word-break: keep-all; overflow-wrap: anywhere; } .dgtile > span { word-break: keep-all; overflow-wrap: anywhere; font-size: 12px; font-weight: 700; line-height: 1.45; } .dgtile em { font-style: normal; font-size: 11px; font-weight: 800; color: #b0602a; }
+.dgtile u { margin-top: auto; text-decoration: none; font-size: 12.5px; font-weight: 900; line-height: 30px; padding: 0 16px; border-radius: 999px; background: #fff3c4; }
+.dgnext { font: inherit; color: var(--ink); display: grid; gap: 5px; width: 100%; padding: 2px; border: 0; background: none; text-align: left; font-size: 12.5px; font-weight: 700; } button.dgnext { cursor: pointer; } .dgnext small { font-size: 12px; color: #6f5f48; font-weight: 700; } .dgnext .bar { display: block; height: 10px; margin: 0; }
+.dgst { font-size: 12.5px; } .dgst summary { cursor: pointer; font-weight: 800; padding: 4px 2px; } .dgst > b { display: block; margin-top: 6px; } .dgst .kgst { font-size: 12.5px; margin-top: 2px; opacity: 1; }
+.dgbait .bdesc { font-size: 12.5px; line-height: 1.6; font-weight: 700; color: #6f5f48; } .dgbait .shop { background: #fff; border-radius: 14px; } .dgbait .srow button { min-height: 36px; }
+details.myst { display: block; border-radius: 20px; padding: 0; box-shadow: none; } details.myst.ramp { box-shadow: 0 0 0 3px #ffd84a; } .myst summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px 14px; } .myst summary::-webkit-details-marker { display: none; } .myst summary .mbody2 { flex: 1; } .myst .mnow { font-size: 12px; font-weight: 700; } .myst .mdesc { padding: 0 14px 14px; }
+.myst summary::after, .dglist::after { content: "▼"; flex: none; font-size: 11px; opacity: .75; } .myst[open] summary::after, .dglist[aria-expanded="true"]::after { transform: scaleY(-1); }
+.dglist { font: inherit; font-weight: 900; font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 10px; text-align: left; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 20px; background: #fffaf0e6; cursor: pointer; scroll-margin-top: 16px; } .dglist span { flex: 1; } .dglist .btnic { margin: 0; }
+.tools .tlist { background: #fffaf0f2; border-radius: 20px; } :is(.dgtile, .dgnext, .dglist, .myst summary, .dgst summary):focus-visible { outline: 3px solid var(--win); outline-offset: 2px; border-radius: 14px; }
+.eqov .eqsel .eqfocus { order: -1; } .eqov .eqsel { margin: 0; } .eqov .eqrow .eqn { word-break: keep-all; overflow-wrap: anywhere; }   /* おした ほう（さお・リール）を いちばん 上に */
+@media (max-width: 374px) { .dgtile > b { font-size: 13px; } }
+/* 2026-12-17 ずかんの 画面：どうぐと おなじく、はいけいの 絵の 上に カードを ならべる。
+   ならびは「ずかん／シール帳 → 王の あと少し（1行）→ 2つの 帳面 → さがす → カード」。王と 帳面は おすと ひらく */
+#zbox { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-bottom: 64px; color: var(--ink); } #zbox > :is(#kings, #ztabs, #zdetail, .zbks):empty, .zbks > :empty { display: none; }
+#zbox .zsw { margin: 0; background: #fffaf0cc; border-radius: 16px; } #zbox .zsw button { border-radius: 12px; color: #6f5f48; } #zbox .zsw button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: none; }
+#skpane { background: #fffaf0e6; border-radius: 20px; padding: 12px; }
+details.kshelf { display: block; padding: 0; border-radius: 20px; box-shadow: none; } #zbox summary { list-style: none; cursor: pointer; } #zbox summary::-webkit-details-marker { display: none; } #zbox summary:focus-visible, #zfb:focus-visible { outline: 3px solid var(--win); outline-offset: 2px; border-radius: 14px; }
+.kshelf > summary { display: flex; align-items: center; gap: 12px; padding: 8px 14px; color: #fff; } .kshelf > summary .ksc svg { width: 32px; height: 32px; } .ksm { flex: 1; display: grid; gap: 1px; } .ksm b { font-family: var(--display); font-weight: 900; font-size: 15px; color: #ffe680; } .ksm small { font-size: 12px; font-weight: 700; color: #e4d8f4; }
+.kshelf .kin { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 4px 10px 12px; }
+#zbox summary::after { content: "▼"; flex: none; font-size: 11px; opacity: .75; } #zbox details[open] > summary::after { transform: scaleY(-1); }
+.zbks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .zbks:has(details[open]) > *, .zbks > :first-child:has(+ :empty) { grid-column: 1 / -1; } .zbks details { margin: 0; padding: 0; border-radius: 20px; }
+.zbks summary { display: flex !important; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px !important; font-size: 13px; line-height: 1.3; } .zbks summary > span { flex: 1; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; } .zbks summary svg, .zbks summary .btnic { width: 24px !important; height: 24px !important; margin: 0 !important; flex: none; } .zbks :is(.ulist, .sjin) { margin: 4px 10px 10px; } .zbks .uwasa > .small { margin: 0; padding: 0 12px 12px; }
+.zfind { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .zfind .zqw { margin: 0; min-height: 44px; border: 0; background: #fffaf0f2; } #zfb { font: inherit; font-size: 13px; font-weight: 900; color: var(--ink); border: 0; border-radius: 999px; padding: 0 16px; background: #fffaf0f2; cursor: pointer; } #zfb::after { content: "▼"; font-size: 10px; margin-left: 6px; opacity: .75; display: inline-block; } #zfb[aria-expanded="true"]::after { transform: scaleY(-1); } #zfb.on { background: #fff3c4; }
+#ztabs { gap: 8px; } #ztabs .zfd { background: #fffaf0f2; border-radius: 20px; padding: 12px; display: grid; gap: 10px; } #ztabs .zrow { margin: 0; } #ztabs .zlab { width: 100%; font-size: 12px; } #ztabs .zrow button { min-height: 34px; padding: 2px 12px; font-size: 12.5px; background: #fff; border: 2px solid #ecdcb8; color: #5a3e26; } #ztabs .zrow button[aria-pressed="true"] { background: #fff3c4; border-color: #f0c040; color: #7a4a00; }
+.zactw { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fffaf0f2; border-radius: 999px; padding: 4px 4px 4px 14px; } #ztabs .zact { margin: 0; padding: 0; background: none; color: var(--ink); font-size: 13px; font-weight: 800; min-width: 0; } #ztabs .zreset { flex: none; min-height: 34px; border: 0; background: #fff3c4; color: #7a4a00; padding: 0 14px; }
+#zdetail { display: grid; gap: 8px; } #zbox .zqhint { margin: 0; background: #fffaf0e6; border-radius: 14px; padding: 8px 14px; color: #5a3e26; } #zbox .rare-def { margin: 4px 0 0; background: #fffaf0e6; border-radius: 20px; padding: 12px 14px; } #zbox .rare-def summary { display: flex; justify-content: space-between; }
+/* カード：絵の 下に 名前を さいごまで。なかまの 札は 大きい カードと しぼりこみに まかせる。★2からの 光る ふちは のこす */
+#zbox .zukan { grid-template-columns: repeat(auto-fill, minmax(min(96px, 30%), 1fr)); gap: 8px; } #zbox .zukan :is(button, .klock) { display: grid; min-width: 0; } #zbox .mini .tc { padding: 4px; border-radius: 14px; box-shadow: none; } #zbox .mini .tc:not(.r2, .r3, .r4, .r5, .kc) { background: #fffaf0; } #zbox .mini .tc .in { padding: 0 0 5px; gap: 5px; border-radius: 10px; background: #fffaf0; box-shadow: none; } #zbox .mini .tc.ksil .in { background: #2a2438; }
+#zbox .mini .lock .tc, #zbox .mini .lock .tc .in { background: #ece4cc !important; } #zbox .mini .tc .art { border: 0; border-radius: 10px 10px 4px 4px; } #zbox .mini .tc :is(.ty, .kt, .korig) { display: none; }
+#zbox .mini .tc .hd { order: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 3px; padding: 0 2px; } #zbox .mini .tc .nm { flex: 1; display: grid; place-items: center; min-height: 2.6em; max-width: 100%; font-size: 11.5px; line-height: 1.3; text-align: center; white-space: normal; text-wrap: balance; overflow: visible; overflow-wrap: anywhere; } #zbox .mini .tc .st { font-size: 10.5px; line-height: 1.3; }
+#zbox .mini .tc .artno { left: 4px; right: auto; top: 3px; bottom: auto; } #zbox .zukan .cnt { right: 8px; bottom: 8px; padding: 0; border: 0; background: none; color: #6f5f48; font-size: 10px; line-height: 1.3; } #zbox .zukan .new { top: -5px; right: -3px; z-index: 3; }
 </style>
 
 <div class="modal" id="modal" hidden>
@@ -1558,13 +1600,13 @@ body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; 
         <div>3. 上下にうごくゲージを 緑のところで タップして 引きあげる（黄色・赤だと 魚が つかれて ゆっくりに）</div>
         <div class="small">ボタンのほか、つり場をタップしても、スペースキーでもOK</div>
       </div></details>
-      <div class="box tools t-dougu" id="tools"></div>
+      <div class="tools t-dougu" id="tools"></div>
     </div>
   </div>
 
   <div class="col t-zukan">
-    <div class="box" id="zbox">
-      <h2 id="ztitle">ずかん</h2>
+    <div id="zbox">
+      <div class="dai" id="ztitle"><h2>ずかん</h2></div>
       <div class="zsw" role="group" aria-label="ずかん と シール帳"><button type="button" data-z="book" aria-pressed="true">ずかん</button><button type="button" data-z="seal" aria-pressed="false">シール帳</button></div>
       <div id="skpane">
       <div id="tkbw">
@@ -1578,9 +1620,9 @@ body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; 
       <div class="rate-note">はった シールは ひっぱって うごかせる。シール帳の そとまで ひっぱると はがれて、下に もどるよ。2本の ゆびで くるっと まわせる（パソコンは 角の まるか ホイール）。何もない ところを 左右に スワイプすると ページを めくれるよ。</div>
       </div>
       <div id="kings"></div>
-      <div id="uwasa"></div>
-      <div id="sjbook"></div>
-      <div class="zqw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input id="zq" type="search" inputmode="search" autocomplete="off" placeholder="なまえで さがす（ひらがなでも OK）" aria-label="なまえで さがす"><button id="zqx" type="button" aria-label="けす" hidden>×</button></div>
+      <div class="zbks"><div id="uwasa"></div><div id="sjbook"></div></div>
+      <div class="zfind"><div class="zqw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15 L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input id="zq" type="search" inputmode="search" autocomplete="off" placeholder="なまえで さがす" aria-label="なまえで さがす（ひらがなでも OK）"><button id="zqx" type="button" aria-label="けす" hidden>×</button></div>
+      <button type="button" id="zfb" aria-expanded="false" aria-controls="ztabs">しぼりこみ</button></div>
       <div class="tabs" id="ztabs"></div>
       <div id="zdetail"></div>
       <div class="zukan mini" id="zukan"></div>
@@ -1605,14 +1647,14 @@ body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; 
   </footer>
   <div class="col t-umi" id="ucol">
     <div class="ubg" aria-hidden="true">
-      <div class="usky"><i class="ustars"></i><i class="uaur"></i><i class="ucel" id="ucel"></i><i class="ukumo" style="left:58%;top:34%"></i><i class="ukumo b" style="left:84%;top:62%"></i><i class="ukumo b" style="left:22%;top:66%"></i></div>
+      <div class="usky"><i class="ustars"></i><i class="uaur"></i><i class="ucel" id="ucel"></i><i class="ukumo" style="left:58%;top:67%"></i><i class="ukumo b" style="left:84%;top:80%"></i><i class="ukumo b" style="left:22%;top:76%"></i></div>
       <div class="uwater"><i class="uhikari"></i><i class="ushinden"></i><i class="uhashira"><span id="uav"></span></i><i class="udana"></i></div>
       <i class="uminamo"></i>
       <svg class="usuna" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 V22 Q50 6 110 16 T230 14 T330 18 T400 8 V60Z" fill="var(--us2)"/><path d="M0 60 V34 Q70 22 140 30 T280 28 T400 26 V60Z" fill="var(--us)"/></svg>
       <i class="usoko l"></i><i class="usoko r"></i><i class="ubed"></i><i class="udark"></i><i class="ukami"></i>
     </div>
     <div class="usea" id="usea" role="group" aria-label="水面・明るい 海・深い 海に 生きものが 泳ぐ ふしぎな 海">
-      <h2 id="umititle">ふしぎな 海</h2>
+      <div class="dai" id="umititle"><h2>ふしぎな 海</h2></div>
       <span class="uzl" style="top:calc(var(--sk) + 12px)">明るい 海</span><span class="uzl" style="top:calc(var(--ud) + 10px)">深い 海</span>
       <div class="ulayer" id="ulayer"></div>
       <div id="umotes"></div>
@@ -5336,6 +5378,13 @@ function taxoShort(s) {
   const g = typeof taxoOf === "function" ? (taxoOf(s) || {}).g : TAXO[s.id];
   return g ? GROUP_SHORT[String(g).replace(/（.*$/, "")] || "？" : s.r === 5 ? "でんせつ" : "？";   // 2026-10-31 「条鰭類（じょうきるい）」の 読みがなを はずして さがす
 }
+/* 2026-12-17 しぼりこみの「しゅるい」：見た目で さがせる 11こ。ずかんと ふしぎな 海で おなじ ものを つかう */
+const ZCATS = { shark: "サメ", ray: "エイ", fish: "さかな", jelly: "クラゲ", whale: "クジラ・イルカ・アザラシなど", crab: "エビ・カニなど", shell: "貝・イカ・タコ", turtle: "カメ・ヘビなど", uni: "ウニ・ヒトデ・ナマコ", etc: "そのほか", legend: "でんせつ" };
+const ZCAT_G = { "哺乳類": "whale", "条鰭類": "fish", "肉鰭類": "fish", "無顎類": "fish", "甲殻類": "crab", "鋏角類": "crab", "軟体動物": "shell", "爬虫類": "turtle", "棘皮動物": "uni" };
+function zCat(s) {
+  if (s.type === "legend") return "legend"; if (s.kind === "jelly") return "jelly"; if (s.type === "ray") return "ray";
+  const g = TAXO[s.id]; return g === "軟骨魚類" ? (s.id === "ginzame" ? "fish" : "shark") : ZCAT_G[g] || "etc";   // ギンザメは サメでも エイでも ない → さかな
+}
 /* 本物を とる きまり（2026年10月に しらべた はんい。きまりは 場所や 時代で かわる） */
 const RULE_DATE = "2026年10月21日";
 const RELEASE = { ishiiruka: 1, miyakotanago: 1, kokukujira: 1, semikujira: 1, jugon: 1, taimai: 1, tsuchikujira: 1, oosanshouuo: 1, aoumigame: 1, akaumigame: 1, shironagasu: 1, nagasu: 1, zatou: 1, makkou: 1, minku: 1, shachi: 1, bandou: 1, kamairuka: 1, sunameri: 1, rakko: 1, hyouazarashi: 1, hawaiimonk: 1, umiiguana: 1 };          // 本物は つかまえては いけない → つったら リリース
@@ -5905,7 +5954,8 @@ function mysteryHTML() {
       + (ks ? "<br><b>" + FRUIT_N + "こ そろうと、" + sr.title + "たちが 目を さます。</b>" : "<br>" + FRUIT_N + "こ そろうと、何かが 起こりそうだ…。"))
     + (() => { const o = SEASON_ORDER.filter(k => k !== sr.k && ((p.fruitBy || {})[k] || 0) > 0); return o.length ? '<div class="mseason">とってある 実：' + o.map(k => SERIES[k].fruit + ' <b>' + p.fruitBy[k] + '</b>こ').join('、') + '（その 王の 季節に また つかえる）</div>' : ''; })()
     + (seasonLastDay() ? '<div class="mseason"><b>今日が ' + sr.name + 'の さいごの 日！ あしたから ' + nextSer().title + 'の 季節に かわるよ。</b></div>' : '') + '<div class="mseason">いまの 海：<b>' + sr.title + '</b>の 季節（' + seasonEndTxt() + 'まで）。王たちは ' + (SEASON_LEN / 864e5 / 7) + '週間ごとに 入れかわる。</div>';
-  return '<div class="tl">ふしぎな もちもの</div><div class="myst' + (ramp ? " ramp" : "") + (dk ? " " + sr.k : "") + '"><div class="mico">' + fruitSvg() + '</div><div class="mbody2"><div class="mname">' + sr.fruit + ' <span>' + (ramp ? FRUIT_N : n) + ' / ' + FRUIT_N + '</span></div><div class="mdots">' + dots + '</div><div class="mdesc">' + desc + '</div></div></div>';
+  const now = ramp ? sr.title + "が あばれている！ のこり " + ramp + "回" : seasonLastDay() ? sr.name + "の 季節は 今日が さいごの 日！" : sr.name + "の 季節（" + seasonEndTxt() + "まで）";
+  return '<details class="myst' + (ramp ? " ramp" : "") + (dk ? " " + sr.k : "") + '" data-d="myst"><summary><span class="mico">' + fruitSvg() + '</span><span class="mbody2"><span class="mname">' + sr.fruit + ' <span>' + (ramp ? FRUIT_N : n) + ' / ' + FRUIT_N + '</span></span><span class="mdots">' + dots + '</span><span class="mnow">' + now + '</span></span></summary><div class="mdesc">' + desc + '</div></details>';
 }
 const DARK_OP = [0, .3, .48, .62];
 const seaTint = lv => SER_TXT[seasonKey()].tint[lv === 3 ? 0 : 1];
@@ -5926,8 +5976,8 @@ function kingCardHTML(f, opt = {}) {
       '<div class="fx"><b>ひとこと</b>' + (KFX[f.id] || tx.fx) + '<span class="kstory">（ゲームの お話）</span></div>') +
     '</div></div>';
 }
-let kSel = null, kOpen = true;   // カードは ふだん ひらいて おく。とじたい 子は いつでも とじられる
-try { kOpen = localStorage.getItem("umiNazoKCards") !== "0"; } catch (e) {}
+let kSel = null, kOpen = false;   // 2026-12-17 ふだんは 1行に たたむ（ずかんの カードを さいしょの 画面に）。ひらいた 子は、つぎも ひらいた まま
+try { kOpen = localStorage.getItem("umiNazoKShelf") === "1"; } catch (e) {}
 const kShelfKeys = () => { const ks = myKings(); return SEASON_ORDER.filter(key => seriesKings(key).some(k => ks[k.id])); };
 const kTri = d => '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + (d < 0 ? "M13 4 L5 10 L13 16Z" : "M7 4 L15 10 L7 16Z") + '" fill="currentColor"/></svg>';
 // 王の たな：1つずつ 表示。左右の 三角か、指で はらって きりかえる。カードは ひらいた ときだけ 出す（ずかんの 本体が 下に おされないように）
@@ -5936,15 +5986,15 @@ function kingShelfHTML() {
   if (!list.length) return "";
   if (!list.includes(kSel)) kSel = list.includes(seasonKey()) ? seasonKey() : list[0];
   const key = kSel, L = seriesKings(key), got = L.filter(k => ks[k.id]).length, many = list.length > 1;
-  return (tts.length ? '<div class="ktitles" aria-label="しょうごう">' + tts.map(t => '<span>' + CROWN_SVG + t + '</span>').join("") + '</div>' : "") +
-    '<div class="kshelf' + (key !== "dai" ? " " + key : "") + '"><div class="ksh">' + (many ? '<button class="kar" data-kdir="-1" aria-label="まえの 王">' + kTri(-1) + '</button>' : "") +
-    '<span class="kst"><span class="ksc">' + CROWN_SVG + '</span>' + SERIES[key].title + ' <b>' + got + '</b> / ' + L.length + '</span>' + (many ? '<button class="kar" data-kdir="1" aria-label="つぎの 王">' + kTri(1) + '</button>' : "") + '</div>' +
+  const left = L.length - got;
+  return '<details class="kshelf' + (key !== "dai" ? " " + key : "") + '"' + (kOpen ? " open" : "") + '><summary><span class="ksc">' + CROWN_SVG + '</span><span class="ksm"><b>' + SERIES[key].title + ' ' + got + ' / ' + L.length + '</b><small>' + (left ? 'あと ' + left + (left === 1 || left === 6 || left === 8 || left === 10 ? 'ぴき' : left === 3 ? 'びき' : 'ひき') + 'で ぜんぶ そろう' : 'ぜんぶ そろったよ！') + '</small></span></summary><div class="kin">' +
+    (tts.length ? '<div class="ktitles" aria-label="しょうごう">' + tts.map(t => '<span>' + CROWN_SVG + t + '</span>').join("") + '</div>' : "") +
+    (many ? '<div class="ksh"><button class="kar" data-kdir="-1" aria-label="まえの 王">' + kTri(-1) + '</button><div class="kdots" aria-hidden="true">' + list.map(k => '<i class="' + (k === key ? "on" : "") + '"></i>').join("") + '</div><button class="kar" data-kdir="1" aria-label="つぎの 王">' + kTri(1) + '</button></div>' : "") +
     kmonHTML(key, ks) +
-    (many ? '<div class="kdots" aria-hidden="true">' + list.map(k => '<i class="' + (k === key ? "on" : "") + '"></i>').join("") + '</div>' : "") +
-    '<details class="kcards"' + (kOpen ? " open" : "") + '><summary>' + (kOpen ? "カードを とじる" : "カードを 見る") + '</summary><div class="zukan mini kgrid">' + L.map(k => ks[k.id] ? '<button data-king="' + k.id + '" aria-label="' + k.name + '">' + kingCardHTML(k, { still: true, stamp: stampOn() ? SEA_KEYS[ks[k.id].d || 0] : null }) + '</button>' : '<div class="klock">' + kingCardHTML(k, { sil: true }) + '</div>').join("") + '</div></details></div>';
+    '<div class="zukan mini kgrid">' + L.map(k => ks[k.id] ? '<button data-king="' + k.id + '" aria-label="' + k.name + '">' + kingCardHTML(k, { still: true, stamp: stampOn() ? SEA_KEYS[ks[k.id].d || 0] : null }) + '</button>' : '<div class="klock">' + kingCardHTML(k, { sil: true }) + '</div>').join("") + '</div></div></details>';
 }
 function kShelfMove(d) {
-  const list = kShelfKeys(); if (list.length < 2) return;
+  const list = kShelfKeys(); if (list.length < 2 || !kOpen) return;
   kSel = list[(list.indexOf(kSel) + d + list.length) % list.length]; kWire(d);
 }
 function kWire(d) {
@@ -5952,8 +6002,8 @@ function kWire(d) {
   el.innerHTML = kingShelfHTML();
   el.querySelectorAll("[data-king]").forEach(b => b.onclick = () => openKing(b.dataset.king));
   el.querySelectorAll("[data-kdir]").forEach(b => b.onclick = () => kShelfMove(+b.dataset.kdir));
-  const dt = el.querySelector(".kcards"); if (dt) dt.ontoggle = () => { kOpen = dt.open; dt.querySelector("summary").textContent = kOpen ? "カードを とじる" : "カードを 見る"; try { localStorage.setItem("umiNazoKCards", kOpen ? "1" : "0"); } catch (e) {} };
-  const sh = el.querySelector(".kshelf"); if (sh && d) sh.classList.add(d > 0 ? "kin-r" : "kin-l");
+  const sh = el.querySelector(".kshelf"); if (sh) sh.ontoggle = () => { kOpen = sh.open; try { localStorage.setItem("umiNazoKShelf", kOpen ? "1" : "0"); } catch (e) {} };
+  if (sh && d) sh.classList.add(d > 0 ? "kin-r" : "kin-l");
   if (!el.dataset.sw) { el.dataset.sw = "1"; let x0 = null, y0 = 0;
     el.addEventListener("touchstart", e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
     el.addEventListener("touchend", e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) kShelfMove(dx < 0 ? 1 : -1); }, { passive: true }); }
@@ -6306,6 +6356,7 @@ $("pchip").onclick = () => { if (S.st === "wait" || S.st === "hook" || S.st === 
 const ZLAB = { cat: "しゅるい", r: "レア度", spot: "つり場", got: "つった？", sort: "ならびかた" };
 let zOpenF = false, zf = { cat: "all", r: "all", spot: "all", got: "all", sort: "no" };
 try { zf = Object.assign(zf, JSON.parse(localStorage.getItem("sameFishZf") || "{}")); } catch (e) {}
+if (zf.cat !== "all" && !ZCATS[zf.cat]) zf.cat = "all";   // まえの 分けかたで おぼえて いた とき
 let sceneBy = 80, spot = "reef", S = { st: "idle" }, raf = 0, newIds = new Set(), ztab = "all", zsel = null;
 /* 海の底：つり場ごとの 生きもの・もようを ならべる（ボタンより上に 見えるよう 底の面は y≈228〜240） */
 /* ---------- 1日の 時間（1キャスト = 1時間） ---------- */
@@ -7199,14 +7250,6 @@ function lureTick(p) { const o = lureOnOf(p); if (!o) return null; o.left--; if 
 const lureG = () => S && S.lure === "midori" ? 2 : 1;
 function lureToast(s) { const t = document.createElement("div"); t.className = "tktoast"; t.textContent = s; document.body.appendChild(t); setTimeout(() => t.remove(), 3500); }
 let lureAsk = null;
-// つり場の エサの 列と どうぐ画面で つかう ルアーの 行
-function lureHTML(big) {
-  const p = players[cur]; if (!p) return ""; const on = lureOnOf(p), have = lureOf(p), ks = Object.keys(LURES).filter(k => have[k] > 0);
-  if (on) return '<div class="lurebar on">' + lureIcon(on.k, big ? 28 : 24) + '<span><b>' + LURES[on.k].short + '</b> のこり ' + on.left + 'キャスト</span></div>';
-  if (!ks.length) return big ? '<div class="lurebar"><span class="small">ルアーは、シールガチャで 虹の 箱を 当てると もらえるよ</span></div>' : "";
-  if (lureAsk && have[lureAsk] > 0) return '<div class="lurebar ask">' + lureIcon(lureAsk, 24) + '<span>' + LURES[lureAsk].desc + '。' + LURES[lureAsk].n + 'キャストの あいだ 効くよ。つかう？</span><button type="button" class="luy" data-lu="' + lureAsk + '">つかう</button><button type="button" class="lun">やめる</button></div>';
-  return '<div class="lurebar"><span class="qbl">ルアー</span>' + ks.map(k => '<button type="button" class="lureb" data-la="' + k + '" title="' + LURES[k].desc + '（' + LURES[k].n + 'キャスト）">' + lureIcon(k, 22) + LURES[k].short + '<span>×' + have[k] + '</span></button>').join("") + '</div>';
-}
 function lureBind(el) {
   el.querySelectorAll("[data-la]").forEach(b => b.onclick = () => { lureAsk = b.dataset.la; renderQuickBait(); if (document.body.dataset.tab === "dougu") renderTools(); });
   el.querySelectorAll("[data-lu]").forEach(b => b.onclick = () => lureUse(b.dataset.lu));
@@ -7215,27 +7258,32 @@ function lureBind(el) {
 function renderQuickBait() {
   const el = $("qbait"); if (!el) return;
   if (!cur || !players[cur]) { el.innerHTML = ""; return; }
+  el.innerHTML = baitCard(); baitBind(el); el.querySelectorAll("[data-qs]").forEach(b => b.onclick = goShop);
+}
+// big＝どうぐ画面（えらんだ エサの こうかと つりぐやも 中に 出す）
+function baitCard(big) {
   // 2026-12-17 エサも ルアーも おなじ 大きさの ますで 3れつに ならべる（場所が いつも かわらない。もって いない エサは うすく、おすと つりぐやへ）
   const ab = activeBait(), cell = (at, ic, nm, sub, cl) => '<button type="button" class="qc' + (cl || "") + '" ' + at + '><i>' + ic + '</i><span><b>' + nm + '</b><small>' + sub + '</small></span></button>';
   let h = '<h3>エサ</h3><div class="qg">' + Object.keys(BAITS).map(k => { const n = baitLeft(k), nm = BAITS[k].name.replace(/の エサ$|エサ$/, "").trim();
     return n > 0 ? cell('data-qb="' + k + '" aria-pressed="' + (ab === k) + '"', baitIcon(k, 22), nm, k === "normal" ? "いつでも" : n + "こ " + (baitHere(k) ? '<em class="ok">◎</em>' : '<em>△</em>'))
-      : cell('data-qs aria-label="' + nm + '（もって いない。つりぐやへ）"', baitIcon(k, 22), nm, "0こ", " no"); }).join("") + cell('data-qs', BTN_ICON.shop, "エサを かう", "つりぐや") + '</div>';
+      : cell('data-qs aria-label="' + nm + '（もって いない。つりぐやへ）"', baitIcon(k, 22), nm, "0こ", " no"); }).join("") + cell('data-qs' + (big ? ' aria-expanded="' + shopOpen + '"' : ""), BTN_ICON.shop, "エサを かう", big && shopOpen ? "とじる" : "つりぐや") + '</div>';
+  if (big) h += (ab === "normal" ? "" : '<div class="bdesc">' + BAITS[ab].desc + '<br>アタリが 早い・ヒットの 緑 ×' + BAITS[ab].hook + '・ファイトの 緑 ×' + BAITS[ab].fight + (baitHere(ab) ? '<br><b class="ok">◎ この つり場で よく 効く！</b>' : '<br><b class="ng">△ この つり場には ねらいの 生きものが いないよ。アタリが 早く なる こうかだけ あるよ。</b>') + '</div>') + (shopOpen ? shopHTML() : "");
   const p = players[cur], on = lureOnOf(p), have = lureOf(p), LK = Object.keys(LURES);
   if (on || LK.some(k => have[k] > 0)) {
     const ask = !on && lureAsk && have[lureAsk] > 0 ? lureAsk : null;
     h += '<h3>ルアー</h3><div class="qg">' + LK.map(k => { const o = on && on.k === k; return cell((o || ask === k ? 'aria-pressed="true" ' : "") + (on || !have[k] ? "disabled" : 'data-la="' + k + '"') + ' title="' + LURES[k].desc + '（' + LURES[k].n + 'キャスト）"', lureIcon(k, 14), LURES[k].short, o ? "あと " + on.left + "回" : have[k] + "こ", o ? " on" : on || !have[k] ? " no" : ""); }).join("") + '</div>';
+    if (big && !ask) h += '<div class="bdesc">' + (on ? LURES[on.k].desc : "おすと、こうかが 見られるよ") + '</div>';
     if (ask) h += '<div class="qask"><p>' + LURES[ask].desc + '。' + LURES[ask].n + 'キャストの あいだ 効くよ</p><button type="button" class="lun">やめる</button><button type="button" class="luy" data-lu="' + ask + '">つかう</button></div>';
-  }
-  el.innerHTML = h;
-  el.querySelectorAll("[data-qb]").forEach(b => b.onclick = () => pickBait(b.dataset.qb));
-  el.querySelectorAll("[data-qs]").forEach(b => b.onclick = goShop);
-  lureBind(el);
+  } else if (big) h += '<h3>ルアー</h3><div class="bdesc">シールガチャで 虹の 箱を 当てると もらえるよ</div>';
+  return h;
 }
+function baitBind(el) { el.querySelectorAll("[data-qb]").forEach(b => b.onclick = () => pickBait(b.dataset.qb)); lureBind(el); }
+const shopHTML = () => { const c = (players[cur] || {}).coins || 0; return '<div class="shop">' + Object.entries(BAITS).filter(([k, b]) => b.price).map(([k, b]) => '<div class="srow">' + baitIcon(k, 40) + '<div><b>' + b.name + ' ×' + PACK + '</b><span>' + b.desc + '</span></div><button data-buy="' + k + '"' + (c < b.price ? ' disabled title="かいが たりないよ">あと ' + (b.price - c) + ' かい' : '>' + b.price + ' かい') + '</button></div>').join("") + '<div class="small">キャストの たびに 1こ つかう。とくべつな エサは 魚が はなしたく なくて しっかり 食いつくよ。高い エサほど アタリが 早く、ヒットと ファイトの 緑が 太く なる。<br>かいは 生きものを つると もらえるよ。はじめての 生きもの・レア・最高記録は 多め。</div></div>'; };
 /* 2026-11-25 つりの 画面の エサの 列から、どうぐの「つりぐや」へ とぶ（つりぐやは ひらいた 形で 出す） */
 function goShop() {
   if (typeof fighting === "function" && fighting()) return;
   shopOpen = true; setTab("dougu"); renderTools();
-  requestAnimationFrame(() => { const t = document.querySelector("#tools .shop") || $("shopbtn"); if (t) t.scrollIntoView({ block: "center", behavior: "auto" }); });
+  requestAnimationFrame(() => { const t = document.querySelector("#tools .shop"); if (t) t.scrollIntoView({ block: "center", behavior: "auto" }); });
 }
 /* 2026-11-25 キャラの となりの さお・リール・ぼうしを タップすると、その 場で もちかえられる 小さな 窓 */
 function eqOpen(part) {
@@ -7266,32 +7314,32 @@ function renderTools() {
   $("gok").onclick = () => { nextGift(); renderAngler("happy"); };   // 2026-10-28 どうぐ画面を 作らない ときも かならず つける
   if (document.body.dataset.tab && document.body.dataset.tab !== "dougu") { renderTools.dirty = true; return; }
   renderTools.dirty = false;
-  const next = (list, t) => { const it = list[t + 1]; if (!it) return '<div class="tnext">いちばん いい どうぐ！</div>'; const [h, n] = goalProgress(it.goal, bk); return '<div class="tnext">つぎ：<b>' + it.name + '</b> … ' + (it.goal.t === "all" ? goalLabel(it.goal, bk, true) : it.goal.txt) + '<div class="bar"><i style="width:' + Math.min(100, h / n * 100) + '%"></i></div>' + (it.goal.t === "all" ? "" : '<span>' + Math.min(h, n) + ' / ' + n + '</span>') + '</div>'; };
-  // 2026-10-26 えらんで つかっている どうぐの ときは「いちばん いい どうぐ！」と 出さない
-  const nowLine = (list, t, it) => { const best = list[t]; if (it === best) return next(list, t);
-    return '<div class="tnext">' + (it.k ? '王の どうぐを えらんで つかって いるよ。ふだんの いちばん いい どうぐは <b>' : 'えらんで つかって いる どうぐ。いちばん つよいのは <b>') + best.name + '</b>（「もちかえ」で もどせるよ）</div>' + (list[t + 1] ? next(list, t) : ''); };
-  const ab = activeBait(), eR = rod.net ? false : rod.k ? kgEmb(players[cur], rod.k) : hasEmb(RODS, RODS.indexOf(rod), bk), eL = reel.k ? kgEmb(players[cur], reel.k) : hasEmb(REELS, REELS.indexOf(reel), bk), noT = SEAS[seaK()].noTools, sb = stormBook(bk);
-  const embLine = (list, t, has) => !has && !seaOpen("arashi") ? "" : '<div class="tstorm' + (has ? " ok" : "") + '">あらしの もんしょう：' + (has ? "✓ もっている" : "あらしの日だけで " + goalLabel(embGoal(list, t), sb, true)) + '</div>';
-  el.innerHTML = '<div class="thead bnrwrap"><h2><span class="sr">どうぐ</span>' + bannerSVG("dougu", rod, reel) + '</h2><div class="purse"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 Q17 4 18 12 Q14 17 10 17 Q6 17 2 12 Q3 4 10 3Z" fill="#ffd2b0"/><path d="M10 4 L10 16 M10 4 L6 15 M10 4 L14 15 M10 4 L3 12 M10 4 L17 12" stroke="#e8a080" stroke-width="1"/></svg><b>' + (p.coins || 0) + '</b> かい</div></div>' +
-    '<div class="tgrid">' +
-    '<div class="tool"><div class="tico">' + rodIcon(rod, 44, eR) + '</div><div class="tl">さお</div><div class="tn">' + (eR ? '<span class="sttl">あらし</span>' : "") + rod.name + '</div><div class="te">ヒットの 緑が ' + rod.mult + 'ばい' + (noT ? '（あらしの日は こうか なし）' : '') + (rod.k ? '<br>' + kgSpecial(rod, "rod") : '') + '</div>' + (rod.net ? '<div class="tstorm ok">クラゲだけが かかる あみ（クラゲの 王も 出る）。クラゲの いない つり場では つかえない</div>' : rod.k ? kgStoryHTML(rod) : embLine(RODS, RODS.indexOf(rod), eR)) + nowLine(RODS, rt, rod) + '</div>' +
-    '<div class="tool"><div class="tico">' + reelIcon(reel, 44, eL) + '</div><div class="tl">リール</div><div class="tn">' + (eL ? '<span class="sttl">あらし</span>' : "") + reel.name + '</div><div class="te">引きあげの 緑が ' + reel.mult + 'ばい' + (reel.pinch > 3 ? '・ミス ' + reel.pinch + '回まで' : '') + (noT ? '（あらしの日は こうか なし）' : '') + (reel.k ? '<br>' + kgSpecial(reel, "reel") : '') + '</div>' + (reel.k ? kgStoryHTML(reel) : embLine(REELS, REELS.indexOf(reel), eL)) + nowLine(REELS, lt, reel) + '</div>' +
-    '</div>' +
-    kgEquipHTML() + '<button class="shopbtn lbtn" id="listbtn">' + BTN_ICON.list + (listOpen ? "どうぐ いちらんを とじる" : "さお・リール いちらんを 見る") + '</button>' +
-    (listOpen ? '<div class="tgrid">' + toolList(RODS, rt, bk, "さお") + toolList(REELS, lt, bk, "リール") + '</div>' + kgListHTML() : "") +
-    mysteryHTML() +
-    '<div class="tl">エサ <span class="small">（キャストのたびに 1こ つかう）</span></div><div class="baits">' +
-    Object.entries(BAITS).map(([k, b]) => '<button class="bait" data-b="' + k + '" aria-pressed="' + (ab === k) + '"' + (baitLeft(k) <= 0 ? " disabled" : "") + '>' + baitIcon(k, 24) + b.name + (k === "normal" ? "" : '<em class="' + (baitHere(k) ? "ok" : "ng") + '">' + (baitHere(k) ? "◎" : "△") + '</em>') + '<span>' + (k === "normal" ? "∞" : "×" + baitLeft(k)) + '</span></button>').join("") + '</div>' +
-    '<div class="bdesc">' + BAITS[ab].desc + (ab === "normal" ? "" : '<br>食いつき アップ：アタリが 早い・ヒットの 緑 ×' + BAITS[ab].hook + '・ファイトの 緑 ×' + BAITS[ab].fight) + (ab === "normal" ? "" : baitHere(ab) ? '<br><b class="ok">◎ この つり場で よく 効く！</b>' : '<br><b class="ng">△ この つり場には ねらいの 生きものが いないよ。アタリが 早く なる こうかだけ あるよ。</b>') + '</div>' +
-    '<div class="small">とくべつな エサは 魚が はなしたく なくて しっかり 食いつくよ。高い エサほど アタリが 早く、ヒットと ファイトの 緑が 太く なる。</div>' +
-    '<div class="tl">ルアー <span class="small">（つかうと 緑は 15・星は 30・貝は 60キャストの あいだ 効く）</span></div>' + lureHTML(true) +
-    '<button class="shopbtn" id="shopbtn">' + BTN_ICON.shop + (shopOpen ? "つりぐやを とじる" : "つりぐやで エサを かう") + '</button>' +
-    (shopOpen ? '<div class="shop">' + Object.entries(BAITS).filter(([k, b]) => b.price).map(([k, b]) => '<div class="srow">' + baitIcon(k, 40) + '<div><b>' + b.name + ' ×' + PACK + '</b><span>' + b.desc + '</span></div><button data-buy="' + k + '"' + ((p.coins || 0) < b.price ? ' disabled title="かいが たりないよ">あと ' + (b.price - (p.coins || 0)) + ' かい' : '>' + b.price + ' かい') + '</button></div>').join("") + '<div class="small">かいは 生きものを つると もらえるよ。はじめての 生きもの・レア・最高記録は 多め。</div></div>' : "");
-  el.querySelectorAll("[data-b]").forEach(b => b.onclick = () => pickBait(b.dataset.b));
+  const storm = seaOpen("arashi"), sb = stormBook(bk), noT = SEAS[seaK()].noTools;
+  const eR = rod.net ? false : rod.k ? kgEmb(players[cur], rod.k) : hasEmb(RODS, RODS.indexOf(rod), bk), eL = reel.k ? kgEmb(players[cur], reel.k) : hasEmb(REELS, REELS.indexOf(reel), bk);
+  // 2026-12-17 ならびは「いま つかう もの → あと 少しの 目標 → エサと ルアー → 読みもの・いちらん（おすと ひらく）」
+  const tile = (part, it, em, ef, list, t) => '<button type="button" class="dgtile" data-op="' + part + '"><i>' + (part === "rod" ? rodIcon(it, 54, em) : reelIcon(it, 54, em)) + '</i><b>' + (em ? '<span class="sttl">あらし</span>' : "") + it.name + '</b><span>' + ef + (it.k ? '<br>' + kgSpecial(it, part) : "") + '</span>' + (noT ? '<em>あらしの日は こうか なし</em>' : !it.k && !it.net && it !== list[t] ? '<em>つよい ' + (part === "rod" ? "さお" : "リール") + 'が あるよ</em>' : "") + '<u>もちかえる</u></button>';
+  // つぎの 目標は、いちばん 近い どうぐの、まだの 条件の うち いちばん 近い 1つだけ（ぜんぶの 条件は いちらんに ある）
+  const goal = (name, g, b) => { const L = (g.t === "all" ? g.of : [g]).map(x => { const [c, n] = goalProgress(x, b); return { x, c, n, r: c / n }; }).filter(o => o.r < 1).sort((a, b) => b.r - a.r); return L.length ? { name, o: L[0], more: L.length - 1, r: goalProgress(g, b) } : null; };
+  const goals = [RODS[rt + 1], REELS[lt + 1]].filter(Boolean).map(it => goal(it.name, it.goal, bk));
+  if (storm) { if (!eR && !rod.k && !rod.net) goals.push(goal(rod.name + "に あらしの もんしょう", embGoal(RODS, RODS.indexOf(rod)), sb)); if (!eL && !reel.k) goals.push(goal(reel.name + "に あらしの もんしょう", embGoal(REELS, REELS.indexOf(reel)), sb)); }
+  const gl = goals.filter(Boolean).sort((a, b) => b.r[0] / b.r[1] - a.r[0] / a.r[1])[0], isEmb = gl && gl.name.includes("もんしょう");
+  const story = [rod, reel].filter(it => it.k).map(it => '<b>' + it.name + '</b>' + kgStoryHTML(it)).join("");
+  const open = new Set(Array.from(el.querySelectorAll("details[open]"), d => d.dataset.d));
+  el.innerHTML = '<div class="dai">' + daiH(daiImg("dougu"), p.name, "どうぐ", '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 Q17 4 18 12 Q14 17 10 17 Q6 17 2 12 Q3 4 10 3Z" fill="#ffd2b0"/><path d="M10 4 L10 16 M10 4 L6 15 M10 4 L14 15 M10 4 L3 12 M10 4 L17 12" stroke="#e8a080" stroke-width="1"/></svg><b>' + (p.coins || 0) + '</b>かい') + '</div>' +
+    '<section class="dgcard"><h3>いまの そうび</h3><div class="dgeq">' +
+    tile("rod", rod, eR, rod.net ? "クラゲだけが かかる（クラゲの 王も）<br>ヒットの 緑 ×" + rod.mult : "ヒットの 緑 ×" + rod.mult, RODS, rt) + tile("reel", reel, eL, "引きあげの 緑 ×" + reel.mult + (reel.pinch > 3 ? "<br>ミス " + reel.pinch + "回まで" : ""), REELS, lt) + '</div>' +
+    (gl ? '<button type="button" class="dgnext" data-list><span>つぎは <b>' + gl.name + '</b></span><span class="bar"><i style="width:' + Math.min(100, gl.o.r * 100) + '%"></i></span><small>' + (isEmb ? "あらしの日に " : "") + gl.o.x.txt + ' <b>' + gl.o.c + '/' + gl.o.n + '</b>' + (gl.more ? '（ほかに ' + gl.more + 'つ）' : "") + '</small></button>' : '<div class="dgnext"><span>さおも リールも でんせつまで そろったよ！</span></div>') +
+    (story ? '<details class="dgst" data-d="story"><summary>どうぐの お話</summary>' + story + '</details>' : "") + '</section>' +
+    '<section class="qbait dgbait">' + baitCard(true) + '</section>' + mysteryHTML() +
+    '<button type="button" class="dglist" id="listbtn" aria-expanded="' + listOpen + '">' + BTN_ICON.list + '<span>さお・リール いちらん</span></button>' +
+    (listOpen ? '<div class="tgrid" id="dgall">' + toolList(RODS, rt, bk, "さお") + toolList(REELS, lt, bk, "リール") + '</div>' + kgListHTML() : "");
+  el.querySelectorAll("details").forEach(d => { if (open.has(d.dataset.d)) d.open = true; });
+  baitBind(el);
+  el.querySelectorAll("[data-op]").forEach(b => b.onclick = () => eqOpen(b.dataset.op));
+  el.querySelectorAll("[data-qs]").forEach(b => b.onclick = () => { shopOpen = !shopOpen; renderTools(); });
   el.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => buyBait(b.dataset.buy));
-  $("shopbtn").onclick = () => { shopOpen = !shopOpen; renderTools(); }; lureBind(el);
   $("listbtn").onclick = () => { listOpen = !listOpen; renderTools(); };
-  el.querySelectorAll("[data-eq]").forEach(b => b.onclick = () => { const [pt, k] = b.dataset.eq.split(":"); setEq(pt, k || null); });
+  const nx = el.querySelector("[data-list]"); if (nx) nx.onclick = () => { listOpen = true; renderTools(); $("listbtn").scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); };
 }
 
 // レア度ごとの出現率（ふつうのエサ）。つり場にいないレア度の分は、ほかのレア度に割合どおり配りなおす
@@ -8040,7 +8088,7 @@ function sjStep(p, f) {   // つりあげた 1ぴきで、日記の つぎの �
 function sjBookHTML() {
   const p = players[cur], met = Object.keys((p && p.sj) || {}).filter(k => SJ[k]);
   if (!met.length) return "";   // まだ だれにも 会って いない うちは 帳面ごと かくす
-  return '<details class="sjbook"' + (sjBookOpen ? " open" : "") + '><summary>' + SJ_BOOKIC + 'せんじんの 日記帳</summary><div class="sjin">' + met.map(k => {
+  return '<details class="sjbook"' + (sjBookOpen ? " open" : "") + '><summary>' + SJ_BOOKIC + '<span>せんじんの 日記帳</span></summary><div class="sjin">' + met.map(k => {
     const D = SJ[k], st = p.sj[k], done = st.pg >= D.pages.length;
     return '<button class="sjcard" data-sj="' + k + '">' + sjFace(k) + '<span class="sjci"><b>' + D.name + 'の 日記</b><span class="sjfeet">' + D.pages.map((_, i) => SJ_FOOT(i < st.pg ? "#8a5a2c" : "#e2d2b0")).join("") + '</span><small>' + (done ? "さいごまで 読んだ！" : st.pg + "ページ目まで 読めるよ") + '</small></span></button>' +
       (p.hats && p.hats[D.hat] ? '<button class="sjwear" data-hat="' + D.hat + '">' + D.hatName + (p.hat === D.hat ? 'を ' + sjVb(D, "off") : 'を ' + sjVb(D, "on")) + '</button>' : "");
@@ -8066,7 +8114,7 @@ function sjShow(k, i) {
 }
 function rumorHTML() {
   const bk = book();
-  return '<details class="uwasa"><summary>' + BTN_ICON.rumor + 'でんせつの うわさ帳</summary><div class="ulist">' + Object.keys(SPOTS).map(k => {
+  return '<details class="uwasa"><summary>' + BTN_ICON.rumor + '<span>でんせつの うわさ帳</span></summary><div class="ulist">' + Object.keys(SPOTS).map(k => {
     const ids = Object.keys(RUMORS).filter(id => byId(id).spot === k), known = r4At(k, bk);
     const face = '<div class="uface' + (known ? '' : ' sil') + '">' + localFace(k) + '</div>';
     const head = '<div class="uwho"><b>' + (known ? LOCALS[k] : "？？？") + '</b><span>' + SPOTS[k].name + '</span></div>';
@@ -9266,6 +9314,9 @@ function zqWire() {
   const go = () => { x.hidden = !q.value; clearTimeout(zqT); zqT = setTimeout(renderBook, 150); };
   q.addEventListener("input", go); x.onclick = () => { q.value = ""; go(); q.focus(); };
 }
+/* 2026-12-17 ページの 題名（日記の 本）。img＝絵、nm＝だれの、word＝ページの 名前、right＝右の 数 */
+const daiImg = (k, c) => '<img' + (c ? ' class="' + c + '"' : '') + ' src="bg/dai-' + k + '.webp?v=1" alt="" width="46" height="46">';
+const daiH = (img, nm, word, right) => img + '<h2>' + (nm ? '<small>' + escB(nm) + ' の</small>' : '') + '<b class="daiw">' + word + '</b></h2>' + (right ? '<span class="dair">' + right + '</span>' : '');
 function renderBook() {
   kWire(0);
   const bk = book(), p = players[cur];
@@ -9273,26 +9324,25 @@ function renderBook() {
   $("tc").textContent = Object.values(bk).reduce((a, r) => a + r.n, 0);
   if (document.body.dataset.tab && document.body.dataset.tab !== "zukan") { renderBook.dirty = true; return; }
   renderBook.dirty = false;
-  $("ztitle").innerHTML = '<span class="sr">' + escB(p ? p.name + " の ずかん と シール帳" : "ずかん と シール帳") + '</span>' + bannerSVG("zukan", p ? p.name : "");
+  $("ztitle").innerHTML = daiH(daiImg("zukan", "zb") + daiImg("seal", "zs"), p && p.name, '<span class="zb">ずかん</span><span class="zs">シール帳</span>', '<b>' + SHARKS.filter(s => bk[s.id]).length + '</b>/ ' + SHARKS.length + '種');
   const uo = $("uwasa").querySelector("details"), uOpen = uo && uo.open; $("uwasa").innerHTML = rumorHTML(); if (uOpen) $("uwasa").querySelector("details").open = true;
   $("sjbook").innerHTML = sjBookHTML(); sjWire();
   const chips = (key, opts) => '<div class="zrow" data-key="' + key + '"><span class="zlab">' + ZLAB[key] + '</span>' + opts.map(([k, n]) => '<button data-k="' + k + '" aria-pressed="' + (zf[key] === k) + '">' + n + '</button>').join("") + '</div>';
   const act = [];
-  const NM = { cat: { shark: "サメ・エイ", fish: "さかな", jelly: "クラゲ", whale: "クジラ・イルカなど", other: "エビ・カニ・貝など", legend: "でんせつ" }, got: { yes: "つった", no: "まだ" }, sort: { rare: "レア度順", n: "つった回数順", size: "大きさ順" } };
+  const NM = { cat: ZCATS, got: { yes: "つった", no: "まだ" }, sort: { rare: "レア度順", n: "つった回数順", size: "大きさ順" } };
   if (zf.cat !== "all") act.push(NM.cat[zf.cat]); if (zf.r !== "all") act.push(zf.r === "kin" ? "きろくやぶり" : "★" + zf.r); if (zf.spot !== "all") act.push(SPOTS[zf.spot].name); if (zf.got !== "all") act.push(NM.got[zf.got]); if (zf.sort !== "no") act.push(NM.sort[zf.sort]);
-  $("ztabs").innerHTML = '<details class="zfd"' + (zOpenF ? " open" : "") + '><summary>しぼりこみ・ならびかえ' + (act.length ? '<span class="zact">' + act.join("・") + '</span>' : "") + '</summary>' + chips("cat", [["all", "すべて"], ["shark", "サメ・エイ"], ["fish", "さかな"], ["jelly", "クラゲ"], ["whale", "クジラ・イルカなど"], ["other", "エビ・カニ・貝など"], ["legend", "でんせつ"]]) +
+  $("ztabs").innerHTML = (zOpenF ? '<div class="zfd">' + chips("cat", [["all", "すべて"]].concat(Object.entries(ZCATS))) +
     chips("r", [["all", "すべて"], ["1", "★1"], ["2", "★2"], ["3", "★3"], ["4", "★4"], ["5", "★5"], ["kin", '<span class="zcrown" aria-label="きろくやぶり">' + CROWN_SVG + '</span>']]) +
     chips("spot", [["all", "すべて"]].concat(Object.entries(SPOTS).map(([k, sp]) => [k, sp.name]))) +
     chips("got", [["all", "すべて"], ["yes", "つった"], ["no", "まだ"]]) +
     chips("sort", [["no", "ばんごう"], ["rare", "レア度"], ["n", "つった回数"], ["size", "大きさ"]]) +
-    (act.length ? '<button class="zreset">ぜんぶ もとに もどす</button>' : "") + '</details>';
-  $("ztabs").querySelector(".zfd").ontoggle = e => { zOpenF = e.target.open; };
+    '</div>' : "") + (act.length ? '<div class="zactw"><span class="zact">' + act.join("・") + '</span><button class="zreset">もとに もどす</button></div>' : "");
+  const zb = $("zfb"); zb.setAttribute("aria-expanded", zOpenF); zb.classList.toggle("on", !!act.length); zb.onclick = () => { zOpenF = !zOpenF; renderBook(); };
   const zr = $("ztabs").querySelector(".zreset"); if (zr) zr.onclick = () => { zf = { cat: "all", r: "all", spot: "all", got: "all", sort: "no" }; try { localStorage.setItem("sameFishZf", JSON.stringify(zf)); } catch (e) {} renderBook(); };
   $("ztabs").querySelectorAll(".zrow").forEach(row => row.querySelectorAll("button").forEach(b => b.onclick = () => { zf[row.dataset.key] = b.dataset.k; try { localStorage.setItem("sameFishZf", JSON.stringify(zf)); } catch (e) {} renderBook(); }));
-  const cat = s => s.type === "legend" ? "legend" : s.kind === "jelly" ? "jelly" : s.type === "whale" ? "whale" : (s.kind !== "sea" || s.type === "ray" || s.isShark) ? "shark" : s.type === "fish" ? "fish" : "other";
   zqWire(); const zq = zqNorm(($("zq") || {}).value), zqHit = s => !zq || zqNorm(s.name).includes(zq);
   const zqMiss = zq ? SHARKS.filter(s => !bk[s.id] && zqHit(s)).length : 0;
-  const list = SHARKS.filter(s => (!zq || (bk[s.id] && zqHit(s))) && (zf.cat === "all" || cat(s) === zf.cat) && (zf.r === "all" || (zf.r === "kin" ? isKin(s) : s.r === +zf.r)) && (zf.spot === "all" || s.spot === zf.spot) && (zf.got === "all" || (zf.got === "yes") === !!bk[s.id]));
+  const list = SHARKS.filter(s => (!zq || (bk[s.id] && zqHit(s))) && (zf.cat === "all" || zCat(s) === zf.cat) && (zf.r === "all" || (zf.r === "kin" ? isKin(s) : s.r === +zf.r)) && (zf.spot === "all" || s.spot === zf.spot) && (zf.got === "all" || (zf.got === "yes") === !!bk[s.id]));
   const idx = new Map(SHARKS.map((s, i) => [s.id, i]));
   if (zf.sort === "rare") list.sort((a, b) => b.r - a.r || idx.get(a.id) - idx.get(b.id));
   if (zf.sort === "n") list.sort((a, b) => ((bk[b.id] || {}).n || 0) - ((bk[a.id] || {}).n || 0) || idx.get(a.id) - idx.get(b.id));
@@ -9301,7 +9351,7 @@ function renderBook() {
   const zsig = JSON.stringify([cur, zf, list.map(s => s.id), list.map(s => bk[s.id] ? bk[s.id].n : 0), [...newIds]]);
   if (zsig !== renderBook.sig) { renderBook.sig = zsig; $("zukan").innerHTML = list.map(s => { const r = bk[s.id]; return '<button data-id="' + s.id + '" class="' + (r ? "" : "lock") + '" aria-label="' + (r ? s.name : "未発見 No." + s.no) + '">' + (newIds.has(s.id) ? '<span class="new">NEW</span>' : "") + (r ? '<span class="cnt">×' + r.n + '</span>' : "") + cardHTML(s, { sil: !r }) + '</button>'; }).join(""); }
   $("zukan").querySelectorAll("button").forEach(b => b.onclick = () => { const id = b.dataset.id; if (!bk[id]) return; newIds.delete(id); zList = list.filter(x => bk[x.id]).map(x => x.id); openCard(id); });
-  $("zdetail").innerHTML = (zq ? '<div class="zqhint">「' + escB(($("zq") || {}).value) + '」で さがした：つった 生きもの ' + list.length + 'しゅ' + (zqMiss ? '。まだ つっていない 中にも ' + zqMiss + 'しゅ いるみたい…！' : '') + '</div>' : '') + '<div class="small"><b>' + list.length + '種</b> 表示中（うち つった ' + gotN + '種）' + (list.length ? '' : ' … この 条件の 生きものは いないよ') + '<br>つったカードを タップすると 大きく 見られるよ。</div>';
+  $("zdetail").innerHTML = (zq ? '<div class="zqhint">「' + escB(($("zq") || {}).value) + '」で さがした：つった 生きもの ' + list.length + 'しゅ' + (zqMiss ? '。まだ つっていない 中にも ' + zqMiss + 'しゅ いるみたい…！' : '') + '</div>' : '') + (!zq && act.length ? '<div class="zqhint">' + (list.length ? list.length + '種（うち つった ' + gotN + '種）' : 'この 条件の 生きものは いないよ') + '</div>' : '') + (Object.keys(bk).length < 10 ? '<div class="zqhint">つった カードを タップすると 大きく 見られるよ。</div>' : '');
 }
 let zList = [], zOpen = null, zFocus = null;
 function openCard(id) {
@@ -9502,8 +9552,8 @@ function umiMark() {   // えらぶ 側は 書きなおさず、しるしだけ 
 let umiF = { cat: "all", r: "all", spot: "all", sort: "no" }, umiOpenF = true;   // ずかんと 同じ「しぼりこみ・ならびかえ」を そのまま つかう
 function umiPick() {
   const p = players[cur]; if (!p) return; const got = umiPickable(p);
-  const cat = s => s.king ? "king" : s.type === "legend" ? "legend" : s.kind === "jelly" ? "jelly" : s.type === "whale" ? "whale" : (s.kind !== "sea" || s.type === "ray" || s.isShark) ? "shark" : s.type === "fish" ? "fish" : "other";
-  const NM = { shark: "サメ・エイ", fish: "さかな", jelly: "クラゲ", whale: "クジラ・イルカなど", other: "エビ・カニ・貝など", legend: "でんせつ", king: "王" };
+  const cat = s => s.king ? "king" : zCat(s);
+  const NM = { ...ZCATS, king: "王" };
   const has = c => got.some(s => cat(s) === c);
   const chips = (key, opts) => '<div class="zrow" data-key="' + key + '"><span class="zlab">' + ZLAB[key] + '</span>' + opts.map(([k, n]) => '<button data-k="' + k + '" aria-pressed="' + (umiF[key] === k) + '">' + n + '</button>').join("") + '</div>';
   const act = []; if (umiF.cat !== "all") act.push(NM[umiF.cat]); if (umiF.r !== "all") act.push("★" + umiF.r); if (umiF.spot !== "all") act.push(SPOTS[umiF.spot].name); if (umiF.sort !== "no") act.push({ rare: "レア度順", size: "大きい順" }[umiF.sort]);
@@ -9531,8 +9581,8 @@ function umiOpen() {
   const p = players[cur]; if (!p) return;
   { const h = curHour(), band = timeBand(h); $("ucol").dataset.band = band; umiCap();   // 空：つりの 時間と おなじ
     const day = band === "day" || band === "mazume", t = day ? Math.min(1, Math.max(0, (h - 4) / 15)) : ((h + 6) % 24) / 12, c = $("ucel");
-    c.style.left = (8 + t * 84).toFixed(1) + "%"; c.style.top = (84 - Math.sin(Math.min(1, t) * Math.PI) * 46).toFixed(1) + "%"; }
-  $("umititle").textContent = p.name + " の ふしぎな 海"; $("uav").innerHTML = avatarSVG(p.av, p.hat);   // じぶんの キャラは しんでんの はしらの そばに
+    c.style.left = (8 + t * 84).toFixed(1) + "%"; c.style.top = "calc(80px + (100% - 80px) * " + (.86 - Math.sin(Math.min(1, t) * Math.PI) * .48).toFixed(3) + ")"; }   // 題名（日記の 本）の 下を 通る
+  $("umititle").innerHTML = daiH(daiImg("umi"), p.name, "ふしぎな 海"); $("uav").innerHTML = avatarSVG(p.av, p.hat);   // じぶんの キャラは しんでんの はしらの そばに
   $("uback").onclick = () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   $("udown").onclick = () => window.scrollTo({ top: $("upick").getBoundingClientRect().top + scrollY - 8 - (parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0), behavior: reduce ? "auto" : "smooth" });
   const m = $("umotes"); if (m && !m.childElementCount) for (let i = 0; i < 12; i++) m.insertAdjacentHTML("beforeend", '<i class="umote" style="left:' + (4 + (i * 37) % 92) + '%;top:' + (40 + (i * 17) % 55) + '%;animation-delay:' + (-i * 1.7) + 's;animation-duration:' + (12 + (i % 5) * 2) + 's"></i>');
