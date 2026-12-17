@@ -2116,7 +2116,8 @@ const CRAY_DEFS = '<svg width="0" height="0" style="position:absolute;width:0;he
 const crayCache = new Map();
 let crayHost = null;
 function crayonize(raw, rich) {
-  const key = (rich ? "R" : "L") + raw; if (crayCache.has(key)) return crayCache.get(key);
+  /* 色の 番号（ag12 など）は 絵を 作る たびに かわるので、ならび順に なおしてから くらべる（2026-12-17。前は 同じ 絵でも 毎回 作りなおして いた） */
+  const agn = {}; let agc = 0; const key = (rich ? "R" : "L") + raw.replace(/\bag(\d+)/g, (_, d) => "ag" + (d in agn ? agn[d] : agn[d] = "_" + agc++)); if (crayCache.has(key)) return crayCache.get(key);
   if (!document.getElementById("cwob")) document.body.insertAdjacentHTML("afterbegin", CRAY_DEFS);
   if (!crayHost) { crayHost = document.createElementNS("http://www.w3.org/2000/svg", "svg"); crayHost.setAttribute("style", "position:absolute;left:-9999px;top:0;width:200px;height:200px;visibility:hidden"); document.body.appendChild(crayHost); }
   const NS = "http://www.w3.org/2000/svg", toRGB = c => { c = String(c).trim(); let m; if ((m = c.match(/^#([0-9a-f]{3})$/i))) return m[1].split("").map(h => parseInt(h + h, 16)); if ((m = c.match(/^#([0-9a-f]{6})/i))) return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)); if ((m = c.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/))) return [+m[1], +m[2], +m[3]]; return null; };
@@ -2125,11 +2126,12 @@ function crayonize(raw, rich) {
   try {
     crayHost.innerHTML = raw; const grads = {};
     crayHost.querySelectorAll("radialGradient,linearGradient").forEach(g => { const st = g.querySelectorAll("stop"); grads[g.id] = (st[Math.min(1, st.length - 1)] || st[0]).getAttribute("stop-color"); });
-    crayHost.querySelectorAll("ellipse,path,circle,rect,polygon").forEach(el => {
+    const els = [...crayHost.querySelectorAll("ellipse,path,circle,rect,polygon")], box = els.map(el => { try { return el.getBBox(); } catch (e) { return null; } });   // 2026-12-17 大きさは 先に まとめて はかる（はかる・ぬるを 交互に すると、毎回 ならべなおしに なって おそい）
+    els.forEach((el, i) => {
       let f = el.getAttribute("fill"); if (!f || f === "none") return;
       const m = f.match(/url\(#([^)]+)\)/); if (m) { if (!grads[m[1]]) return; f = grads[m[1]]; el.setAttribute("fill", f); }
       if (el.getAttribute("opacity") && +el.getAttribute("opacity") < .7) return;
-      let bb; try { bb = el.getBBox(); } catch (e) { return; } const area = bb.width * bb.height; if (area < 60) return;   // 目・はな など 小さい ものは そのまま
+      const bb = box[i]; if (!bb) return; const area = bb.width * bb.height; if (area < 60) return;   // 目・はな など 小さい ものは そのまま
       if (!rich) { el.setAttribute("stroke", dark(f)); el.setAttribute("stroke-width", area > 400 ? 2.4 : 1.8); el.setAttribute("stroke-linejoin", "round"); return; }   // つり場（うごく）：形の 数を ふやさず、色と ふちだけ
       const g = document.createElementNS(NS, "g");
       el.parentNode.insertBefore(g, el); g.appendChild(el);
@@ -5141,7 +5143,9 @@ SHARKS.push(
     { bg: "shore", shape: "flat", W: 66, col: "#f4ecdc", op: .8, tent: { n: 60, len: 50, col: "#f6eee4" }, arms: { n: 6, len: 34, style: "frill", col: "#e8c09a" } })
 );
 SHARKS.forEach((s, i) => s.no = String(i + 1).padStart(3, "0"));
-const byId = id => SHARKS.find(s => s.id === id);
+/* 2026-12-17 628種を 毎回 はじめから さがすと、つりあげた とき 画面が 止まる（条件の 計算で 何万回も よばれる）。番号ふだ（Map）で すぐ 見つける。種が ふえたら 作りなおす */
+const idMap = list => { let m = null, n = -1; return id => { if (n !== list.length) { m = new Map(); list.forEach(s => { if (!m.has(s.id)) m.set(s.id, s); }); n = list.length; } return m.get(id); }; };
+const byId = idMap(SHARKS);
 const sizeTxt = cm => cm >= 100 ? "最大 約" + (cm / 100) + "m" : "最大 約" + cm + "cm";
 
 /* ---------- shark illustration ---------- */
@@ -5384,7 +5388,7 @@ const ZCATS = { shark: "サメ", ray: "エイ", fish: "さかな", jelly: "ク�
 const ZCAT_G = { "哺乳類": "whale", "条鰭類": "fish", "肉鰭類": "fish", "無顎類": "fish", "甲殻類": "crab", "鋏角類": "crab", "軟体動物": "shell", "爬虫類": "turtle", "棘皮動物": "uni" };
 function zCat(s) {
   if (s.type === "legend") return "legend"; if (s.kind === "jelly") return "jelly"; if (s.type === "ray") return "ray";
-  const g = TAXO[s.id]; return g === "軟骨魚類" ? (s.id === "ginzame" ? "fish" : "shark") : ZCAT_G[g] || "etc";   // ギンザメは サメでも エイでも ない → さかな
+  const g = TAXO[s.id]; return g === "軟骨魚類" ? "shark" : ZCAT_G[g] || "etc";   // ギンザメは サメでは ない（遠い しんせき）が、子どもは「サメ」で さがすので サメに（2026-12-17）。本当の なかまは 説明に ある
 }
 /* 本物を とる きまり（2026年10月に しらべた はんい。きまりは 場所や 時代で かわる） */
 const RULE_DATE = "2026年10月21日";
@@ -5609,7 +5613,7 @@ const seasonLastDay = () => !SERIES[SEASON_TEST] && SEASON_START + (seasonIdx() 
 const nextSer = () => SERIES[SEASON_ORDER[(seasonIdx() + 1) % SEASON_ORDER.length]];
 const KINGS = [];
 Object.values(SERIES).forEach(sr => sr.bases.forEach(id => { const b = byId(id); KINGS.push(Object.assign({}, b, { id: sr.k + "_" + id, name: sr.name + b.name, base: id, king: sr.k, cm: b.cm * sr.mul, a: sr.art(b.a) })); }));
-const kingById = id => KINGS.find(k => k.id === id);
+const kingById = idMap(KINGS);
 const activeKings = () => KINGS.filter(k => k.king === seasonKey());
 const seriesKings = key => KINGS.filter(k => k.king === key);
 const myKings = () => (players[cur] && players[cur].kings) || {};
@@ -9319,12 +9323,11 @@ function zqWire() {
 const daiImg = (k, c) => '<img' + (c ? ' class="' + c + '"' : '') + ' src="bg/dai-' + k + '.webp?v=1" alt="" width="46" height="46">';
 const daiH = (img, nm, word, right) => img + '<h2>' + (nm ? '<small>' + escB(nm) + ' の</small>' : '') + '<b class="daiw">' + word + '</b></h2>' + (right ? '<span class="dair">' + right + '</span>' : '');
 function renderBook() {
-  kWire(0);
   const bk = book(), p = players[cur];
   $("zc").textContent = SHARKS.filter(s => bk[s.id]).length; $("zt").textContent = SHARKS.length;
   $("tc").textContent = Object.values(bk).reduce((a, r) => a + r.n, 0);
   if (document.body.dataset.tab && document.body.dataset.tab !== "zukan") { renderBook.dirty = true; return; }
-  renderBook.dirty = false;
+  renderBook.dirty = false; kWire(0);   // 2026-12-17 王の たなも、ずかんを ひらいて いる ときだけ 作る
   $("ztitle").innerHTML = daiH(daiImg("zukan", "zb") + daiImg("seal", "zs"), p && p.name, '<span class="zb">ずかん</span><span class="zs">シール帳</span>', '<b>' + SHARKS.filter(s => bk[s.id]).length + '</b>/ ' + SHARKS.length + '種');
   const uo = $("uwasa").querySelector("details"), uOpen = uo && uo.open; $("uwasa").innerHTML = rumorHTML(); if (uOpen) $("uwasa").querySelector("details").open = true;
   $("sjbook").innerHTML = sjBookHTML(); sjWire();
