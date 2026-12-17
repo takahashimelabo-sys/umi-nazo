@@ -1030,6 +1030,7 @@ const LOCB = {
     kitanoumi: { notes: "雪山へ 向かうような、少し 勇ましい 曲。ブラスの 主旋律に、8分音符で 走る ベースと ドラム。8小節ごとに タムの 決めで 盛りあがります。", tags: ["4/4拍子", "BPM128", "ニ短調", "約30秒で 1周"] },
     boss: { notes: "★4が かかった時の ボス戦の 曲。16分音符で きざむ ベース、シンコペーションの ブラス、ティンパニ。2周目は メロディが 1段 高く なります。", tags: ["4/4拍子", "BPM168", "ホ短調", "約23秒で 1周"] }
   };
+  HALL_INFO.hiru = { notes: "まちの 曲。タイトル画面の「漁港の朝」と 同じ メロディを、明るい 太陽の 下で きいたら どうなるかな、と 考えて 作った 昼の アレンジ。テンポは 朝の 1.5ばい、高さは 1音 上。ウクレレが「ズン・チャッ」と はずみ、2周めは スチールドラムが うたいます。まん中には、午後に なにを しようかな、と わくわくする 新しい メロディが 入っています。", tags: ["6/8拍子", "BPM104", "ト長調", "約46秒で 1周"] };
   HALL_INFO.sango = { notes: "サンゴ礁の 曲。南の 島の かぜを イメージして、沖縄の 琉球音階（ド・ミ・ファ・ソ・シ）で メロディを 作りました。スチールドラムの メロディに、裏拍で ちゃっ ちゃっと 鳴る ウクレレ、ボンゴと シェイカー。後半は ハープの 分散和音が 重なります。", tags: ["4/4拍子", "BPM108", "ハ長調・琉球音階", "約36秒で 1周"] };
   HALL_INFO.seseragi = { notes: "川と森の 曲。渓流の すずしい 空気と、さらさら 流れる 水の 音。明るい 五つの 音（レ・ミ・ファ#・ラ・シ）だけで 作った フルートの メロディに、琴のような はじく 音の 分散和音。ときどき 水の しずくが ぽちゃん、遠くで 小鳥が 鳴きます。ドラムは 入れず、ゆったり 落ちつける 曲に しました。", tags: ["4/4拍子", "BPM84", "ニ長調・五音音階", "約46秒で 1周"] };
   HALL_INFO.daiou = { notes: "七つの海の 大王が かかった時の 曲。うなる ベースと 風の 音から はじまり、王冠の ような ブラスの 和音。スネアが だんだん 速く つめよって、タムの「ドドン」で 本編へ。本編は BPM176の ドラムンベース。はねる ブレイクビーツと うなる リースベースの 上で、ミのマイナーの 勇ましい「王の テーマ」が 鳴る。後半は 一段 高く、たたみかけるように 攻める。", tags: ["ドラムンベース", "BPM176", "ホ短調", "はじまり 約3秒＋本編 約22秒"] };
@@ -1043,6 +1044,15 @@ const LOCB = {
   HALL_INFO.hikariuo = { notes: "ガチャ曲の こうほC。まっくらな 深海を、光る 魚が こわがらずに どんどん すすんでいく 曲。この 魚にとって 暗さは こわさではなく、まだ 知らない ものへの 興味。はじめの 2小節は、ひくい やみの 音と 遠くの ソナーだけ。そこに 氷の ベルが ひとつずつ ともって、一すじの 光が すいっと のぼります。テーマは、光の 魚（氷の ベルと フルート）が 自由気ままに はねる メロディ。下では 8分音符の ベースが「まえへ まえへ」と すすみ、ハープが 光の つぶの ように きらめきます。ニ長調に まぜた ソ♯（リディア）が「こわい」ではなく「ふしぎ」の ひびき。後半は ティンパニが 加わって もっと 深く、最後は ハープが かけのぼって、見たことの ない ふしぎに たどりつきます。", tags: ["4/4拍子", "BPM120", "ニ長調・リディアの ひびき", "約20秒で 1周"] };
 
 let running = null;
+/* 2026-12-17 まちの 曲「漁港の昼」。楽譜から その場で 作ると 重い 曲なので、焼いて ある 音（machi-bgm.js。まちを ひらいた ときだけ よみこむ）を くりかえし ならす だけに する。
+   iPhoneは 指で さわった しゅんかんに 作った 音しか ならせないので、「まち」を おした ときに 先に 音の 入れものを 作って おく */
+let warmAC = null, tuneBuf = null, tuneLoad = null;
+function warmUp() { try { if (!warmAC || warmAC.state === "closed") warmAC = new (window.AudioContext || window.webkitAudioContext)(); if (warmAC.state !== "running") warmAC.resume(); } catch (e) { warmAC = null; } }
+function loadTune(ac) {   // いちど 音に もどした 曲は、つぎに まちを ひらいた ときも つかう
+  return tuneLoad = tuneLoad || new Promise((ok, ng) => { if (window.UmiMachiBgm) return ok(); const sc = document.createElement("script"); sc.src = "machi-bgm.js?v=20261217a"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); })
+    .then(() => { const s = atob(window.UmiMachiBgm.mp3), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Promise((ok, ng) => ac.decodeAudioData(u.buffer, ok, ng)); })
+    .then(b => { tuneBuf = b; window.UmiMachiBgm.mp3 = ""; }).catch(e => { tuneLoad = null; throw e; }); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && running) try { BGM.pause(true); } catch (e) {} });   // ほかの アプリから もどった とき、まちの 中で つりの 曲が 鳴りださない ように
 function loadThree() { return new Promise((res, rej) => { if (window.THREE) return res(); const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"; sc.onload = () => res(); sc.onerror = rej; document.head.appendChild(sc); }); }
 function getPlayers() { try { const P = players, c = cur; if (!P || !c || !P[c]) return null; const me0 = P[c]; let residents = []; try { residents = Object.keys(SJ).filter(k => me0.sj && me0.sj[k] && me0.sj[k].pg >= SJ[k].pages.length && me0.hats && me0.hats[SJ[k].hat]).map(k => ({ key: k, name: SJ[k].name })); } catch (e) {}
     let locals = []; try { const bk = book(); locals = Object.keys(LOCALS).filter(k => r4At(k, bk)).map(k => ({ key: k, name: LOCALS[k], rumors: Object.keys(RUMORS).filter(id => byId(id).spot === k).map(id => RUMORS[id].txt) })); } catch (e) {}
@@ -1057,6 +1067,7 @@ setInterval(() => { if (!pill) return; const busy = ["gift", "modal"].some(id =>
 async function openTown(o = {}) {
   if (running) return; try { if (typeof fighting === "function" && fighting()) return; } catch (e) {}
   const pl = getPlayers(); if (!pl) { try { $("pchip").click(); } catch (e) {} return; }
+  warmUp();
   const root = document.createElement("div"); root.className = "twn"; root.innerHTML = OVERLAY; document.body.appendChild(root);
   const prevTab = document.body.dataset.tab;
   running = { root, prevTab };
@@ -1082,7 +1093,7 @@ function build(root, opts) {
   let alive = true, raf = 0; const offs = [];
   const on = (t, ev, fn) => { t.addEventListener(ev, fn); offs.push(() => t.removeEventListener(ev, fn)); };
   function stop() { if (!alive) return; alive = false; cancelAnimationFrame(raf); offs.forEach(f => f());
-    try { if (typeof AC !== "undefined" && AC) AC.close(); } catch (e) {}
+    try { if (AC) { const a = AC; tuneStop(); master.gain.setTargetAtTime(0, a.currentTime, .08); setTimeout(() => { try { a.close(); } catch (e) {} }, 500); } } catch (e) {}   // ぷつっと 切れない ように、しずかに して から とじる
     try { rtA && rtA.dispose(); rtB && rtB.dispose(); } catch (e) {}
     try { S.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } catch (e) {}
     try { R.dispose(); R.forceContextLoss(); } catch (e) {}
@@ -1550,14 +1561,14 @@ function person(kind, x, z, isMe) { const t = paperChar(kind, isMe); S.add(t.g);
 function swapKind(p, kind) { S.remove(p.t.g); p.t = paperChar(kind, p.me); p.kind = kind; S.add(p.t.g); }
 let camYaw = 0, camYawT = 0, joy = null, tapTgt = null; const keys = {};
 const joyEl = $("#twn-joy"), ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-cv.addEventListener("pointerdown", e => { initAudio(); joy = { sx: e.clientX, sy: e.clientY, x: 0, y: 0, act: false, id: e.pointerId }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointerdown", e => { initAudio(); tuneGo(); joy = { sx: e.clientX, sy: e.clientY, x: 0, y: 0, act: false, id: e.pointerId }; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener("pointermove", e => { if (!joy || e.pointerId !== joy.id) return; const dx = e.clientX - joy.sx, dy = e.clientY - joy.sy, d = Math.hypot(dx, dy);
   if (!joy.act && d > 14) { joy.act = true; tapTgt = null; joyEl.hidden = false; joyEl.style.transform = "translate(" + joy.sx + "px," + joy.sy + "px)"; hideHint(); }
   if (joy.act) { const k = Math.min(1, d / 50), a = Math.atan2(dy, dx); joy.x = Math.cos(a) * k; joy.y = -Math.sin(a) * k; joyEl.firstElementChild.style.transform = "translate(" + (Math.cos(a) * k * 32) + "px," + (Math.sin(a) * k * 32) + "px)"; } });
 cv.addEventListener("pointerup", e => { if (!joy) return; if (!joy.act) tapAt(e.clientX, e.clientY); joy = null; joyEl.hidden = true; joyEl.firstElementChild.style.transform = ""; });
 cv.addEventListener("pointercancel", () => { joy = null; joyEl.hidden = true; });
 function tapAt(x, y) { ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); const h = ray.intersectObjects(RAYT, false)[0]; if (h) { tapTgt = new V3(h.point.x, 0, h.point.z); hideHint(); } }
-on(window, "keydown", e => { keys[e.key.toLowerCase()] = 1; initAudio(); }); on(window, "keyup", e => { keys[e.key.toLowerCase()] = 0; });
+on(window, "keydown", e => { keys[e.key.toLowerCase()] = 1; initAudio(); tuneGo(); }); on(window, "keyup", e => { keys[e.key.toLowerCase()] = 0; });
 let hintOff = false; function hideHint() { if (hintOff) return; hintOff = true; setTimeout(() => $("#twn-hint").style.opacity = 0, 2500); }
 setTimeout(hideHint, 10000);
 $("#twn-rotL").onclick = () => camYawT += Math.PI / 4; $("#twn-rotR").onclick = () => camYawT -= Math.PI / 4;
@@ -1566,10 +1577,19 @@ $("#twn-rotL").onclick = () => camYawT += Math.PI / 4; $("#twn-rotR").onclick = 
 let AC = null, master = null, noiseBuf = null, waveG = null, soundOn = true;
 try { soundOn = localStorage.getItem("toySound") !== "0"; } catch (e) {}
 const sndBtn = $("#twn-snd"); const setSndBtn = () => { sndBtn.setAttribute("aria-pressed", soundOn); sndBtn.textContent = soundOn ? "おと" : "おと なし"; }; setSndBtn();
-sndBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem("toySound", soundOn ? "1" : "0"); } catch (e) {} setSndBtn(); initAudio(); if (master) master.gain.value = soundOn ? .8 : 0; };
-function initAudio() { try { if (AC) { if (AC.state !== "running") AC.resume(); return; } AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = soundOn ? .8 : 0; master.connect(AC.destination);
+sndBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem("toySound", soundOn ? "1" : "0"); } catch (e) {} setSndBtn(); initAudio(); if (master) master.gain.value = soundOn ? .8 : 0; tuneGo(); };
+function initAudio() { try { if (AC) { if (AC.state !== "running") AC.resume(); return; } if (warmAC && warmAC.state !== "closed") { AC = warmAC; warmAC = null; if (AC.state !== "running") AC.resume(); } else AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = soundOn ? .8 : 0; master.connect(AC.destination);
   noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   const src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true; const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420; waveG = AC.createGain(); waveG.gain.value = 0; src.connect(lp).connect(waveG).connect(master); src.start(); } catch (e) { AC = null; } }
+// まちの 曲：「おと」と、ゲームの「きょく」の どちらも オンの ときだけ。おんがくの いえでは とめる
+const TUNE_V = .2; let tuneSrc = null, tuneG = null, tuneReady = false;
+function tuneGo() { const want = tuneReady && alive && soundOn && $("#twn-hall").hidden && typeof BGM !== "undefined" && BGM.on; if (!want) { tuneStop(); return; } tunePlay(TUNE_V); }
+function tunePlay(v) { if (!AC || tuneSrc) return;
+  if (!tuneBuf) { loadTune(AC).then(() => { if (alive) v === TUNE_V ? tuneGo() : hallId === "hiru" && tunePlay(v); }, () => {}); return; }   // よみこめなくても、まちは あそべる
+  const M = window.UmiMachiBgm, t = AC.currentTime; tuneG = AC.createGain(); tuneG.gain.setValueAtTime(0, t); tuneG.gain.linearRampToValueAtTime(v, t + .4); tuneG.connect(AC.destination);
+  tuneSrc = AC.createBufferSource(); tuneSrc.buffer = tuneBuf; tuneSrc.loop = true; tuneSrc.loopStart = M.from; tuneSrc.loopEnd = M.from + M.loop; tuneSrc.connect(tuneG); tuneSrc.start(t); }
+function tuneStop() { if (!tuneSrc) return; const s = tuneSrc, g = tuneG, t = AC.currentTime; tuneSrc = tuneG = null; try { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .12); s.stop(t + .8); } catch (e) {} }
+on(document, "visibilitychange", () => { if (AC) try { document.hidden ? AC.suspend() : AC.resume(); } catch (e) {} });
 function burst(type, f, q, peak, dec, off = 0) { const t = AC.currentTime + off, s = AC.createBufferSource(); s.buffer = noiseBuf; const fl = AC.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = AC.createGain();
   g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(.0008, t + dec); s.connect(fl).connect(g).connect(master); s.start(t, Math.random() * 1.5, dec + .03); }
 function tone(f0, f1, peak, dec, type = "sine") { const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dec);
@@ -1717,13 +1737,14 @@ $("#twn-tale").querySelector(".tprev").onclick = () => { if (taleI > 0) { taleI-
 $("#twn-tale").querySelector(".tnext").onclick = () => { taleI++; showTale(); };
 // 2026-12-12 おんがくの いえ：ゲームの BGMを ぜんぶ きける（つかわれなかった ひみつの 曲も）
 const hallPl = {}; let hallId = null, hallG = null;
-function hallSongs() { const G0 = (window.UmiBGM && window.UmiBGM.SONGS) || {}, R0 = (window.UmiBGMRoom && window.UmiBGMRoom.SONGS) || {};
-  const order = ["minato", "asase", "sango", "seseragi", "kitanoumi", "gokkan", "shinkai", "hikari", "fushigi", "rare3", "boss", "nushi", "daiou", "tanken", "hikariuo", "takara", "iseki", "chizu"];
+function hallSongs() { const G0 = { hiru: { title: "漁港の昼", scene: "まち" }, ...((window.UmiBGM && window.UmiBGM.SONGS) || {}) }, R0 = (window.UmiBGMRoom && window.UmiBGMRoom.SONGS) || {};
+  const order = ["minato", "hiru", "asase", "sango", "seseragi", "kitanoumi", "gokkan", "shinkai", "hikari", "fushigi", "rare3", "boss", "nushi", "daiou", "tanken", "hikariuo", "takara", "iseki", "chizu"];
   return [...new Set([...order, ...Object.keys(G0), ...Object.keys(R0)])].filter(id => G0[id] || R0[id]).map(id => { const sg = G0[id] || R0[id];
     return { id, title: sg.title || id, scene: sg.scene || "", secret: !G0[id] || /つかわない/.test(sg.scene || "") || ["takara", "iseki", "chizu"].includes(id) /* takara は 11/18 から ながれない 前の ガチャ曲 */, src: G0[id] ? "game" : "room" }; }).sort((a, b) => a.secret - b.secret); }
-function hallStop() { Object.values(hallPl).forEach(p => { try { p.stop(); } catch (e) {} }); hallId = null; hallRender(); }
+function hallStop() { Object.values(hallPl).forEach(p => { try { p.stop(); } catch (e) {} }); tuneStop(); hallId = null; hallRender(); }
 function hallPlay(sg) { initAudio(); if (!AC) return; if (!hallG) { hallG = AC.createGain(); hallG.gain.value = .55; hallG.connect(AC.destination); }
-  Object.values(hallPl).forEach(p => { try { p.stop(); } catch (e) {} });
+  Object.values(hallPl).forEach(p => { try { p.stop(); } catch (e) {} }); tuneStop();
+  if (sg.id === "hiru") { hallId = "hiru"; tunePlay(.34); hallRender(); return; }   // まちの 曲は 焼いた 音を そのまま
   const lib = sg.src === "game" ? window.UmiBGM : window.UmiBGMRoom; if (!lib) return;
   if (!hallPl[sg.src]) { const g = hallG; hallPl[sg.src] = lib.player(new Proxy(AC, { get: (t, k) => k === "destination" ? g : (typeof t[k] === "function" ? t[k].bind(t) : t[k]) })); }
   try { hallPl[sg.src].play(sg.id); hallId = sg.id; } catch (e) { console.error(e); hallId = null; } hallRender(); }
@@ -1732,8 +1753,8 @@ function hallRender() { const box = $("#twn-hall"); if (!box || box.hidden) retu
     const on = hallId === sg.id, inf = (typeof HALL_INFO !== "undefined" && HALL_INFO[sg.id]) || null;
     return h + '<button type="button" class="htr' + (on ? " on" : "") + (sg.secret ? " sec" : "") + '" data-id="' + sg.id + '"><span class="hic">' + (on ? "■" : "▶") + '</span><span class="htx"><b>' + esc(sg.title) + '</b><small>' + esc(sg.secret ? "ひみつの 曲" : sg.scene) + '</small>' + (on && inf ? '<em>' + esc(inf.notes) + '</em>' : '') + '</span>' + (on ? '<span class="heq"><i></i><i></i><i></i></span>' : '') + '</button>'; }).join("");
   box.querySelectorAll(".htr").forEach(b => b.onclick = () => { const sg = L.find(x => x.id === b.dataset.id); if (hallId === sg.id) hallStop(); else hallPlay(sg); }); }
-function openHall() { const box = $("#twn-hall"); box.hidden = false; $("#twn-enter").hidden = true; if (waveG) try { waveG.gain.setTargetAtTime(0, AC.currentTime, .3); } catch (e) {} hallRender(); }
-$("#twn-hall").querySelector(".hclose").onclick = () => { hallStop(); $("#twn-hall").hidden = true; nearShop = null; };
+function openHall() { const box = $("#twn-hall"); box.hidden = false; tuneGo(); $("#twn-enter").hidden = true; if (waveG) try { waveG.gain.setTargetAtTime(0, AC.currentTime, .3); } catch (e) {} hallRender(); }
+$("#twn-hall").querySelector(".hclose").onclick = () => { hallStop(); $("#twn-hall").hidden = true; nearShop = null; tuneGo(); };
 offs.push(() => { Object.values(hallPl).forEach(p => { try { p.stop(); } catch (e) {} }); });
 $("#twn-tale").querySelector(".tclose").onclick = () => { $("#twn-tale").hidden = true; if (taleP) taleP.greet = 0; taleP = null; nearShop = null; };
 const TRIG = SHOPS.map(sp => ({ key: sp.key, act: sp.act, start: [sp.door.x, sp.door.z + .3], test: (x, z) => Math.hypot(x - sp.door.x, z - sp.door.z) < 1.15 })).concat([
@@ -1777,7 +1798,7 @@ $("#twn-back").onclick = () => stop();
         if (!free(x, z) || zoneY(x, z) == null || people.some(q => q !== p && !q.me && Math.hypot(q.pos.x - x, q.pos.z - z) < 1.6)) continue; const d = Math.hypot(x - p.pos.x, z - p.pos.z); if (d < bd) { bd = d; best = [x, z]; } }
       if (best) { p.pos.set(best[0], zoneY(best[0], best[1]), best[1]); p.t.g.position.copy(p.pos); p.lastPrint.copy(p.pos); if (p.home) p.home.set(best[0], 0, best[1]); } } }
   if (location.protocol === "file:") window.__twnTp = (x, z) => { me.pos.set(x, zoneY(x, z), z); camTgt.copy(me.pos); };
-  $("#twn-load").classList.add("done"); raf = requestAnimationFrame(frame);
+  $("#twn-load").classList.add("done"); raf = requestAnimationFrame(frame); tuneReady = true; if (warmAC) initAudio(); tuneGo();
 })();
 
   return stop;
