@@ -1484,6 +1484,13 @@ body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; 
 .ucard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 12px; border-radius: 20px; background: #fffaf0f7; } .ustory { font-size: 12.5px; line-height: 1.8; color: #6f5f48; }
 .uttl { display: block; width: 100%; padding: 8px 12px; border-radius: 14px; border: 2px solid #ecdcb8; background: #fff; color: #6a4e34; font-family: var(--display); font-weight: 900; font-size: 13px; cursor: pointer; } .uttl[aria-pressed="true"] { background: #fff3c4; border-color: #f0c040; color: #7a4a00; }
 .t-umi .ugrid button { background: #fff; box-shadow: inset 0 0 0 2px #ecdcb8; border-radius: 14px; } .t-umi .ugrid button[aria-pressed="true"] { background: #fff3c4; box-shadow: inset 0 0 0 2px #f0c040; }
+/* 2026-12-17 「つぎを つる」は いつも おなじ ところ（下の タブの すぐ 上）。カードが 長くても スクロールしないで つぎへ いける。カードの おわりまで いくと、その 下に おさまる（sticky） */
+:root { --tabh: calc(56px + max(22px, 10px + env(safe-area-inset-bottom, 0px))); }
+.stage.t-tsuri.revealing { overflow: visible; } .stage.revealing .reveal { border-radius: 20px; }
+.stage.t-tsuri.revealing .act { position: sticky; display: block; bottom: calc(var(--tabh) + 8px); width: calc(100% - 24px); margin: -62px 12px 12px; background: #c96a1a; border-color: #fff; box-shadow: 0 3px 0 6px #ffdb8f; -webkit-backdrop-filter: none; backdrop-filter: none; animation: actin .5s ease-in; } @keyframes actin { from { opacity: 0; } }
+.stage.revealing .act:active { box-shadow: 0 1px 0 6px #ffdb8f; } .reveal .t3 { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; margin-inline: -8px; } .reveal .t3 :is(.t2, .gain) { font-size: 12.5px; white-space: nowrap; } .reveal .t3 .skillb { font-size: 11px; padding-inline: 7px; margin-left: 2px; }
+.rmore { display: none; } .stage.revealing .rmore:not([hidden]) { display: block; position: sticky; z-index: 3; bottom: calc(var(--tabh) + 66px); width: max-content; height: 30px; margin: -30px auto 0; padding: 0 14px; border: 0; border-radius: 999px; background: #fffaf0f2; color: #5a3e26; font: inherit; font-family: var(--display); font-size: 13px; font-weight: 900; box-shadow: 0 2px 8px #5a3e2644; cursor: pointer; } .rmore b { font-size: 10px; margin-right: 4px; color: #e07a4a; }
+@media (prefers-reduced-motion: reduce) { .stage.t-tsuri.revealing .act { animation: none; } }
 </style>
 
 <div class="modal" id="modal" hidden>
@@ -1541,6 +1548,7 @@ body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; 
         <div class="pop" id="pop"></div>
         <div id="ui"></div>
         <button class="sjb" id="sjb" hidden aria-label="ながれついた びんを ひろう"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="22" y="4" width="16" height="9" rx="2" fill="#b07a42"/><path d="M24 13 h12 v6 q10 4 10 16 v14 q0 7 -7 7 h-18 q-7 0 -7 -7 v-14 q0 -12 10 -16 z" fill="#bfe8f0" fill-opacity=".9" stroke="#6aa8b8" stroke-width="2"/><rect x="20" y="30" width="20" height="16" rx="2" fill="#f6ead0" stroke="#c8a870" stroke-width="1.4" transform="rotate(8 30 38)"/><path d="M22 35 h14 M22 39 h12" stroke="#d07a4a" stroke-width="1.6" transform="rotate(8 30 38)"/><path d="M19 22 q-3 8 -2 16" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/></svg><span class="sjt">なにか ながれて きた…</span></button>
+        <button class="rmore" id="rmore" type="button" hidden><b>▼</b>つづきが あるよ</button>
         <button class="act" id="act">キャストする</button>
       </div>
       <div class="qbait t-tsuri" id="qbait"></div>
@@ -5987,11 +5995,12 @@ function catchKing() {
   $("ui").innerHTML = '<div class="reveal king"><div class="burst rainbow"></div>' +
     '<div class="t0">' + CROWN_SVG + ' ' + sr.title + ' ' + CROWN_SVG + '</div>' +
     '<div class="t1">' + f.name + 'を ' + verb + '</div>' +
+    '<div class="t3"><div class="t2">サイズ ' + fmtCm(size) + (isNew ? ' <span class="newb">NEW ' + sr.name + '</span>' : isBest ? ' <span class="newb">最高記録！</span>' : " ・ " + ks[f.id].n + "回目") + '</div>' +
+    '<div class="gain">+' + gain + ' かい</div></div>' +
     '<div class="cardwrap"><div>' + kingCardHTML(f, { stamp: stampOn() ? SEA_KEYS[si] : null })   /* 2026-10-28 つった ときの 海の スタンプ */ + '</div></div>' +
-    '<div class="t2">サイズ ' + fmtCm(size) + (isNew ? ' <span class="newb">NEW ' + sr.name + '</span>' : isBest ? ' <span class="newb">最高記録！</span>' : " ・ " + ks[f.id].n + "回目") + '</div>' +
-    '<div class="gain">+' + gain + ' かい</div><div class="kprog">' + sr.title + ' <b>' + got + '</b> / ' + L.length + (got === L.length ? '　ぜんぶ そろった！！' : '') + '</div>' +
+    '<div class="kprog">' + sr.title + ' <b>' + got + '</b> / ' + L.length + (got === L.length ? '　ぜんぶ そろった！！' : '') + '</div>' +
     (RELEASE[f.base] ? '<div class="unlock">本物は つかまえては いけない 生きもの。そっと にがしたよ（リリース）</div>' : "") + '</div>';
-  btn("つぎを つる"); lockSpots(false); advanceHour();
+  btn("つぎを つる"); caughtUI(); lockSpots(false); advanceHour();
   renderAll();
 }
 const $ = id => document.getElementById(id);
@@ -8220,6 +8229,12 @@ function countPlay() {
   while (ks.length > 60) delete dd[ks.shift()];
   p.stats = { ...all, _p: { n: (o.n || 0) + 1, ms: (o.ms || 0) + add }, _d: dd };
 }
+/* 2026-12-17 つった あと：もとの 位置を おぼえる（つぎを つると もどる）。カードの 下に お知らせ（さお・びん など）が かくれて いる ときだけ「つづきが あるよ」 */
+function caughtUI() { S.tc = performance.now(); S.y = window.scrollY; moreSync(); }
+function moreNext() { if (!S || S.st !== "caught") return 0; const y = $("act").getBoundingClientRect().top; let m = 0; for (const e of $("ui").querySelectorAll(".unlock, .sjrv, .kprog")) m = Math.max(m, e.getBoundingClientRect().bottom - y); return m; }
+function moreSync() { $("rmore").hidden = !(moreNext() > 0); }
+$("rmore").onclick = () => { const d = moreNext(); if (d) window.scrollBy({ top: d + 14, behavior: reduce ? "auto" : "smooth" }); };
+addEventListener("scroll", () => { if (S && S.st === "caught") moreSync(); }, { passive: true });
 function cast() {
   { const sb = $("sjb"); if (sb) sb.hidden = true; }
   if (!cur) { showPlayers(true); renderPlayers(); return; }
@@ -8227,7 +8242,9 @@ function cast() {
   countPlay();
   cancelAnimationFrame(raf);
   const pl = players[cur];
-  $("stage").classList.remove("revealing"); drawScene(); $("ui").innerHTML = ""; SFX.cast();
+  const y0 = S && S.st === "caught" ? S.y : null;
+  $("stage").classList.remove("revealing"); drawScene(); $("ui").innerHTML = ""; $("rmore").hidden = true; SFX.cast();
+  if (y0 != null && Math.abs(window.scrollY - y0) > 2) window.scrollTo({ top: y0, behavior: "instant" });
   const bait = activeBait();
   if (bait !== "normal") { pl.bait = { ...(pl.bait || {}), [bait]: Math.max(0, ((pl.bait || {})[bait] || 0) - 1) }; pl.at = Date.now(); savePurse(cur); }
   S = { st: "wait", bait, sea: seaK(), lure: lureTick(pl) };
@@ -8402,15 +8419,16 @@ function catchIt() {
   if (kinNew) { p.gachaTix = Math.max(0, Math.floor(+p.gachaTix || 0)) + 1; pushPlayer(cur, x => ({ gachaTix: x.gachaTix })); unlocks += '<div class="unlock"><b>たからさがし チケットを 1まい もらった！</b><br><small>「たから」で 1回 むりょうで さがしに 行けるよ（いま ' + p.gachaTix + 'まい）</small></div>'; }   // 2026-11-18
   $("ui").innerHTML = '<div class="reveal">' + (f.r >= 3 || kinNew ? '<div class="burst' + (f.r === 5 ? ' gold' : f.r === 4 || kinNew ? ' rainbow' : '') + '"></div>' : "") +
     '<div class="t1">' + (f.r === 5 ? "でんせつ！！ " : f.r === 4 ? "ちょうレア！ " : f.r === 3 ? "レア！ " : "") + f.name + (isMeet(f) ? "に 会えた！" : 'を ' + verb) + '</div>' +
-    '<div class="cardwrap"><div>' + cardHTML(f, { stamp: stampOn() ? sea : null, kin: size > f.cm }) + '</div></div>' +
-    '<div class="t2">サイズ ' + fmtCm(size) + (isNew ? ' <span class="newb">NEW ずかん登録</span>' : "") + (kinNew ? ' <span class="newb kinb">きろくやぶり！！</span>' : isBest && !isNew ? ' <span class="newb">最高記録！</span>' : isNew ? "" : " ・ " + rec.n + "回目") + '</div><div class="gain">+' + gain + ' かい' + (skill ? ' <span class="skillb">' + (allBita ? "オールビタッ！" : q >= .75 ? "うでまえ ばつぐん" : q >= .4 ? "うでまえ よし" : "うでまえ") + ' +' + skill + '</span>' : '') + '</div>' + unlocks + '</div>';
-  if (sjNext(p)) { const g = $("ui").querySelector(".reveal .gain"); if (g) { g.insertAdjacentHTML("afterend", '<button class="sjrv" id="sjrv">' + SJ_BOTTLE() + '<span><b>なにか ながれて きた…</b><small>タップして びんを ひろう</small></span></button>'); $("sjrv").onclick = () => { $("sjrv").remove(); sjPick(); }; } }
-  btn("つぎを つる"); lockSpots(false); advanceHour();
+    '<div class="t3"><div class="t2">サイズ ' + fmtCm(size) + (isNew ? ' <span class="newb">NEW ずかん登録</span>' : "") + (kinNew ? ' <span class="newb kinb">きろくやぶり！！</span>' : isBest && !isNew ? ' <span class="newb">最高記録！</span>' : isNew ? "" : " ・ " + rec.n + "回目") + '</div><div class="gain">+' + gain + ' かい' + (skill ? ' <span class="skillb">' + (allBita ? "オールビタッ！" : q >= .75 ? "うでまえ ばつぐん" : q >= .4 ? "うでまえ よし" : "うでまえ") + ' +' + skill + '</span>' : '') + '</div></div>' +
+    '<div class="cardwrap"><div>' + cardHTML(f, { stamp: stampOn() ? sea : null, kin: size > f.cm }) + '</div></div>' + unlocks + '</div>';
+  if (sjNext(p)) { const g = $("ui").querySelector(".reveal .cardwrap"); if (g) { g.insertAdjacentHTML("afterend", '<button class="sjrv" id="sjrv">' + SJ_BOTTLE() + '<span><b>なにか ながれて きた…</b><small>タップして びんを ひろう</small></span></button>'); $("sjrv").onclick = () => { $("sjrv").remove(); sjPick(); }; } }
+  btn("つぎを つる"); caughtUI(); lockSpots(false); advanceHour();
   renderAll();
 }
 
 function act(e) {
   const ts = e && e.timeStamp;
+  if (S.st === "caught" && performance.now() - (S.tc || 0) < 500) return;   // ひきあげの れんだで カードを とばさない
   if (S.st === "idle" || S.st === "lost" || S.st === "caught") return cast();
   if (S.st === "hook") return tapHook(ts);
   if (S.st === "reel") return tapReel(ts);
