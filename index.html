@@ -5364,7 +5364,7 @@ const TAXO_ADD_1127 = ";integralkurage:刺胞動物;hanakuragemodoki:刺胞動�
 const TAXO_ADD_1205F = ";denkinamazu:条鰭類;ankoshibire:軟骨魚類;ausoogani:甲殻類;glasscat:条鰭類;blindcave:条鰭類;clownloach:条鰭類;yellowlab:条鰭類;rednose:条鰭類;diamondtetra:条鰭類;congotetra:条鰭類";
 const TAXO_ADD_1205 = ";togaritemari:有櫛動物;shinkaiuri:有櫛動物;kitakabuto:有櫛動物;choukuragemodoki:有櫛動物;akadamakurage:有櫛動物;obikurage:有櫛動物;nagayourakukurage:刺胞動物;kobouzunira:刺胞動物;yourakukurage:刺胞動物;tokusakurage:刺胞動物;barenkurage:刺胞動物;atollagigantea:刺胞動物;nijikurage:刺胞動物;otohimenohanagasa:刺胞動物;happoukurage:刺胞動物;akachouchinkurage:刺胞動物;kurokamurikurage:刺胞動物;yureikurage:刺胞動物";   // 2026-12-05 クラゲ図鑑の 追加 18種
 const TAXO = {}; (TAXO_RAW + TAXO_ADD_1113 + TAXO_ADD_1121 + TAXO_ADD_1125 + TAXO_ADD_1127 + TAXO_ADD_1205F + TAXO_ADD_1205 + ";anomalocaris:節足動物").split(";").filter(Boolean).forEach(x => { const [id, g] = x.split(":"); TAXO[id] = g; });
-const GROUP_LABEL = { "哺乳類": "クジラ・イルカなどの なかま", "軟骨魚類": "サメ・エイの なかま", "条鰭類": "魚の なかま", "肉鰭類": "シーラカンス・ハイギョの なかま", "無顎類": "あごの ない 魚の なかま", "甲殻類": "エビ・カニの なかま", "鋏角類": "カブトガニの なかま", "軟体動物": "貝・イカ・タコの なかま", "刺胞動物": "クラゲ・サンゴの なかま", "有櫛動物": "クシクラゲの なかま", "棘皮動物": "ウニ・ヒトデ・ナマコの なかま", "尾索動物": "ホヤの なかま", "海綿動物": "カイメンの なかま", "環形動物": "ゴカイ・ハオリムシの なかま", "爬虫類": "カメ・ヘビの なかま", "両生類": "サンショウウオの なかま", "鳥類": "ペンギンの なかま", "節足動物": "エビ・カニの 遠い 親せき" };
+const GROUP_LABEL = { "哺乳類": "ほにゅうるいの なかま", "軟骨魚類": "サメ・エイの なかま", "条鰭類": "魚の なかま", "肉鰭類": "シーラカンス・ハイギョの なかま", "無顎類": "あごの ない 魚の なかま", "甲殻類": "エビ・カニの なかま", "鋏角類": "カブトガニの なかま", "軟体動物": "貝・イカ・タコの なかま", "刺胞動物": "クラゲ・サンゴの なかま", "有櫛動物": "クシクラゲの なかま", "棘皮動物": "ウニ・ヒトデなどの なかま", "尾索動物": "ホヤの なかま", "海綿動物": "カイメンの なかま", "環形動物": "ゴカイ・ハオリムシの なかま", "爬虫類": "カメ・ヘビ・トカゲの なかま", "両生類": "サンショウウオの なかま", "鳥類": "ペンギンの なかま", "節足動物": "エビ・カニの 遠い 親せき" };
 const EXTINCT = { megalodon: 1, anomalocaris: 1 };
 const TYOMI = { "冠クラゲ目": "かんむりくらげもく", "十脚目": "じっきゃくもく", "口脚目": "こうきゃくもく", "吸腔目": "きゅうこうもく", "有尾目": "ゆうびもく", "有鱗目": "ゆうりんもく", "等脚目": "とうきゃくもく", "裸殻翼足目": "らかくよくそくもく", "裸鰓目": "らさいもく", "軟クラゲ目": "やわくらげもく", "鯨偶蹄目": "くじらぐうていもく" };   // 2026-10-27 分類名は 漢字のまま 読みがなを そえる
 const tyomi = t => typeof t === "string" ? t.replace(new RegExp(Object.keys(TYOMI).join("|"), "g"), m => m + "（" + TYOMI[m] + "）") : t;
@@ -5373,13 +5373,14 @@ function taxoLabel(s) {
   return GROUP_LABEL[g] + (EXTINCT[s.id] ? "（ぜつめつ）" : "");
 }
 /* ずかんの 小さい カード用の みじかい なかま名 */
-const GROUP_SHORT = { "軟骨魚類": "サメ・エイ", "条鰭類": "さかな", "肉鰭類": "シーラカンス", "無顎類": "あごなし", "甲殻類": "エビ・カニ", "鋏角類": "カブトガニ", "軟体動物": "貝・イカ", "刺胞動物": "クラゲなど", "有櫛動物": "クシクラゲ", "棘皮動物": "ウニなど", "尾索動物": "ホヤ", "海綿動物": "カイメン", "環形動物": "ゴカイ", "爬虫類": "カメ・ヘビ", "両生類": "サンショウウオ", "哺乳類": "クジラなど", "鳥類": "ペンギン", "節足動物": "エビ・カニの 親せき" };
+const GROUP_SHORT = { "軟骨魚類": "サメ・エイ", "条鰭類": "さかな", "肉鰭類": "シーラカンス", "無顎類": "あごなし", "甲殻類": "エビ・カニ", "鋏角類": "カブトガニ", "軟体動物": "貝・イカ", "刺胞動物": "クラゲなど", "有櫛動物": "クシクラゲ", "棘皮動物": "ウニなど", "尾索動物": "ホヤ", "海綿動物": "カイメン", "環形動物": "ゴカイ", "爬虫類": "カメ・ヘビなど", "両生類": "サンショウウオ", "哺乳類": "ほにゅうるい", "鳥類": "ペンギン", "節足動物": "エビ・カニの 親せき" };
 function taxoShort(s) {
   const g = typeof taxoOf === "function" ? (taxoOf(s) || {}).g : TAXO[s.id];
   return g ? GROUP_SHORT[String(g).replace(/（.*$/, "")] || "？" : s.r === 5 ? "でんせつ" : "？";   // 2026-10-31 「条鰭類（じょうきるい）」の 読みがなを はずして さがす
 }
 /* 2026-12-17 しぼりこみの「しゅるい」：見た目で さがせる 11こ。ずかんと ふしぎな 海で おなじ ものを つかう */
-const ZCATS = { shark: "サメ", ray: "エイ", fish: "さかな", jelly: "クラゲ", whale: "クジラ・イルカ・アザラシなど", crab: "エビ・カニなど", shell: "貝・イカ・タコ", turtle: "カメ・ヘビなど", uni: "ウニ・ヒトデ・ナマコ", etc: "そのほか", legend: "でんせつ" };
+const ZCATS = { shark: "サメ", ray: "エイ", fish: "さかな", jelly: "クラゲ", whale: "クジラ・イルカ・アザラシなど", crab: "エビ・カニなど", shell: "貝・イカ・タコ", turtle: "カメ・ヘビなど", uni: "ウニ・ヒトデなど", etc: "そのほか", legend: "でんせつ・大昔" };
+/* 2026-12-17 きまり：しぼりこみは 子どもが「ここに いそう」と 思う 所を 先に する（カブトガニ＝エビ・カニなど）。本当の なかまは カードの 説明に 書く */
 const ZCAT_G = { "哺乳類": "whale", "条鰭類": "fish", "肉鰭類": "fish", "無顎類": "fish", "甲殻類": "crab", "鋏角類": "crab", "軟体動物": "shell", "爬虫類": "turtle", "棘皮動物": "uni" };
 function zCat(s) {
   if (s.type === "legend") return "legend"; if (s.kind === "jelly") return "jelly"; if (s.type === "ray") return "ray";
