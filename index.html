@@ -6143,6 +6143,9 @@ let players = {}, cur = null, db = null, mode = "local", pform = null, pdel = nu
 const LS_PLAYERS = "umiNazoPubPlayers1", LS_LAST = "umiNazoPubLast1";
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+/* 2026-12-18 おと・きょく・かるい・はいけいは プレイヤーごとに この 端末に のこす（キー＋":"＋プレイヤー）。まだ えらんで いない 人は、まえの 端末ぜんたいの 設定から はじまる */
+const prefGet = k => { try { const v = cur ? localStorage.getItem(k + ":" + cur) : null; return v != null ? v : localStorage.getItem(k); } catch (e) { return null; } };
+const prefSet = (k, v) => { try { localStorage.setItem(cur ? k + ":" + cur : k, v); } catch (e) {} };
 players = lsGet(LS_PLAYERS, {});
 cur = lsGet(LS_LAST, null);
 if (!players[cur]) cur = null;
@@ -8602,7 +8605,7 @@ document.addEventListener("keydown", e => { if (e.code === "Space" && e.target =
 /* ---------- こうかおん（Web Audio で その場で 合成。音ファイルは つかわない） ---------- */
 const SFX = (() => {
   let ac = null, master = null, on = true;
-  try { on = localStorage.getItem("umiNazoSound") !== "off"; } catch (e) {}
+  on = prefGet("umiNazoSound") !== "off";
   const ctx = () => {
     if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); master = ac.createGain(); master.gain.value = .5; master.connect(ac.destination); }
     if (ac.state === "suspended") ac.resume();
@@ -8631,7 +8634,8 @@ const SFX = (() => {
   const play = fn => { if (!on) return; const c = ctx(); if (!c) return; try { fn(c.currentTime + .01); } catch (e) {} };
   return {
     get on() { return on; },
-    toggle() { on = !on; try { localStorage.setItem("umiNazoSound", on ? "on" : "off"); } catch (e) {} if (on) play(t => tone("triangle", 84, t, .12, .25)); return on; },
+    reload() { on = prefGet("umiNazoSound") !== "off"; },
+    toggle() { on = !on; prefSet("umiNazoSound", on ? "on" : "off"); if (on) play(t => tone("triangle", 84, t, .12, .25)); return on; },
     unlock() { if (on) ctx(); },
     ctx: () => ctx(),
     cast: () => play(t => { noise(t, .35, .18, 600, 3000); }),
@@ -9200,7 +9204,7 @@ document.addEventListener("pointerdown", () => SFX.unlock(), { once: true, captu
 /* ---------- BGM：場面ごとに 曲を きりかえる ---------- */
 var BGM = (() => {
   let on = true, pl = null, song = null, gain = null, ac = null, timer = null;
-  try { on = localStorage.getItem("umiNazoBgm") !== "off"; } catch (e) {}
+  on = prefGet("umiNazoBgm") !== "off";
   const SPOT_SONG = { shore: "asase", reef: "sango", river: "seseragi", north: "gokkan", open: "kitanoumi", deep: "shinkai" };
   function want() {
     if (window.tkBgm) return window.tkBgm;   // 2026-11-18 たからさがしの あいだは 専用の 曲（あけたら しずかに して ファンファーレ）
@@ -9230,7 +9234,8 @@ var BGM = (() => {
       if (!ready()) return;
       const w = want(); if (w === "none") { if (song && song !== "none") pl.stop(); song = "none"; return; } if (w !== song) { song = w; pl.play(w); }
     },
-    toggle() { on = !on; try { localStorage.setItem("umiNazoBgm", on ? "on" : "off"); } catch (e) {} this.update(); return on; },
+    reload() { on = prefGet("umiNazoBgm") !== "off"; this.update(); },
+    toggle() { on = !on; prefSet("umiNazoBgm", on ? "on" : "off"); this.update(); return on; },
     pause(h) { if (!ac) return; try { h ? ac.suspend() : ac.resume(); } catch (e) {} }
   };
 })();
@@ -9245,7 +9250,7 @@ renderBgm();
 renderSnd();
 
 /* かるい ひょうじ（2026-10-23）：ぼかしと かざりの うごきを 止めて、古い パソコンでも ゲージが なめらかに 動くように する。判定は 変わらない */
-function liteOn() { try { return localStorage.getItem("umiNazoLite") === "1"; } catch (e) { return false; } }
+function liteOn() { return prefGet("umiNazoLite") === "1"; }
 let liteObs = null;
 function litePause() { document.querySelectorAll("svg").forEach(v => { if (v.ownerSVGElement || !v.pauseAnimations) return; try { if (!v.animationsPaused()) { v.setCurrentTime(30); v.pauseAnimations(); } } catch (e) {} }); }
 function applyLite() {
@@ -9255,14 +9260,14 @@ function applyLite() {
   const b = $("litebtn"); if (!b) return; b.setAttribute("aria-pressed", String(on)); b.title = on ? "かるい ひょうじ：オン（かざりの うごきを 止めている）" : "かるい ひょうじ：オフ";
   b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 3 C8 3 4 8 4 15 L4 17 M4 15 C10 15 15 11 16 3Z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 14 L11 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>かるい ' + (on ? "オン" : "オフ");
 }
-$("litebtn").onclick = () => { const on = !liteOn(); try { localStorage.setItem("umiNazoLite", on ? "1" : "0"); } catch (e) {} applyLite(); renderAll(); };
+$("litebtn").onclick = () => { const on = !liteOn(); prefSet("umiNazoLite", on ? "1" : "0"); applyLite(); renderAll(); };
 applyLite();
 /* ---------- title logo ---------- */
 function applyTheme(t) {
   if (!ST_THEMES.includes(t)) t = "auto";
   document.body.dataset.theme = t;
   document.querySelectorAll("#themes button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
-  try { localStorage.setItem("umiNazoKeshiki", t); } catch (e) {}
+  prefSet("umiNazoKeshiki", t);
 }
 /* 2026-12-17 はいけい＝1まいの 大きな 絵本の 絵。つり場の 水平線と おなじ 高さに、画面の はしから はしまで 海を つなげる。
    「はいけい」で えらぶのは 景色の 時間（じどう・朝・昼・夕・夜）。水平線の むこうは つり場ごとに きまって いる（FAR）。
@@ -9311,7 +9316,7 @@ if (window.ResizeObserver) new ResizeObserver(kesLay).observe(document.querySele
 { let a0 = false; new MutationObserver(() => { const a = $("stage").classList.contains("sea-arashi"); if (a !== a0) { a0 = a; kesDraw(); } }).observe($("stage"), { attributes: true, attributeFilter: ["class"] }); }
 setTimeout(() => Object.keys(EHON).concat(cur && umiOpenOK(players[cur]) ? ["umi-shinden", "umi-hashira", "umi-dana", "umi-soko-l", "umi-soko-r", "umi-hikari", "umi-minamo"] : []).forEach(n => { new Image().src = "bg/" + n + ".webp?v=1"; }), 5000);   // ほかの 場所の 絵も 先に よんで おく
 function initTheme() {
-  let t = "auto"; try { t = localStorage.getItem("umiNazoKeshiki") || "auto"; } catch (e) {}   // まえの「umiNazoTheme」は 意味が ちがうので つかわない
+  const t = prefGet("umiNazoKeshiki") || "auto";   // まえの「umiNazoTheme」は 意味が ちがうので つかわない
   document.querySelectorAll("#themes button").forEach(b => b.onclick = () => applyTheme(b.dataset.t));
   applyTheme(t);
 }
@@ -9722,7 +9727,7 @@ addEventListener("resize", () => { if (document.body.dataset.tab !== "umi") retu
 document.addEventListener("visibilitychange", () => { if (!document.hidden && document.body.dataset.tab === "umi") umiGo(); });
 
 /* ---------- 2026-11-04 つり画面の 上：プレイヤーの ステータス ---------- */
-let stTab = null;
+let stTab = null; const stTabs = {}; /* 2026-12-18 えらんだ タブは プレイヤーごとに（アプリを ひらいて いる あいだだけ）。はじめは「ぜんぶ」 */
 const ST_T = { all: { l: "ぜんぶ", si: -1, pc: "#fff1c8", pt: "#8a5a10", pb: "#e8a820" }, nagi: { l: "なぎの日", si: 0, pc: "#e4e8fb", pt: "#3a3a8a", pb: "#5a6ad8" }, hare: { l: "はれの日", si: 1, pc: "#ddf2fb", pt: "#1f6a8a", pb: "#2fa0d0" }, arashi: { l: "あらしの日", si: 3, pc: "#ebe3f4", pt: "#5a3a7a", pb: "#8a5ac0" } };
 const ST_ICON = {
   snd: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
@@ -9778,7 +9783,7 @@ function renderStat() {
   if (!p) html = '<button class="stpick" data-st="sw">プレイヤーを えらぶ</button>';
   else {
     const bk = p.book || {}, rd = eqRod(), rl = eqReel();
-    if (!stTab || !ST_T[stTab]) { const k = seaK(); stTab = ST_T[k] ? k : "all"; }
+    stTab = ST_T[stTabs[cur]] ? stTabs[cur] : "all";
     const t = ST_T[stTab], has = r => t.si < 0 ? !!r : !!r && !!(recDs(r) & (1 << t.si));
     const zk = SHARKS.filter(s => has(bk[s.id])).length, tot = Object.values(bk).reduce((a, r) => a + (r.n || 0), 0);
     const rr = [5, 4, 3, 2, 1].map(r => { const L = SHARKS.filter(s => s.r === r); return { r, n: L.filter(s => has(bk[s.id])).length, t: L.length }; });
@@ -9841,14 +9846,18 @@ document.addEventListener("click", e => {
   if (a === "sw") { $("pchip").click(); return; }
   if (a === "help") { showGifts([{ kind: "guide", why: 0, page: 0 }]); return; }
   if (a.startsWith("eq:")) { eqOpen(a.slice(3)); return; }   // 2026-11-25 そうびを その 場で かえる   // 2026-11-04 ガイドは パネルの「？」から
-  if (a.startsWith("tab:")) { stTab = a.slice(4); renderStat(); return; }
+  if (a.startsWith("tab:")) { stTab = stTabs[cur] = a.slice(4); renderStat(); return; }
   if (a === "snd") { $("sndbtn").click(); renderStat(); return; }
   if (a === "bgm") { $("bgmbtn").click(); renderStat(); return; }
   if (a === "lite") { $("litebtn").click(); renderStat(); stTip("lite", liteOn()); return; }
   if (a === "rel") { const p = players[cur]; if (!p) return; p.rel = !p.rel; relDown = null; relSync(); pushPlayer(cur, x => ({ rel: !!x.rel, at: x.at })); renderStat(); stTip("rel", p.rel); if (!(S.st === "wait" || S.st === "hook" || S.st === "reel")) say(p.rel ? "はんてい：はなす" : "はんてい：さわる", p.rel ? "うみに ゆびを おいて まって、ここ！で ゆびを はなそう" : "うみを さわった しゅんかんに はんてい するよ"); return; }
   if (a === "thm") { const th = document.body.dataset.theme || "auto"; applyTheme(ST_THEMES[(ST_THEMES.indexOf(th) + 1) % ST_THEMES.length]); drawScene(); stTip("thm", document.body.dataset.theme); }
 });
+/* 2026-12-18 プレイヤーを かえたら、その 人の おと・きょく・かるい・はいけいに する */
+var prefCur;
+function applyPrefs() { SFX.reload(); BGM.reload(); renderSnd(); renderBgm(); applyLite(); applyTheme(prefGet("umiNazoKeshiki") || "auto"); }
 function renderAll() {
+  if (prefCur !== undefined && prefCur !== cur) { prefCur = cur; applyPrefs(); }
   renderTools(); renderSea(); renderAngler(S && S.st === "lost" ? "sad" : "happy");
   renderChip(); renderSpots(); renderBook(); umiTabBtn(); sjRenderBottle(); renderStat(); if (typeof tkSyncView === "function") try { tkSyncView(); } catch (e) {}
   if (!$("players").hidden) renderPlayers();
@@ -10392,7 +10401,7 @@ spotTitle(); say("", "キャストして つりを はじめよう");
 if (!cur) showPlayers(true);
 renderAll();
 if (!cur) renderPlayers(); else newsPop();
-initTheme();
+initTheme(); prefCur = cur;
 /* 公開版：記録は この端末（たんまつ）の 中だけに 保存する（共有データベースには つながない） */
 </script>
 <!-- 2026-10-29 タイトル画面 -->
