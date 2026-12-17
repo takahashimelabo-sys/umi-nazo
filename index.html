@@ -1483,7 +1483,41 @@ body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; 
 .uhikari { left: 0; right: 0; top: 0; height: calc(var(--ud) - var(--sk)); background: url("bg/umi-hikari.webp?v=1") center top / 100% 100% no-repeat; opacity: .26; }
 .ushinden { right: 25%; top: calc(var(--ud) - var(--sk) - 106px * var(--uu)); width: calc(168px * var(--uu)); height: calc(116px * var(--uu)); background: url("bg/umi-shinden.webp?v=1") center / 100% 100% no-repeat; opacity: .5; }
 .uhashira { right: calc(-14px * var(--uu)); top: calc(var(--ud) - var(--sk) - 100px * var(--uu)); width: calc(137px * var(--uu)); height: calc(150px * var(--uu)); background: url("bg/umi-hashira.webp?v=1") center / 100% 100% no-repeat; }
-#uav { position: absolute; left: 3%; bottom: 23%; width: 34%; } #uav svg { display: block; width: 100%; height: auto; }
+#uav { position: absolute; left: 1%; bottom: 29%; width: 34%; } #uav svg { display: block; width: 100%; height: auto; }
+/* 2026-12-17 わだつみの あわ：海の 中の キャラは、クジラが くれた あわの 中に いる。絵は bg/awa.webp（ふち）、まん中は うすい 光だけ なので 服も 帽子も 見える */
+:root { --awa: url("bg/awa.webp?v=2") center / 100% 100% no-repeat, radial-gradient(closest-side, #ffffff0a 62%, #dff6ff2e 90%, #f4fcff38 96%, transparent 97%); }
+#uav::after, #ttl .tav::after { content: ""; position: absolute; left: -45%; top: 50%; width: 190%; aspect-ratio: 1; translate: 0 -50%; background: var(--awa); }
+#uav, #ttl .tav { animation: awaFuwa 5.6s ease-in-out infinite alternate; } @keyframes awaFuwa { from { transform: translateY(2px) rotate(-1.5deg); } to { transform: translateY(-5px) rotate(1.5deg); } }
+/* あわの お話（#awast）：クジラが 自分の 息を 分けて くれる 5まいの 絵本。動かすのは 位置と 大きさだけ */
+#awast { position: fixed; inset: 0; z-index: 600; display: flex; flex-direction: column; overflow: hidden; background: #2f3a78; cursor: pointer; -webkit-tap-highlight-color: transparent; color: #5a3e26; }
+#awast[hidden] { display: none; } .awv { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; --w: min(26vw, 17vh, 130px); }
+.awv > *, .aww > * { position: absolute; display: block; } .awv * { pointer-events: none; }
+.aww { left: 0; right: 0; top: 0; height: 190%; background: linear-gradient(180deg, #8fd0e8, #e6f0e4 23.4%, #93d6dc 23.4%, #62bccf 38%, #3f93bd 58%, #33699f 78%, #2c4784 100%); transition: transform 2.4s cubic-bezier(.45, .05, .3, 1); }
+.aww .m { left: 0; right: 0; top: calc(23.4% - 9px); height: 20px; background: url("bg/umi-minamo.webp?v=1") center / 1143px 20px repeat-x; } .aww .h { left: 0; right: 0; top: 23.6%; height: 60%; background: url("bg/umi-hikari.webp?v=1") center top / 100% 100% no-repeat; opacity: .3; }
+.aww .s { right: 6%; bottom: 5%; width: min(54vw, 320px); aspect-ratio: 400 / 276; background: url("bg/umi-shinden.webp?v=1") center / 100% 100% no-repeat; opacity: .55; } .aww .c { left: 12%; top: 5%; width: 84px; height: 27px; background: url("bg/kumo-a.webp?v=1") center / 100% 100% no-repeat; } .aww .c.b { left: 72%; top: 10%; width: 60px; height: 20px; }
+.awk { left: 50%; top: 56%; width: min(118vw, 74vh, 620px); margin-left: calc(min(118vw, 74vh, 620px) * -.272); aspect-ratio: 320 / 152; background: url("bg/awa-kujira.webp?v=1") center / 100% 100% no-repeat; transform: translate(70%, 110%) rotate(14deg); transform-origin: 27% 12%; transition: transform 2.4s cubic-bezier(.3, .1, .25, 1), opacity 1.4s; }
+.awp { left: 50%; bottom: 55.5%; width: var(--w); margin: 0 0 calc(var(--w) * -.1) calc(var(--w) / -2); transition: transform 2.4s cubic-bezier(.45, .05, .3, 1); } .awp > span { display: block; animation: awaFuwa 3.4s ease-in-out infinite alternate; } .awp svg { display: block; width: 100%; height: auto; }
+.awp i { position: absolute; left: -45%; top: 50%; width: 190%; aspect-ratio: 1; margin-top: -95%; background: var(--awa); transform: translateY(58%) scale(.05); opacity: 0; transition: transform 2s cubic-bezier(.3, .1, .3, 1), opacity .4s; }
+.awf { left: 0; right: 0; top: 44.5%; bottom: 0; background: #7cc9d6; opacity: .5; transition: opacity 1s; }
+.awb i { position: absolute; left: 50%; top: 58%; width: var(--z); height: var(--z); margin-left: var(--x); border-radius: 50%; border: 2px solid #fffaf0cc; background: #fffaf033; opacity: 0; } .awb { inset: 0; }
+#awast[data-p="2"] .awb i { animation: awaPuku 1.8s var(--d) ease-out both; } @keyframes awaPuku { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: translateY(-26vh) scale(1.2); } }
+#awast:is([data-p="1"], [data-p="2"]) .awk { transform: none; } #awast:is([data-p="2"], [data-p="3"], [data-p="4"]) .awp i { transform: none; opacity: 1; }
+#awast:is([data-p="n2"], [data-p="3"], [data-p="4"]) .aww { transform: translateY(-47.3%); } .awo { inset: 0; transition: transform 2.4s cubic-bezier(.45, .05, .3, 1); } .awo i { position: absolute; left: 50%; top: 44.5%; width: calc(var(--w) * 2); margin: calc(var(--w) * -.46) 0 0 calc(var(--w) * -1); aspect-ratio: 160 / 54; background: url("bg/awa-fune.webp?v=1") center / 100% 100% no-repeat; animation: awaFuwa 3.4s ease-in-out infinite alternate; transform-origin: 50% 80%; }
+#awast:is([data-p="n2"], [data-p="3"], [data-p="4"]) .awo, #awast[data-p="n2"] .awp { transform: translateY(-90%); } #awast[data-p="n2"] .awp { transform: translateY(-60vh); }
+.awn { inset: 0; opacity: 0; transition: opacity 1.6s; background: url("bg/tsuki.webp?v=1") 82% 4% / 44px 44px no-repeat, radial-gradient(circle, #fff4d0 1.2px, transparent 1.7px) 8px 10px / 67px 43px, radial-gradient(circle, #fff4d0 .8px, transparent 1.3px) 31px 27px / 89px 59px, linear-gradient(180deg, #141c4c, #35488a 23.4%, #14245c 23.4%, #1a2d68 60%, #17225a); } .awn::after { content: ""; position: absolute; left: 0; right: 0; top: 23.4%; bottom: 0; background: linear-gradient(180deg, #17275f, #1b2f6c 50%, #17225a); }
+.awl { left: -20%; right: -20%; top: 15%; height: 44%; opacity: 0; transition: opacity 2s, transform 2.4s; background: radial-gradient(closest-side, #d8fff0cc, #8fe8dc80 34%, #5cc4d633 66%, transparent); } #awast[data-p^="n"] .awn { opacity: 1; } #awast[data-p="n0"] .awl { opacity: .6; } #awast[data-p="n1"] .awl { opacity: .8; } #awast[data-p="n2"] .awl { opacity: .72; transform: translateY(98%); } #awast[data-p^="n"] .awf { opacity: .12; } #awast[data-p="n2"] .awf { opacity: 0; } #awast[data-p="n2"] .aww .s { opacity: .9; transform: scale(1.35); } .aww .s { transform-origin: 80% 100%; transition: transform 2.6s, opacity 1.6s; }
+.awq { inset: 0; opacity: 0; transform: translateY(14%); transition: opacity 1.6s, transform 2.4s; } #awast[data-p="n1"] .awq { opacity: 1; transform: none; } .awq img { position: absolute; width: min(22vw, 13vh, 110px); margin-left: calc(min(22vw, 13vh, 110px) / -2); animation: awaYuku 5s ease-in-out infinite alternate; } #awast:is([data-p="3"], [data-p="4"]) .awf { opacity: 0; }
+#awast[data-p="3"] .awp { transform: translateY(calc(var(--w) * .62)); } #awast[data-p="3"] .awk { transform: translate(-32%, 4%) scale(.66) rotate(-4deg); }
+#awast[data-p="4"] .awp { transform: translateY(calc(var(--w) * .68)) scale(1.16); } #awast[data-p="4"] .awk { transform: translate(-31%, 26%) scale(.36) rotate(4deg); }
+.awg { left: 0; right: 0; top: 0; bottom: 0; opacity: 0; transition: opacity 1.6s .8s; } #awast:is([data-p="n2"], [data-p="3"], [data-p="4"]) .awg { opacity: 1; } .awg img { position: absolute; width: min(24vw, 130px); animation: awaYuku 9s ease-in-out infinite alternate; } @keyframes awaYuku { from { transform: translateX(-14px) scaleX(var(--f)); } to { transform: translateX(14px) scaleX(var(--f)); } }
+.awkami { inset: 0; background: url("bg/kami.webp?v=1") 0 0 / 256px 256px; }
+.awc { position: relative; flex: none; box-sizing: border-box; width: 100%; padding: 18px max(18px, calc(50% - 260px)) calc(16px + env(safe-area-inset-bottom, 0px)); background: #fffaf0; min-height: 214px; display: grid; align-content: space-between; gap: 12px; }
+.awc h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 900; font-size: 24px; color: #5a3e26; } .awc h3:empty { display: none; } .awc p { margin: 0; font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; } .awc small { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.7; font-weight: 700; color: #7d6a50; }
+.awr { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .awr button { white-space: nowrap; font: inherit; font-family: var(--display); font-weight: 900; border: 0; border-radius: 999px; cursor: pointer; } #awskip { padding: 10px 12px; font-size: 13px; background: none; color: #7d6a50; } #awnext { padding: 12px 26px; font-size: 17px; color: #fffaf0; background: #e2503c; box-shadow: 0 4px 0 #a5341f; } #awnext:active { transform: translateY(3px); box-shadow: 0 1px 0 #a5341f; } .awr button:focus-visible { outline: 3px solid var(--win); }
+.awr .dots { display: flex; gap: 6px; } .awr .dots i { width: 7px; height: 7px; border-radius: 50%; background: #e6d6b4; } .awr .dots i.on { background: #e2503c; }
+@media (max-width: 359px) { .awc p { font-size: 15.5px; line-height: 1.75; } .awc { padding-top: 14px; } .awr { gap: 8px; } .awr .dots { gap: 4px; } .awr .dots i { width: 6px; height: 6px; } #awnext { padding: 12px 20px; } .awv { --w: min(23vw, 15vh); } }
+@media (max-height: 499px) { #awast { flex-direction: row; } .awv { --w: min(13vw, 26vh); } .awk { width: min(58vw, 110vh); margin-left: calc(min(58vw, 110vh) * -.272); } .awc { width: 44%; padding: 14px 16px; overflow-y: auto; } .awc p { font-size: 15px; line-height: 1.7; } }
+@media (prefers-reduced-motion: reduce) { #awast *, #uav { transition-duration: .01s !important; animation: none !important; } }
 .udana { left: 0; top: calc(var(--ud) - var(--sk) - var(--uh) * .06 - var(--dana) * .267); width: var(--dana); height: calc(var(--dana) * .625); background: url("bg/umi-dana.webp?v=1") center / 100% 100% no-repeat; }
 .usuna { left: 0; width: 100%; top: calc(var(--uh) - 60px); height: 61px; } .ubed { left: 0; right: 0; top: var(--uh); bottom: 0; background: var(--us); }
 .usoko { top: calc(var(--uh) - 44px - 74px * var(--uu)); width: calc(180px * var(--uu)); height: calc(79px * var(--uu)); background: center / 100% 100% no-repeat; } .usoko.l { left: 0; background-image: url("bg/umi-soko-l.webp?v=1"); } .usoko.r { right: 0; background-image: url("bg/umi-soko-r.webp?v=1"); }
@@ -1568,6 +1602,7 @@ details.kshelf { display: block; padding: 0; border-radius: 20px; box-shadow: no
     <div class="mnav"><button id="mprev">← まえ</button><span id="mcount"></span><button id="mnext">つぎ →</button></div>
   </div>
 </div>
+<div id="awast" role="dialog" aria-modal="true" aria-label="ふしぎな 海の お話" data-p="0" hidden></div>
 <div class="modal" id="gift" hidden>
   <div class="mback"></div>
   <div class="mbox gbox" role="dialog" aria-modal="true" aria-label="あたらしい どうぐ">
@@ -1693,7 +1728,7 @@ details.kshelf { display: block; padding: 0; border-radius: 20px; box-shadow: no
       <section class="ucard"><div class="uph">つった 生きものから えらぶ</div>
         <div class="tabs" id="uspots"></div>
         <div class="ugrid" id="ugrid"></div></section>
-      <p class="ucard ustory">ここは、ゆめのような 場所に ある ふしぎな 海。カードで 出会った 生きものたちが、会いに 来てくれる。本物の 海では いっしょに くらせない 深い 海の 生きものも、ここでは すむことが できる。（ゲームの お話）</p>
+      <p class="ucard ustory">ここは、ゆめのような 場所に ある ふしぎな 海。カードで 出会った 生きものたちが、会いに 来てくれる。本物の 海では いっしょに くらせない 深い 海の 生きものも、ここでは すむことが できる。（ゲームの お話）<button type="button" class="uttl" id="awyomu">ふしぎな 海の お話を 読む</button></p>
     </div>
   </div>
   <div class="col t-takara">
@@ -6067,7 +6102,7 @@ async function connectDb() {
   mode = "db";
   db.collection("players").onSnapshot(async snap => {
     const next = {}; connectDb.ok = 1;   // ok＝クラウドの 記録を 1どは よんだ（または クラウドが ない）
-    snap.docs.forEach(d => { const raw = d.data(), v = raw ? JSON.parse(JSON.stringify(raw)) : raw; if (v && v.name) next[d.id] = { name: v.name, av: v.av || "same", book: v.book || {}, coins: v.coins || 0, bait: v.bait || {}, hr: Number.isFinite(v.hr) ? v.hr : 4, stats: v.stats || {}, sea: v.sea || "hare", storm: v.storm || 0, kings: v.kings || {}, fruit: v.fruit || 0, fruitAll: v.fruitAll || 0, fruitBy: v.fruitBy || {}, fruitKey: v.fruitKey || null, fruitSeen: v.fruitSeen || {}, umiSel: Array.isArray(v.umiSel) ? v.umiSel.slice(0, 21) : undefined, umiTitle: v.umiTitle || 0, netGot: v.netGot || 0, seals: v.seals || {}, sealBook: Array.isArray(v.sealBook) ? v.sealBook : [], gachaFree: v.gachaFree && typeof v.gachaFree === "object" ? v.gachaFree : null, sealCover: typeof v.sealCover === "string" ? v.sealCover : "", gachaTix: Math.max(0, Math.floor(+v.gachaTix || 0)), seaN: v.seaN || {}, lure: lureOf(v), lureOn: lureOnOf(v), seaNAt: v.seaNAt || "", rel: !!v.rel, umiOpened: v.umiOpened || 0, umiTier: Number.isFinite(v.umiTier) ? v.umiTier : (v.umiOpened ? 1 : 0), sj: v.sj || {}, sjDay: v.sjDay || "", hats: v.hats || {}, hat: v.hat || null, rampage: v.rampage || 0, rampGot: v.rampGot || 0, wx: v.wx || null, eq: v.eq || null, rodMax: v.rodMax, news: typeof v.news === "string" ? v.news : "", maru: maruPick(v.maru), at: v.at || 0 }; });
+    snap.docs.forEach(d => { const raw = d.data(), v = raw ? JSON.parse(JSON.stringify(raw)) : raw; if (v && v.name) next[d.id] = { name: v.name, av: v.av || "same", book: v.book || {}, coins: v.coins || 0, bait: v.bait || {}, hr: Number.isFinite(v.hr) ? v.hr : 4, stats: v.stats || {}, sea: v.sea || "hare", storm: v.storm || 0, kings: v.kings || {}, fruit: v.fruit || 0, fruitAll: v.fruitAll || 0, fruitBy: v.fruitBy || {}, fruitKey: v.fruitKey || null, fruitSeen: v.fruitSeen || {}, umiSel: Array.isArray(v.umiSel) ? v.umiSel.slice(0, 21) : undefined, umiTitle: v.umiTitle || 0, umiAwa: v.umiAwa || 0, netGot: v.netGot || 0, seals: v.seals || {}, sealBook: Array.isArray(v.sealBook) ? v.sealBook : [], gachaFree: v.gachaFree && typeof v.gachaFree === "object" ? v.gachaFree : null, sealCover: typeof v.sealCover === "string" ? v.sealCover : "", gachaTix: Math.max(0, Math.floor(+v.gachaTix || 0)), seaN: v.seaN || {}, lure: lureOf(v), lureOn: lureOnOf(v), seaNAt: v.seaNAt || "", rel: !!v.rel, umiOpened: v.umiOpened || 0, umiTier: Number.isFinite(v.umiTier) ? v.umiTier : (v.umiOpened ? 1 : 0), sj: v.sj || {}, sjDay: v.sjDay || "", hats: v.hats || {}, hat: v.hat || null, rampage: v.rampage || 0, rampGot: v.rampGot || 0, wx: v.wx || null, eq: v.eq || null, rodMax: v.rodMax, news: typeof v.news === "string" ? v.news : "", maru: maruPick(v.maru), at: v.at || 0 }; });
     // first sync: move players kept only on this device into the shared record
     if (snap.empty && Object.keys(players).length && !connectDb.migrated) {
       connectDb.migrated = true;
@@ -6181,7 +6216,7 @@ function importPlayers(got) {
   let add = 0, upd = 0;
   for (const [pid, p] of Object.entries(got)) {
     if (!p || typeof p.name !== "string" || !p.name) continue;
-    const q = { rel: !!p.rel, name: p.name.slice(0, 10), av: p.av || "same", maru: maruPick(p.maru), book: p.book || {}, coins: p.coins || 0, bait: p.bait || {}, hr: Number.isFinite(p.hr) ? p.hr : 4, stats: p.stats || {}, sea: SEAS && SEAS[p.sea] ? p.sea : "hare", storm: p.storm || 0, kings: p.kings || {}, fruit: p.fruit || 0, fruitAll: p.fruitAll || 0, fruitBy: numMap(p.fruitBy), fruitKey: SERIES[p.fruitKey] ? p.fruitKey : null, fruitSeen: numMap(p.fruitSeen), umiSel: Array.isArray(p.umiSel) ? p.umiSel.filter(id => typeof id === "string" && umiById(id)).slice(0, 21) : undefined, umiTitle: p.umiTitle ? 1 : 0, netGot: p.netGot ? 1 : 0, seals: (p.seals && typeof p.seals === "object") ? Object.fromEntries(Object.entries(p.seals).filter(([k, v]) => /^[a-z_]+\|(felt|puff|drop|holo)(\|big)?$/.test(k) && Number.isFinite(+v) && +v > 0).map(([k, v]) => [k, Math.floor(+v)])) : {}, sealBook: Array.isArray(p.sealBook) ? p.sealBook.slice(0, 10).map(pg => Array.isArray(pg) ? pg.filter(o => o && typeof o.k === "string").slice(0, 60).map(o => ({ id: typeof o.id === "string" ? o.id.slice(0, 16) : undefined, k: o.k, x: +o.x || 0, y: +o.y || 0, r: +o.r || 0, w: +o.w || 30 })) : []) : [], gachaFree: p.gachaFree && Number.isFinite(p.gachaFree.n) && Number.isFinite(p.gachaFree.s) ? { n: Math.max(0, Math.min(2, Math.floor(p.gachaFree.n))), s: Math.floor(p.gachaFree.s) } : null, sealCover: typeof p.sealCover === "string" ? p.sealCover.slice(0, 40) : "", lure: lureOf(p), lureOn: lureOnOf(p), gachaTix: Math.max(0, Math.min(999, Math.floor(+p.gachaTix || 0))), guide1: p.guide1 ? 1 : 0, guide50: p.guide50 ? 1 : 0, seaN: (p.seaN && typeof p.seaN === "object") ? Object.fromEntries(Object.entries(p.seaN).filter(([k, v]) => SEAS[k] && Number.isFinite(+v)).map(([k, v]) => [k, Math.max(0, Math.floor(+v))])) : {}, seaNAt: typeof p.seaNAt === "string" ? p.seaNAt.slice(0, 12) : "", umiOpened: p.umiOpened ? 1 : 0, umiTier: Number.isFinite(p.umiTier) ? Math.max(0, Math.min(UMI_TOP, Math.floor(p.umiTier))) : (p.umiOpened ? 1 : 0), sj: (p.sj && typeof p.sj === "object") ? Object.fromEntries(Object.entries(p.sj).filter(([k, v]) => SJ[k] && v && typeof v === "object").map(([k, v]) => [k, { pg: Math.max(1, Math.min(SJ[k].pages.length, Math.floor(+v.pg || 1))), c: Math.max(0, Math.floor(+v.c || 0)), d: typeof v.d === "string" ? v.d.slice(0, 12) : "", ids: Array.isArray(v.ids) ? v.ids.filter(id => typeof id === "string" && byId(id)).slice(0, 20) : [] }])) : {}, sjDay: typeof p.sjDay === "string" ? p.sjDay.slice(0, 12) : "", hats: (p.hats && typeof p.hats === "object") ? Object.fromEntries(Object.keys(p.hats).filter(h => SJ_HATS[h]).map(h => [h, 1])) : {}, hat: SJ_HATS[p.hat] && p.hats && p.hats[p.hat] ? p.hat : null, rampage: p.rampage || 0, rampGot: p.rampGot || 0, wx: p.wx || null, eq: (p.eq && typeof p.eq === "object") ? { rod: KGEAR[p.eq.rod] || /^t\d$/.test(p.eq.rod || "") ? p.eq.rod : null, reel: KGEAR[p.eq.reel] || /^t\d$/.test(p.eq.reel || "") ? p.eq.reel : null } : null, rodMax: p.rodMax, at: p.at || Date.now() };
+    const q = { rel: !!p.rel, name: p.name.slice(0, 10), av: p.av || "same", maru: maruPick(p.maru), book: p.book || {}, coins: p.coins || 0, bait: p.bait || {}, hr: Number.isFinite(p.hr) ? p.hr : 4, stats: p.stats || {}, sea: SEAS && SEAS[p.sea] ? p.sea : "hare", storm: p.storm || 0, kings: p.kings || {}, fruit: p.fruit || 0, fruitAll: p.fruitAll || 0, fruitBy: numMap(p.fruitBy), fruitKey: SERIES[p.fruitKey] ? p.fruitKey : null, fruitSeen: numMap(p.fruitSeen), umiSel: Array.isArray(p.umiSel) ? p.umiSel.filter(id => typeof id === "string" && umiById(id)).slice(0, 21) : undefined, umiTitle: p.umiTitle ? 1 : 0, umiAwa: Math.min(2, Math.max(0, Math.floor(+p.umiAwa || 0))), netGot: p.netGot ? 1 : 0, seals: (p.seals && typeof p.seals === "object") ? Object.fromEntries(Object.entries(p.seals).filter(([k, v]) => /^[a-z_]+\|(felt|puff|drop|holo)(\|big)?$/.test(k) && Number.isFinite(+v) && +v > 0).map(([k, v]) => [k, Math.floor(+v)])) : {}, sealBook: Array.isArray(p.sealBook) ? p.sealBook.slice(0, 10).map(pg => Array.isArray(pg) ? pg.filter(o => o && typeof o.k === "string").slice(0, 60).map(o => ({ id: typeof o.id === "string" ? o.id.slice(0, 16) : undefined, k: o.k, x: +o.x || 0, y: +o.y || 0, r: +o.r || 0, w: +o.w || 30 })) : []) : [], gachaFree: p.gachaFree && Number.isFinite(p.gachaFree.n) && Number.isFinite(p.gachaFree.s) ? { n: Math.max(0, Math.min(2, Math.floor(p.gachaFree.n))), s: Math.floor(p.gachaFree.s) } : null, sealCover: typeof p.sealCover === "string" ? p.sealCover.slice(0, 40) : "", lure: lureOf(p), lureOn: lureOnOf(p), gachaTix: Math.max(0, Math.min(999, Math.floor(+p.gachaTix || 0))), guide1: p.guide1 ? 1 : 0, guide50: p.guide50 ? 1 : 0, seaN: (p.seaN && typeof p.seaN === "object") ? Object.fromEntries(Object.entries(p.seaN).filter(([k, v]) => SEAS[k] && Number.isFinite(+v)).map(([k, v]) => [k, Math.max(0, Math.floor(+v))])) : {}, seaNAt: typeof p.seaNAt === "string" ? p.seaNAt.slice(0, 12) : "", umiOpened: p.umiOpened ? 1 : 0, umiTier: Number.isFinite(p.umiTier) ? Math.max(0, Math.min(UMI_TOP, Math.floor(p.umiTier))) : (p.umiOpened ? 1 : 0), sj: (p.sj && typeof p.sj === "object") ? Object.fromEntries(Object.entries(p.sj).filter(([k, v]) => SJ[k] && v && typeof v === "object").map(([k, v]) => [k, { pg: Math.max(1, Math.min(SJ[k].pages.length, Math.floor(+v.pg || 1))), c: Math.max(0, Math.floor(+v.c || 0)), d: typeof v.d === "string" ? v.d.slice(0, 12) : "", ids: Array.isArray(v.ids) ? v.ids.filter(id => typeof id === "string" && byId(id)).slice(0, 20) : [] }])) : {}, sjDay: typeof p.sjDay === "string" ? p.sjDay.slice(0, 12) : "", hats: (p.hats && typeof p.hats === "object") ? Object.fromEntries(Object.keys(p.hats).filter(h => SJ_HATS[h]).map(h => [h, 1])) : {}, hat: SJ_HATS[p.hat] && p.hats && p.hats[p.hat] ? p.hat : null, rampage: p.rampage || 0, rampGot: p.rampGot || 0, wx: p.wx || null, eq: (p.eq && typeof p.eq === "object") ? { rod: KGEAR[p.eq.rod] || /^t\d$/.test(p.eq.rod || "") ? p.eq.rod : null, reel: KGEAR[p.eq.reel] || /^t\d$/.test(p.eq.reel || "") ? p.eq.reel : null } : null, rodMax: p.rodMax, at: p.at || Date.now() };
     if (players[pid]) upd++; else add++;
     players[pid] = q;
   }
@@ -7108,11 +7143,11 @@ function nextGift() {
   }
   if (g.kind === "umiopen") {   // ずかん 100しゅ：ふしぎな 海が ひらいた
     const p = players[cur];
-    $("gtitle").textContent = "ふしぎな 海が ひらいた！";
+    $("gtitle").textContent = "海が 光って いる…！";
     $("gift").querySelector(".gbox").classList.add("storm", "awaken");
     $("gbody").innerHTML = '<div class="gcond">ずかんが ' + UMI_NEED + 'しゅに なった！</div><div class="gicon umig">' + umiBanner(p) + '</div>' +
-      '<div class="gmsg">カードで 出会った 生きものたちが、自分だけの ふしぎな 海に 会いに 来てくれる。<br><small>下の「ふしぎな海」の タブから 行けるよ。まずは 3ひきまで よべるよ（ずかんが 100しゅ ふえるごとに 3びき ふえる）。（ゲームの お話）</small></div>';
-    $("gok").textContent = "行ってみる！";
+      '<div class="gmsg">船の 下の 海が、ぼうっと 光って いるよ。<br>なにが あるのかな。<br><small>下に「ふしぎな海」の タブが ふえたよ。まずは 3ひきまで よべるよ（ずかんが 100しゅ ふえるごとに 3びき ふえる）。（ゲームの お話）</small></div>';
+    $("gok").textContent = "のぞいて みる！";
     { const prev = $("gok").onclick; $("gok").onclick = () => { $("gok").onclick = prev; if (prev) prev(); else nextGift(); if ($("gift").hidden) setTab("umi"); }; }
     $("gift").hidden = false; setTimeout(() => { try { $("gok").focus(); } catch (e) {} }, 50); return;
   }
@@ -8524,6 +8559,7 @@ const SFX = (() => {
     unlock() { if (on) ctx(); },
     ctx: () => ctx(),
     cast: () => play(t => { noise(t, .35, .18, 600, 3000); }),
+    awa: () => play(t => { noise(t, 1.5, .16, 260, 900, "lowpass"); tone("sine", 45, t, 1.3, .16, 0, 7); [0, 1, 2, 3, 4, 5].forEach(i => tone("sine", 70 + i * 3, t + .5 + i * .16, .12, .12, 0, 9)); }),   // 2026-12-17 クジラの 息が あわに なる
     plop: () => play(t => { tone("sine", 76, t, .12, .3, 0, -14); noise(t, .15, .12, 1500, 400); }),
     nibble: () => play(t => tone("sine", 88, t, .05, .12)),
     hit: () => play(t => { tone("square", 79, t, .08, .18, 3000); tone("square", 84, t + .09, .14, .2, 3000); noise(t, .25, .18, 3000, 600); }),
@@ -9487,7 +9523,7 @@ function umiStartPass(t) {
 }
 function umiStep(now) {
   if (!umiRun) return;
-  if (document.body.dataset.tab !== "umi" || document.hidden || document.body.classList.contains("mopen")) { umiRun = false; return; }
+  if (document.body.dataset.tab !== "umi" || document.hidden || awaP >= 0 || document.body.classList.contains("mopen")) { umiRun = false; return; }
   if (umiOff) { umiLast = now; requestAnimationFrame(umiStep); return; }   // 下で えらんで いる あいだ（海が 見えない とき）は うごかさない
   const dt = Math.min(.05, (now - umiLast) / 1000); umiLast = now; const t = now / 1000, W = umiW, H = umiH;
   if (t > umiNext && umiPass.size < 2) { umiStartPass(t); umiNext = t + 5; }
@@ -9566,8 +9602,33 @@ function umiPick() {
 }
 const umiSongId = () => "hikari";   // 2026-10-27 ふしぎな 海は「ひかりの 海」に きめた。「しずむ しんでん」（fushigi）は 冥王（めいおう）などで つかう ために のこして おく
 function umiSongUI() { document.querySelectorAll(".usong [data-us]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.us === umiSongId()); b.onclick = () => { try { localStorage.setItem("umiNazoUmiSong", b.dataset.us); } catch (e) {} umiSongUI(); if (typeof BGM !== "undefined") BGM.update(); }; }); }
+/* 2026-12-17 わだつみの あわの お話：はじめて ふしぎな 海を ひらいた とき 1回。あとは 下の「お話を 読む」から いつでも。
+   本当の こと（クジラは 空気を すう・ザトウクジラは 海の 中で あわを はく）と、作り話（あわに 入る）を さいごの ページで 分けて 書く */
+let awaP = -1;
+const AWA_T = [
+  ["", "ずかんが 100しゅに なった 夜の こと。<br>船の 下の 海が、ぼうっと 光った。", "n0"],
+  ["", "のぞいて みると、カードで 出会った 生きものたちが、輪に なって 泳いで いる。<br>「こっちだよ」と、よんで いるみたい。", "n1"],
+  ["", "深い 深い ところに、古い しんでんが 見えた。<br>どの 地図にも のって いない、ふしぎな 海だ。", "n2"],
+  ["", "つぎの 日。<br>「あの 海の 中へ、行って みたいな。」<br>でも、水の 中では 息が できない。"],
+  ["", "そこへ、大きな クジラが やって 来た。<br>「わたしも 同じだよ。魚では ないから、水の 中では 息を 止めて いるんだ。」"],
+  ["", "「わたしの 息を、分けて あげよう。」<br>ふうーっ。クジラの 息が、大きな あわに なった。"],
+  ["", "あわの 中は、ほんのり あたたかい。<br>すう、はあ。ちゃんと 息が できる！"],
+  ["わだつみの あわ", "「わだつみ」は、昔の 言葉で 海の 神さまの こと。この あわが あれば、いつでも ふしぎな 海へ 行ける。<small>本当の こと：クジラは、海の 上に 出て 空気を すう。ザトウクジラは、海の 中で あわを はいて、小魚を かこんで とる。<br>ゲームの お話：あわに 入って 海へ 行く ところ。</small>"]];
+function awaShow() {
+  const p = players[cur], B = $("awast"); if (!p || awaP >= 0) return;
+  const okF = s => s && !umiSurf[(umiSrc(s), s.id)] && umiMode(s) !== "walk", ft = umiSel(p).map(umiById).filter(okF), fr = ft.slice(0, 6); for (const s of umiGot(p)) { if (fr.length >= 6) break; if (!fr.includes(s) && s.cm < 400 && okF(s)) fr.push(s); }   // 輪に なる 6ぴき：海に よんで いる 子、たりなければ つった 生きものから
+  const fs = fr.slice(0, 4), RG = [[30, 60, 1], [52, 55, 1], [75, 61, 1], [73, 80, -1], [49, 87, -1], [26, 79, -1]], at = [[6, 12, 1], [70, 24, -1], [74, 62, -1], [4, 44, 1]];
+  B.innerHTML = '<div class="awv"><div class="aww"><i class="c"></i><i class="c b"></i><i class="h"></i><i class="awn"></i><i class="awl"></i><i class="s"></i><i class="m"></i></div><div class="awq">' + fr.map((s, i) => '<img alt="" src="' + umiSrc(s) + '" style="left:' + RG[i][0] + '%;top:' + RG[i][1] + '%;--f:' + RG[i][2] + ';animation-delay:-' + i * 1.3 + 's">').join("") + '</div><div class="awg">' + fs.map((s, i) => '<img alt="" src="' + umiSrc(s) + '" style="left:' + at[i][0] + '%;top:' + at[i][1] + '%;--f:' + at[i][2] + ';animation-delay:-' + i * 2 + 's">').join("") + '</div><div class="awk"></div><div class="awp"><span>' + avatarSVG(p.av, p.hat) + '</span><i></i></div><div class="awo"><i></i></div><div class="awb">' +
+    [[-30, 9], [14, 14], [-8, 7], [32, 10], [-46, 12], [4, 8]].map(([x, z], i) => '<i style="--x:' + x + 'px;--z:' + z + 'px;--d:' + (i * .17).toFixed(2) + 's"></i>').join("") + '</div><div class="awf"></div><div class="awkami"></div></div><div class="awc"><div aria-live="polite"><h3 id="awh"></h3><p id="awt"></p></div><div class="awr"><button type="button" id="awskip">とばす</button><span class="dots" aria-hidden="true">' + AWA_T.map(() => "<i></i>").join("") + '</span><button type="button" id="awnext">つぎへ</button></div></div>';
+  let ok = 0; const go = n => { if (n >= AWA_T.length) return end(); awaP = n; const sc = B.dataset.p = AWA_T[n][2] || String(n - 3); $("awh").textContent = AWA_T[n][0]; $("awt").innerHTML = AWA_T[n][1]; B.querySelectorAll(".dots i").forEach((d, i) => d.classList.toggle("on", i === n));
+    $("awskip").style.visibility = n === AWA_T.length - 1 ? "hidden" : ""; $("awnext").textContent = n === AWA_T.length - 1 ? "海へ 行こう" : "つぎへ"; ok = Date.now() + (sc === "2" ? 1400 : 600); if (sc === "2") SFX.awa(); else if (["n1", "1", "3"].includes(sc)) SFX.plop(); };   // れんだで ページを とばさない
+  const end = () => { awaP = -1; B.hidden = true; B.innerHTML = ""; document.documentElement.style.overflow = ""; const q = players[cur]; if (q && (q.umiAwa || 0) < 2) { q.umiAwa = 2; q.at = Date.now(); pushPlayer(cur, x => ({ umiAwa: 2, at: x.at })); } window.scrollTo(0, 0); umiGo(); };
+  B.onclick = e => { if (e.target.closest("#awskip")) return end(); if (Date.now() >= ok && (awaP < AWA_T.length - 1 || e.target.closest("#awnext"))) go(awaP + 1); };
+  B.onkeydown = e => { if (e.key === "Escape") end(); };
+  B.dataset.p = "n0"; B.hidden = false; document.documentElement.style.overflow = "hidden"; go(0); try { $("awnext").focus({ preventScroll: true }); } catch (e) {}
+}
 function umiOpen() {
-  const p = players[cur]; if (!p) return;
+  const p = players[cur]; if (!p) return; $("awyomu").onclick = awaShow; if ((p.umiAwa || 0) < 2) awaShow();   // 1=あわの お話だけ 見た、2=見つける お話も 見た
   { const h = curHour(), band = timeBand(h); $("ucol").dataset.band = band; umiCap();   // 空：つりの 時間と おなじ
     const day = band === "day" || band === "mazume", t = day ? Math.min(1, Math.max(0, (h - 4) / 15)) : ((h + 6) % 24) / 12, c = $("ucel");
     c.style.left = (8 + t * 84).toFixed(1) + "%"; c.style.top = "calc(80px + (100% - 80px) * " + (.86 - Math.sin(Math.min(1, t) * Math.PI) * .48).toFixed(3) + ")"; }   // 題名（日記の 本）の 下を 通る
@@ -10264,8 +10325,9 @@ initTheme();
 /* 2026-12-17 絵本の 表紙：海は「ふしぎな 海」と おなじ 部品（.ubg・.usky・.uwater…）と おなじ 空の 時間。ロゴは クレヨンの 切り絵 1まい（bg/ttl-logo.webp。tools/keshiki/ehon.js の ttlLogo） */
 #ttl .tumi { display: block !important; position: absolute; inset: 0; --uh: 100vh; --sk: max(96px, 17vh); --ud: 72vh; pointer-events: none; }
 @supports (height: 100svh) { #ttl .tumi { --uh: 100svh; --sk: max(96px, 17svh); --ud: 72svh; } }
-#ttl .tav { position: absolute; left: 3%; bottom: 23%; width: 34%; } #ttl .tav svg { display: block; width: 100%; height: auto; }
+#ttl .tav { position: absolute; left: 1%; bottom: 29%; width: 34%; } #ttl .tav svg { display: block; width: 100%; height: auto; }
 #ttl .tumi .ushinden { opacity: .62; }
+#ttl .tfune { left: 60%; top: var(--sk); width: calc(100px * var(--uu)); margin-left: calc(-50px * var(--uu)); animation: awaFuwa 4.6s ease-in-out infinite alternate; } #ttl .tfune svg { position: absolute; left: 25%; bottom: calc(-4px * var(--uu)); width: 50%; height: auto; } #ttl .tfune i { position: absolute; left: 0; top: calc(-23px * var(--uu)); width: 100%; aspect-ratio: 160 / 54; background: url("bg/awa-fune.webp?v=1") center / 100% 100% no-repeat; }   /* ふしぎな 海を 見つける まえは、小さな 舟で 海の 上に いる */
 /* 2026-12-17 タイトル その2「海の 底の 底」：はるか 上の 光から、うすい 青 → こい 青 → 紺へ 紙を かさねた ような 海。いちばん 下の すなに、さいごに あそんだ 子の キャラが ランタンを ともして 立つ。絵は bg/ttl-*.webp（tools/keshiki/ehon.js）。*/
 #ttl .fk { overflow: hidden; --t0: #a5e2dc; --t1: #56b3cf; background: linear-gradient(180deg, var(--t0) 0, var(--t1) 13%, #348abb 27%, #28609f 44%, #254284 62%, #232e6c 80%, #262a66 100%); }
 #ttl .fk > i { position: absolute; display: block; background: center / 100% 100% no-repeat; }
@@ -10278,7 +10340,8 @@ initTheme();
 #ttl .fk .oka { left: 0; right: 0; bottom: 0; height: calc(190px * var(--uu)); background-position: center top; background-size: max(100%, calc(760px * var(--uu))) 100%; background-image: url("bg/ttl-oka.webp?v=1"); }
 #ttl .fk .kami { inset: 0; background: url("bg/kami.webp?v=1") 0 0 / 256px 256px repeat; }
 #ttl .fk .yami { left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(180deg, transparent 0, #11174a59 55%, #0e123f99 100%); }
-#ttl .fhi { z-index: 4; --mx: 50%; --mb: max(112px * var(--uu), 8vh + 56px); }   /* キャラと ランタンは 生きものより 手まえ */
+#ttl .fhi { z-index: 4; --mx: 50%; --mb: max(124px * var(--uu), 8vh + 66px); }
+#ttl .fme::after { content: ""; position: absolute; left: calc(-27px * var(--uu)); bottom: calc(-21px * var(--uu)); width: calc(145px * var(--uu)); height: calc(145px * var(--uu)); background: var(--awa); }   /* わだつみの あわ：ランタンの 火も いっしょに つつむ */   /* キャラと ランタンは 生きものより 手まえ */
 #ttl .fme { position: absolute; left: calc(var(--mx) - 98px * var(--uu)); bottom: calc(var(--mb)); width: calc(64px * var(--uu)); } #ttl .fme svg { display: block; width: 100%; height: auto; }
 #ttl .akari { position: absolute; left: calc(var(--mx) - 34px * var(--uu)); bottom: calc(var(--mb)); width: calc(27px * var(--uu)); height: calc(34px * var(--uu)); background: url("bg/ttl-akari.webp?v=1") center / 100% 100% no-repeat; }
 #ttl .hono { position: absolute; left: calc(var(--mx) - 20px * var(--uu)); bottom: calc(var(--mb) + 15px * var(--uu)); width: calc(290px * var(--uu)); height: calc(250px * var(--uu)); margin: 0 0 calc(-125px * var(--uu)) calc(-145px * var(--uu)); border-radius: 50%; background: radial-gradient(circle, #ffe7a8cc 0, #ffcf7a80 22%, #ffb85a3d 46%, transparent 70%); will-change: opacity; animation: ttlAkari 5s ease-in-out infinite alternate; }
@@ -10339,8 +10402,9 @@ initTheme();
   const LOGO = k => '<img class="logo" src="bg/ttl-logo' + (k ? "-ki" : "") + '.webp?v=1" width="420" height="222" alt="うみのナゾずかん">';
   // 2026-11-02 タイトルに およがせる 生きもの（その 端末で さいごに 遊んだ 子が「タイトルで およがせる」に して いる とき）
   function ttlMine() { try { const p = players[cur]; if (!p || !p.umiTitle || !umiOpenOK(p)) return null; const L = umiSel(p).map(umiById).filter(Boolean); return L.length ? L : null; } catch (e) { return null; } }
-  function ttlSig() { const L = ttlMine(); return (L ? cur + ":" + L.map(s => s.id).join(",") : "-") + "|" + (ttlMe() ? [ttlMe().av, ttlMe().hat] : ""); }
+  function ttlSig() { const L = ttlMine(); return (L ? cur + ":" + L.map(s => s.id).join(",") : "-") + "|" + (ttlMe() ? [ttlMe().av, ttlMe().hat, ttlIn(ttlMe())] : ""); }
   const ttlMe = () => { try { return players[cur] || null; } catch (e) { return null; } };   // さいごに あそんだ 子の キャラが、海の そこに 立つ
+  const ttlIn = p => { try { return !!umiOpenOK(p); } catch (e) { return false; } };   // ふしぎな 海を もう 見つけたか（見つける まえは、海の 中に いない）
   function patB(soko) {   // soko：true=海の 底の 底、false=明るい 海
     const W = window.innerWidth, H = window.innerHeight, uu = Math.max(soko ? .55 : .6, Math.min(1.5, W / 383, H / 720)), SK = Math.max(96, H * .17), dana = Math.round(Math.max(155 * uu, Math.min(W * .38, 240 * uu))), SOKO = H - 118 * uu;   // SK=明るい 海の 水面、SOKO=底の すなの 上（歩く 生きものの 足もと）
     // 絵は 1回だけ 画像に して（重さ対策）、動かすのは 位置と ゆれだけ
@@ -10351,7 +10415,7 @@ initTheme();
     const SZ = { jinbee: 2.4, manta: 1.8, shachi: 1.9, purplejelly: .9, kuromaguro: 1.4, rouninaji: 1.1, aoumigame: 1.1 };
     const pick = a => a[Math.floor(Math.random() * a.length)];
     let band = "day", h = 12, o; try { h = curHour(); band = timeBand(h); } catch (e) {}
-    const me = ttlMe();
+    const who = ttlMe(), me = who && ttlIn(who) ? who : null, ue = who && !me ? who : null;   // me=あわに 入って 海の 中、ue=舟で 海の 上
     if (soko) {
       // 海：はるか 上の 光 → 深さの かさなり → いせき・がけ・すな。上の 光の 色だけ 時間で かわる
       o = '<div class="layer fk" data-band="' + band + '" style="--uu:' + uu.toFixed(3) + '"><i class="mado"></i><i class="hika"></i><i class="so so1"></i><i class="so so2"></i><i class="so so3"></i><i class="iseki"></i><i class="gake gl"></i><i class="gake gr"></i><i class="oka"></i><i class="kami"></i><i class="yami"></i></div>' +
@@ -10360,7 +10424,7 @@ initTheme();
       // 海：ふしぎな 海と おなじ 部品。空の 色も おなじ 時間で かわる
       const cel = (() => { const d = band === "day" || band === "mazume", t = d ? Math.min(1, Math.max(0, (h - 4) / 15)) : ((h + 6) % 24) / 12; return "left:" + (8 + Math.min(1, t) * 58).toFixed(1) + "%;top:" + ((.86 - Math.sin(Math.min(1, t) * Math.PI) * .42) * 100).toFixed(1) + "%"; })();
       o = '<div class="layer tumi t-umi" data-band="' + band + '" style="--uu:' + uu.toFixed(3) + ';--dana:' + dana + 'px"><div class="ubg"><div class="usky"><i class="ustars"></i><i class="uaur"></i><i class="ucel" style="' + cel + '"></i><i class="ukumo" style="left:30%;top:52%"></i><i class="ukumo b" style="left:62%;top:74%"></i><i class="ukumo b" style="left:10%;top:80%"></i></div>' +
-        '<div class="uwater"><i class="uhikari"></i><i class="ushinden"></i><i class="uhashira">' + (me ? '<span class="tav">' + avatarSVG(me.av, me.hat) + '</span>' : "") + '</i><i class="udana"></i></div><i class="uminamo"></i>' +
+        '<div class="uwater"><i class="uhikari"></i><i class="ushinden"></i><i class="uhashira">' + (me ? '<span class="tav">' + avatarSVG(me.av, me.hat) + '</span>' : "") + '</i><i class="udana"></i></div>' + (ue ? '<span class="tfune">' + avatarSVG(ue.av, ue.hat) + '<i></i></span>' : "") + '<i class="uminamo"></i>' +
         '<svg class="usuna" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 V22 Q50 6 110 16 T230 14 T330 18 T400 8 V60Z" fill="var(--us2)"/><path d="M0 60 V34 Q70 22 140 30 T280 28 T400 26 V60Z" fill="var(--us)"/></svg><i class="usoko l"></i><i class="usoko r"></i><i class="udark"></i><i class="ukami"></i></div></div><div class="layer">';
     }
     for (let k = 0; k < 14; k++) { const d = rnd(2.4, 5); o += '<i class="spk" style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(soko ? 30 : 24, 82).toFixed(1) + '%;--z:' + rnd(2, 4).toFixed(1) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"></i>'; }
