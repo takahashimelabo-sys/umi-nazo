@@ -137,9 +137,9 @@ body { margin: 0; background: var(--sea); color: var(--ink); font-family: var(--
   .tabbar { padding-inline: max(10px, calc(50% - var(--shelf) / 2)) !important; }
   header { grid-template-columns: minmax(0, 1fr) !important; }   /* 本棚が せまいので ロゴと パネルは たてに ならべる（スマホと 同じ） */
   header h1.logo, header .hright { max-width: 560px !important; }
-  /* 場面の 箱（つり・たからさがし・ふしぎな海）は 画面の 高さにも おさめる（形は そのまま。せまく なりすぎない よう 300px より 小さく しない） */
-  .stage.t-tsuri { --ar: 1.025; } .gscene { --ar: .75; } .usea { --ar: 1.333; }
-  .stage.t-tsuri, .gscene, .usea { width: min(100%, max(300px, calc((100dvh - 112px) * var(--ar)))); margin-inline: auto; box-sizing: border-box; }
+  /* 場面の 箱（つり・たからさがし）は 画面の 高さにも おさめる（形は そのまま。せまく なりすぎない よう 300px より 小さく しない） */
+  .stage.t-tsuri { --ar: 1.025; } .gscene { --ar: .75; }
+  .stage.t-tsuri, .gscene { width: min(100%, max(300px, calc((100dvh - 112px) * var(--ar)))); margin-inline: auto; box-sizing: border-box; }
 }
 header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px; }
 h1 { color: #4e8a3a; text-shadow: 0 3px 0 #fff; font-family: var(--display); font-weight: 900; font-size: clamp(28px, 7vw, 40px); margin: 0; line-height: 1.1; }
@@ -1286,20 +1286,6 @@ body[data-tab="takara"] .t-tsuri, body[data-tab="takara"] .t-zukan, body[data-ta
 #tktray .tc { position: relative; width: 72px; height: 72px; box-sizing: border-box; background: #fffaf0; border-radius: 10px; padding: 6px; cursor: pointer; }
 #tktray .tc b { position: absolute; right: 4px; bottom: 2px; font-size: 11px; color: var(--muted); }
 #tktray .emp { align-self: center; font-size: 12px; color: var(--muted); padding: 0 8px; }
-.umibox { display: grid; gap: 10px; }
-.usea { position: relative; width: 100%; aspect-ratio: 3 / 4.4; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 2px #ffffff33, 0 0 40px #7a6cff33;
-  --ud: 62%; background: linear-gradient(180deg, #2a2a6a 0%, #3f4c9a 9%, #6fc4e8 11%, #3a9fd0 calc(var(--ud) * .38), #1e6aa8 calc(var(--ud) * .66), #12407a calc(var(--ud) * .94), #0a1d48 calc(var(--ud) + 8%), #050a22 calc(var(--ud) + 24%), #02040f 100%); }
-@media (min-width: 700px) { .usea { aspect-ratio: 16 / 12; } }
-.usky { position: absolute; left: 0; right: 0; top: 0; height: 10.5%; background: radial-gradient(ellipse 60% 120% at 30% 120%, #ff9ad566, transparent 70%), radial-gradient(ellipse 50% 120% at 75% 110%, #9af0d055, transparent 70%); }
-.uaur { position: absolute; left: -10%; right: -10%; top: 0; height: 10.5%; background: linear-gradient(100deg, transparent 10%, #9af0d044 30%, #c8a8ff55 50%, #ff9ad533 70%, transparent 90%); }
-.usurf { position: absolute; left: 0; right: 0; top: 10.5%; height: 2px; background: #e8fbff99; box-shadow: 0 0 12px #bfefff; }
-.urays { position: absolute; left: 0; right: 0; top: 10.5%; height: 50%; background: repeating-linear-gradient(98deg, transparent 0 60px, #ffffff14 60px 100px, transparent 100px 180px); -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
-.uruin { position: absolute; bottom: calc(100% - var(--ud) + 2%); width: 7%; background: linear-gradient(180deg, #5e74c8, #2a3a7a); opacity: .35; border-radius: 6px 6px 0 0; }
-.uarch { position: absolute; bottom: calc(100% - var(--ud) + 2%); left: 60%; width: 26%; height: 16%; border: 10px solid #5e74c855; border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; opacity: .5; }
-.uledge { position: absolute; left: 0; width: 38%; top: calc(var(--ud) - 6%); height: 6%; background: linear-gradient(180deg, #e8d29a, #a88a5a); border-radius: 0 60% 30% 0; }
-.uledge i { position: absolute; bottom: 100%; width: 7px; border-radius: 7px 7px 0 0; }
-.ufloor { position: absolute; left: 0; right: 0; bottom: 0; height: 5%; background: linear-gradient(180deg, #1c2650, #0a0f26); border-top-left-radius: 40% 60%; border-top-right-radius: 60% 80%; }
-.uzl { position: absolute; left: 8px; font-size: 11px; font-weight: 800; color: #eef2ffcc; background: #0a0b2488; padding: 1px 8px; border-radius: 999px; letter-spacing: .08em; z-index: 400; }
 .ulayer { position: absolute; inset: 0; pointer-events: none; }
 .ucr { position: absolute; left: 0; top: 0; will-change: transform; }
 .ucr img { position: relative; display: block; width: 100%; height: auto; transition: transform .9s ease-in-out; }
@@ -1317,10 +1303,6 @@ body[data-tab="takara"] .t-tsuri, body[data-tab="takara"] .t-zukan, body[data-ta
 @media (prefers-reduced-motion: no-preference) { body:not(.lite) .ucr .uaura { animation: uAura 8s ease-in-out infinite; } }
 @keyframes uAura { 0%, 100% { opacity: .45; } 50% { opacity: .9; } }
 @keyframes uMote { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 85% { opacity: .6; } 100% { transform: translateY(-220px); opacity: 0; } }
-.ustory { margin: 0; font-size: 12.5px; line-height: 1.8; color: var(--muted); }
-.upick { display: grid; gap: 8px; }
-.uttl { display: block; width: 100%; margin: 6px 0 2px; padding: 8px 12px; border-radius: 999px; border: 2px solid #c9b48a; background: #fffaf0; color: #6a4e34; font-family: var(--display); font-weight: 900; font-size: 13px; cursor: pointer; }
-.uttl[aria-pressed="true"] { background: #fff1b8; border-color: #f0b830; color: #7a4a00; }
 .uph { font-family: var(--display); font-weight: 900; font-size: 15px; } .uph span { font-size: 12px; color: var(--muted); }
 .uspots { display: flex; flex-wrap: wrap; gap: 6px; }
 .uspots button { all: unset; cursor: pointer; padding: 4px 12px; border-radius: 999px; background: var(--panel2); font-weight: 800; font-size: 12.5px; box-shadow: inset 0 0 0 2px var(--line); }
@@ -1335,33 +1317,8 @@ body[data-tab="takara"] .t-tsuri, body[data-tab="takara"] .t-zukan, body[data-ta
 .ugrid button:disabled { opacity: .4; cursor: default; }
 .ugrid button:focus-visible, .uspots button:focus-visible { outline: 3px solid var(--win); }
 
-/* 2026-10-26 ふしぎな 海：遠くに 海底しんでん（のちの イベントの 布石）。遠いほど 小さく 青く かすむ */
-.utemple { position: absolute; left: 52%; width: 30%; bottom: calc(100% - var(--ud) + 12%); opacity: .3; }   /* 遠いほど 小さく、高く、うすく */
-.uridge { position: absolute; left: 26%; right: -4%; bottom: calc(100% - var(--ud) + 9%); height: 4.5%; background: linear-gradient(180deg, #4a6ac0, #2a4a9a00); opacity: .35; border-radius: 60% 50% 0 0 / 100% 100% 0 0; }
-.utemple svg { display: block; width: 100%; height: auto; }
-.utemple .utdoor { opacity: .35; }
-.upillar { position: absolute; bottom: calc(100% - var(--ud) - 2%); width: 7%; background: linear-gradient(90deg, #2a3a80, #4a5cb0 45%, #2a3a80); opacity: .75; border-radius: 4px 4px 0 0; }
-.upillar::before { content: ""; position: absolute; left: -18%; right: -18%; top: -6px; height: 8px; border-radius: 3px; background: #4a5cb0; }
-.upillar.broken { border-radius: 0; clip-path: polygon(0 18%, 30% 0, 55% 14%, 100% 4%, 100% 100%, 0 100%); }
-.upillar.broken::before { display: none; }
-@media (prefers-reduced-motion: no-preference) { body:not(.lite) .utemple .utdoor { animation: uDoor 8s ease-in-out infinite; } }
-@keyframes uDoor { 0%, 100% { opacity: .2; } 50% { opacity: .6; } }
 
-/* 2026-10-26 ふしぎな 海の 空：つりの 時間と おなじ。昼は 太陽と 光が さしこみ、夕方・朝は 赤く、夜は 月と 星 */
-.ucel { position: absolute; width: 22px; height: 22px; border-radius: 50%; z-index: 1; transform: translate(-50%, -50%); }
-.usea[data-band="day"] .ucel, .usea[data-band="mazume"] .ucel { background: radial-gradient(circle, #fff8d0 0 45%, #ffd84a 46% 60%, #ffd84a00 61%); box-shadow: 0 0 22px 8px #fff3a066; }
-.usea[data-band="mazume"] .ucel { background: radial-gradient(circle, #ffe0b0 0 45%, #ff9a4a 46% 60%, #ff9a4a00 61%); box-shadow: 0 0 22px 8px #ffa05a66; }
-.usea[data-band="night"] .ucel, .usea[data-band="twilight"] .ucel { width: 18px; height: 18px; background: radial-gradient(circle at 65% 40%, #ffffff00 0 42%, #fff6c8 43%); box-shadow: 0 0 14px 4px #fff6c855; }
-.ustars { position: absolute; left: 0; right: 0; top: 0; height: 10.5%; opacity: 0; background-image: radial-gradient(1px 1px at 12% 30%, #fff, transparent), radial-gradient(1px 1px at 28% 60%, #fff, transparent), radial-gradient(1.4px 1.4px at 44% 22%, #fff, transparent), radial-gradient(1px 1px at 63% 48%, #fff, transparent), radial-gradient(1.4px 1.4px at 78% 28%, #fff, transparent), radial-gradient(1px 1px at 90% 62%, #fff, transparent); }
-.usea[data-band="night"] .ustars { opacity: .9; } .usea[data-band="twilight"] .ustars { opacity: .45; }
-.usea[data-band="day"] .usky { background: linear-gradient(180deg, #7ac8f0, #c8ecff); }
-.usea[data-band="mazume"] .usky { background: linear-gradient(180deg, #e88a6a, #ffd0a0); }
-.usea[data-band="twilight"] .usky { background: linear-gradient(180deg, #3a2a7a, #8a6ab8); }
-.usea[data-band="night"] .usky { background: linear-gradient(180deg, #060a28, #1a2a5a); }
-.usea[data-band="day"] .uaur { opacity: .25; } .usea[data-band="mazume"] .uaur { opacity: .35; }
-.udark { position: absolute; left: 0; right: 0; top: 10.5%; bottom: 0; pointer-events: none; background: #020a24; opacity: 0; }
-.usea[data-band="night"] .udark { opacity: .38; } .usea[data-band="twilight"] .udark { opacity: .22; } .usea[data-band="mazume"] .udark { background: #ff8a3a; opacity: .08; }
-.usea[data-band="day"] .urays { opacity: 1; height: 62%; } .usea[data-band="mazume"] .urays { opacity: .55; } .usea[data-band="twilight"] .urays { opacity: .25; } .usea[data-band="night"] .urays { opacity: .1; }
+/* 2026-10-26 ふしぎな 海の 空：つりの 時間と おなじ。見た目は 2026-12-17 の「わくの ない ふしぎな 海」に まとめた */
 
 /* 2026-10-26 ヘッダーの 見なおし：ロゴの 下に 1まいの パネル。数字は 3つ ならび、えらぶ ものは 2つめの 列、せっていは 3つ 同じ はば */
 header { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: stretch; }
@@ -1488,6 +1445,45 @@ body[data-theme]::before { display: none; }
 @media (orientation: portrait) { .tabbar { padding-inline: 16px !important; } }
 @media (orientation: portrait) and (min-width: 960px) { .tabbar { padding-inline: calc(50% - 394px) !important; } }
 .stage.sea-arashi::after { background: repeating-linear-gradient(105deg, transparent 0 30px, #e8e0ff30 30px 31.5px, transparent 31.5px 62px); background-size: 200px 200px; }
+/* 2026-12-17 わくの ない ふしぎな 海：ひらいたら 画面 いっぱいが 海。下へ スクロールすると 海の そこの すなに つき、そこで 生きものを えらぶ。
+   絵は bg/umi-*.webp（クレヨン。tools/keshiki/ehon.js）。うごかない 1まいの 絵の 上を 生きものが およぐ。--sk=空の 高さ --ud=深い 海の はじまり --uu=絵の 大きさ（umiBuild が きめる） */
+body[data-tab="umi"] #keshiki { display: none; }
+body[data-tab="umi"] #topcap { height: env(safe-area-inset-top, 0px); background-color: var(--ut, #8fd0e8); }   /* 時計の まわりの 帯：ふしぎな 海では その 海の 空の 色（umiCap）。時計の ない 画面では 出さない */
+body[data-theme][data-tab="umi"] { background: #5d62a3; }
+body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; }
+.t-umi { --utab: calc(56px + max(22px, 10px + env(safe-area-inset-bottom, 0px)) + env(safe-area-inset-top, 0px)); --uh: max(300px, calc(100vh - var(--utab))); --sk: calc(var(--uh) * .16); --ud: calc(var(--uh) * .62); --uu: 1; --dana: 155px; --us: #5d62a3; --us2: #777bb8; position: relative; display: block; color: var(--ink); }
+@supports (height: 100svh) { .t-umi { --uh: max(300px, calc(100svh - var(--utab))); } }
+.ubg, .ubg > *, .usky > *, .uwater > * { position: absolute; display: block; } .ubg { inset: 0; overflow: hidden; pointer-events: none; }
+.usky { left: 0; right: 0; top: 0; height: var(--sk); overflow: hidden; background: linear-gradient(180deg, #8fd0e8, #e6f0e4); }
+.uwater { left: 0; right: 0; top: var(--sk); height: calc(var(--uh) - var(--sk)); overflow: hidden; background: linear-gradient(180deg, #93d6dc 0, #62bccf calc((var(--ud) - var(--sk)) * .28), #3f93bd calc((var(--ud) - var(--sk)) * .64), #33699f calc(var(--ud) - var(--sk)), #2c4784 calc((var(--ud) - var(--sk)) + (var(--uh) - var(--ud)) * .4), #2f3a78 100%); }
+.uminamo { left: 0; right: 0; top: calc(var(--sk) - 8px); height: 20px; background: url("bg/umi-minamo.webp?v=1") center / 1143px 20px repeat-x; }
+.uhikari { left: 0; right: 0; top: 0; height: calc(var(--ud) - var(--sk)); background: url("bg/umi-hikari.webp?v=1") center top / 100% 100% no-repeat; opacity: .26; }
+.ushinden { right: 25%; top: calc(var(--ud) - var(--sk) - 106px * var(--uu)); width: calc(168px * var(--uu)); height: calc(116px * var(--uu)); background: url("bg/umi-shinden.webp?v=1") center / 100% 100% no-repeat; opacity: .5; }
+.uhashira { right: calc(-14px * var(--uu)); top: calc(var(--ud) - var(--sk) - 100px * var(--uu)); width: calc(137px * var(--uu)); height: calc(150px * var(--uu)); background: url("bg/umi-hashira.webp?v=1") center / 100% 100% no-repeat; }
+#uav { position: absolute; left: 3%; bottom: 23%; width: 34%; } #uav svg { display: block; width: 100%; height: auto; }
+.udana { left: 0; top: calc(var(--ud) - var(--sk) - var(--uh) * .06 - var(--dana) * .267); width: var(--dana); height: calc(var(--dana) * .625); background: url("bg/umi-dana.webp?v=1") center / 100% 100% no-repeat; }
+.usuna { left: 0; width: 100%; top: calc(var(--uh) - 60px); height: 61px; } .ubed { left: 0; right: 0; top: var(--uh); bottom: 0; background: var(--us); }
+.usoko { top: calc(var(--uh) - 44px - 74px * var(--uu)); width: calc(180px * var(--uu)); height: calc(79px * var(--uu)); background: center / 100% 100% no-repeat; } .usoko.l { left: 0; background-image: url("bg/umi-soko-l.webp?v=1"); } .usoko.r { right: 0; background-image: url("bg/umi-soko-r.webp?v=1"); }
+.ukami { inset: 0; background: url("bg/kami.webp?v=1") 0 0 / 256px 256px; } .udark { left: 0; right: 0; top: var(--sk); bottom: 0; background: #0a1238; opacity: 0; }
+.ucel { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: url("bg/hi.webp?v=1") center / contain no-repeat; } .ukumo { width: 63px; height: 20px; margin-left: -31px; background: url("bg/kumo-a.webp?v=1") center / 100% 100% no-repeat; opacity: .85; } .ukumo.b { width: 47px; height: 16px; background-image: url("bg/kumo-b.webp?v=1"); }
+.ustars { inset: 0; opacity: 0; background: radial-gradient(circle, #fff4d0 1.2px, transparent 1.7px) 8px 10px / 67px 43px, radial-gradient(circle, #fff4d0 .8px, transparent 1.3px) 31px 27px / 89px 59px; }
+.uaur { left: -10%; right: -10%; top: 0; bottom: 0; opacity: 0; background: linear-gradient(100deg, transparent 10%, #9af0d044 30%, #c8a8ff55 50%, #ff9ad533 70%, transparent 90%); }
+.t-umi[data-band="mazume"] .usky { background: linear-gradient(180deg, #ef9f7e, #ffe0b0); } .t-umi[data-band="twilight"] .usky { background: linear-gradient(180deg, #4a3d8c, #b48fc4); } .t-umi[data-band="night"] .usky { background: linear-gradient(180deg, #141c4c, #35488a); }
+.t-umi[data-band="mazume"] .ucel { background-image: url("bg/hi-w.webp?v=1"); } .t-umi:is([data-band="night"], [data-band="twilight"]) .ucel { width: 36px; height: 36px; margin: -18px 0 0 -18px; background-image: url("bg/tsuki.webp?v=1"); }
+.t-umi[data-band="night"] :is(.ustars, .uaur) { opacity: .9; } .t-umi[data-band="twilight"] :is(.ustars, .uaur) { opacity: .5; } .t-umi:is([data-band="night"], [data-band="twilight"]) .ukumo { display: none; } .t-umi[data-band="mazume"] .ukumo { opacity: .6; }
+.t-umi[data-band="mazume"] .udark { background: #ff8a3a; opacity: .1; } .t-umi[data-band="twilight"] .udark { opacity: .22; } .t-umi[data-band="night"] .udark { opacity: .36; } .t-umi[data-band="night"] .ukami { opacity: .4; } .t-umi[data-band="twilight"] .ukami { opacity: .6; }
+.t-umi[data-band="mazume"] .uhikari { opacity: .2; } .t-umi[data-band="twilight"] .uhikari { opacity: .1; } .t-umi[data-band="night"] .uhikari { opacity: .05; }
+.usea { position: relative; height: var(--uh); overflow: hidden; }
+#umititle { position: absolute; left: 16px; right: 16px; top: 10px; margin: 0; font-family: var(--display); font-size: 17px; font-weight: 900; line-height: 1.4; color: #4a4a6e; text-shadow: 0 0 5px #fffb, 0 0 2px #fffc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 0; z-index: 2; }
+.t-umi:is([data-band="night"], [data-band="twilight"]) #umititle { color: #fff4d8; text-shadow: 0 1px 4px #0a1238; }
+.uzl { position: absolute; left: 16px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #fffc; text-shadow: 0 1px 3px #17406a99; }
+.udown, .uback { font: inherit; font-family: var(--display); font-size: 14px; font-weight: 900; white-space: nowrap; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: #fffaf0f2; color: #5a3e26; cursor: pointer; } .udown { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 500; } .uback { position: sticky; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 5; justify-self: center; box-shadow: 0 2px 8px #1a204a55; }
+.udown b, .uback b { font-size: 10px; margin-inline: 4px; color: #e07a4a; } .udown:active { transform: translateX(-50%) translateY(2px); } :is(.udown, .uback):focus-visible { outline: 3px solid var(--win); }
+@media (max-height: 499px) { .usoko, .uzl { display: none; } #umititle { top: 4px; } }
+.upick { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 760px; margin: 0 auto; padding: 16px 16px 112px; }
+.ucard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 12px; border-radius: 20px; background: #fffaf0f7; } .ustory { font-size: 12.5px; line-height: 1.8; color: #6f5f48; }
+.uttl { display: block; width: 100%; padding: 8px 12px; border-radius: 14px; border: 2px solid #ecdcb8; background: #fff; color: #6a4e34; font-family: var(--display); font-weight: 900; font-size: 13px; cursor: pointer; } .uttl[aria-pressed="true"] { background: #fff3c4; border-color: #f0c040; color: #7a4a00; }
+.t-umi .ugrid button { background: #fff; box-shadow: inset 0 0 0 2px #ecdcb8; border-radius: 14px; } .t-umi .ugrid button[aria-pressed="true"] { background: #fff3c4; box-shadow: inset 0 0 0 2px #f0c040; }
 </style>
 
 <div class="modal" id="modal" hidden>
@@ -1599,36 +1595,30 @@ body[data-theme]::before { display: none; }
     <p>ブラウザの データを 消すと、きろくも 消えます。べつの 端末（たんまつ）へ うつす ときや、まんいちに そなえる ときは、プレイヤー画面の「きろくの ひきつぎ」を つかってください。文字の 表示に Google Fonts を つかっています。</p>
     <p><b>この ゲームの つくりかた</b><br>生きものの 説明・なかま分け・絵・BGM・効果音は、生成AIの 力を かりて この ゲームの ために 作りました。説明の 一部は ずかんや 資料で たしかめましたが、ぜんぶでは ありません。まちがいが ふくまれる ことが あります。くわしく 知りたい ときは、ずかんや 水族館で たしかめてね。まちがいに 気づいたら おしえてください。</p><p>生きものを とる きまりは、場所や 時代で かわります。本物の 海や 川では、その 土地の きまりを たしかめてください。ゲームの 中で「リリース」と 出る 生きものは、2026年10月21日の 時点で 本物を つかまえては いけないと 確かめられた ものです。</p><p>カードの「〇〇の なかま」は、大きな グループ だけを しめしています。でんせつの いきものは、むかしばなしや 言いつたえに 出てくる、ほんとうには いないと されている 生きものです。</p>
   </footer>
-  <div class="col t-umi">
-    <div class="box umibox">
+  <div class="col t-umi" id="ucol">
+    <div class="ubg" aria-hidden="true">
+      <div class="usky"><i class="ustars"></i><i class="uaur"></i><i class="ucel" id="ucel"></i><i class="ukumo" style="left:58%;top:34%"></i><i class="ukumo b" style="left:84%;top:62%"></i><i class="ukumo b" style="left:22%;top:66%"></i></div>
+      <div class="uwater"><i class="uhikari"></i><i class="ushinden"></i><i class="uhashira"><span id="uav"></span></i><i class="udana"></i></div>
+      <i class="uminamo"></i>
+      <svg class="usuna" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 V22 Q50 6 110 16 T230 14 T330 18 T400 8 V60Z" fill="var(--us2)"/><path d="M0 60 V34 Q70 22 140 30 T280 28 T400 26 V60Z" fill="var(--us)"/></svg>
+      <i class="usoko l"></i><i class="usoko r"></i><i class="ubed"></i><i class="udark"></i><i class="ukami"></i>
+    </div>
+    <div class="usea" id="usea" role="group" aria-label="水面・明るい 海・深い 海に 生きものが 泳ぐ ふしぎな 海">
       <h2 id="umititle">ふしぎな 海</h2>
-      <div class="usea" id="usea" role="img" aria-label="水面・明るい 海・深い 海に 生きものが 泳ぐ ふしぎな 海">
-        <div class="usky"></div><div class="ustars"></div><div class="uaur"></div><div class="ucel" id="ucel"></div><div class="urays"></div><div class="udark"></div><div class="usurf"></div>
-        <div class="uridge" aria-hidden="true"></div><div class="utemple" aria-hidden="true"><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">
-          <path d="M20 260 V246 H380 V260Z M34 246 V234 H366 V246Z M48 234 V222 H352 V234Z" fill="#a8bff5"/>
-          <path d="M170 222 V128 H230 V222Z" fill="#1c2a6a" opacity=".7"/>
-          <g fill="#a8bff5"><rect x="62" y="104" width="20" height="118"/><rect x="98" y="104" width="20" height="118"/><path d="M134 222 V150 L140 142 L146 152 L154 140 V222Z"/><rect x="246" y="104" width="20" height="118"/><path d="M282 222 V176 L290 168 L296 178 L302 170 V222Z"/><rect x="318" y="104" width="20" height="118"/></g>
-          <path d="M52 104 V84 H160 L168 92 L176 84 H300 L306 94 L312 84 H348 V104 H312 L306 98 L300 104 H176 L168 98 L160 104Z" fill="#a8bff5"/>
-          <path d="M44 84 L150 48 L164 58 L176 44 L200 36 L246 52 L262 46 L356 84Z" fill="#a8bff5"/>
-          <path d="M150 48 L164 58 L176 44" stroke="#3a4f9a" stroke-width="3" fill="none"/>
-          <g fill="#a8bff5"><rect x="120" y="236" width="30" height="12" rx="3" transform="rotate(-10 135 242)"/><rect x="268" y="238" width="26" height="10" rx="3"/><rect x="150" y="226" width="14" height="10" rx="2"/></g>
-          <g stroke="#6aa8a0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"><path d="M66 246 q-6 -16 2 -30"/><path d="M340 246 q6 -18 -2 -32"/><path d="M214 222 q4 -14 -2 -24"/></g>
-        </svg></div>
-        <div class="upillar" style="right:4%;height:20%"></div><div class="upillar broken" style="right:15%;height:12%"></div>
-        <div class="uledge"><i style="left:20%;height:22px;background:#ff8ab0"></i><i style="left:34%;height:15px;background:#ffd36a"></i><i style="left:52%;height:26px;background:#c8a8ff"></i><i style="left:70%;height:14px;background:#7ae0c0"></i></div>
-        <div class="ufloor"></div>
-        <div class="ulayer" id="ulayer"></div>
-        <div id="umotes"></div>
-        <span class="uzl" style="top:calc(10.5% + 6px)">水面</span><span class="uzl" style="top:calc(10.5% + 34px)">明るい 海</span><span class="uzl" style="top:calc(var(--ud) + 6px)">深い 海</span>
-      </div>
-      <p class="ustory">ここは、ゆめのような 場所に ある ふしぎな 海。カードで 出会った 生きものたちが、会いに 来てくれる。本物の 海では いっしょに くらせない 深い 海の 生きものも、ここでは すむことが できる。（ゲームの お話）</p>
-      <div class="upick">
-        <div class="uph">海に よんで いる 生きもの <span id="ucnt"></span></div><button id="uttl" class="uttl" type="button" aria-pressed="false"></button>
+      <span class="uzl" style="top:calc(var(--sk) + 12px)">明るい 海</span><span class="uzl" style="top:calc(var(--ud) + 10px)">深い 海</span>
+      <div class="ulayer" id="ulayer"></div>
+      <div id="umotes"></div>
+      <button type="button" class="udown" id="udown">生きものを えらぶ <b aria-hidden="true">▼</b></button>
+    </div>
+    <div class="upick" id="upick">
+      <button type="button" class="uback" id="uback"><b aria-hidden="true">▲</b>海を 見る</button>
+      <section class="ucard"><div class="uph">海に よんで いる 生きもの <span id="ucnt"></span></div>
         <div class="ugrid usel" id="usel"></div>
-        <div class="uph">つった 生きものから えらぶ</div>
+        <button id="uttl" class="uttl" type="button" aria-pressed="false"></button></section>
+      <section class="ucard"><div class="uph">つった 生きものから えらぶ</div>
         <div class="tabs" id="uspots"></div>
-        <div class="ugrid" id="ugrid"></div>
-      </div>
+        <div class="ugrid" id="ugrid"></div></section>
+      <p class="ucard ustory">ここは、ゆめのような 場所に ある ふしぎな 海。カードで 出会った 生きものたちが、会いに 来てくれる。本物の 海では いっしょに くらせない 深い 海の 生きものも、ここでは すむことが できる。（ゲームの お話）</p>
     </div>
   </div>
   <div class="col t-takara">
@@ -9147,12 +9137,12 @@ function kesDraw() {
   $("kov").setAttribute("fill", ov ? ov[0] : "#000"); $("kov").style.opacity = ov ? ov[1] : 0;
   const bg = document.querySelector("#scene .bedg"); if (bg) bg.style.opacity = 1 - DARK_OP[lv] * .7;
   let b = hexMix(sn[1], tn.slice(0, 7), DARK_OP[lv]); if (ov) b = hexMix(b, ov[0], ov[1]); document.body.style.setProperty("--kb", b);
-  let kt = hexMix(sky[0], tn.slice(0, 7), DARK_OP[lv] * .45); if (ov) kt = hexMix(kt, ov[0], ov[1]); document.body.style.setProperty("--kt", kt); { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = kt; }   // 公開版：時計の まわりの 帯も 空の 色に
+  let kt = hexMix(sky[0], tn.slice(0, 7), DARK_OP[lv] * .45); if (ov) kt = hexMix(kt, ov[0], ov[1]); document.body.style.setProperty("--kt", kt); { const m = document.querySelector('meta[name="theme-color"]'); if (m && document.body.dataset.tab !== "umi") m.content = kt; }   // 公開版：時計の まわりの 帯も 空の 色に
   $("keshiki").classList.toggle("yoru", night); kesC = { sky, sea }; kesLay(); }
 addEventListener("resize", kesLay);
 if (window.ResizeObserver) new ResizeObserver(kesLay).observe(document.querySelector(".wrap"));
 { let a0 = false; new MutationObserver(() => { const a = $("stage").classList.contains("sea-arashi"); if (a !== a0) { a0 = a; kesDraw(); } }).observe($("stage"), { attributes: true, attributeFilter: ["class"] }); }
-setTimeout(() => Object.keys(EHON).forEach(n => { new Image().src = "bg/" + n + ".webp?v=1"; }), 5000);   // ほかの 場所の 絵も 先に よんで おく
+setTimeout(() => Object.keys(EHON).concat(cur && umiOpenOK(players[cur]) ? ["umi-shinden", "umi-hashira", "umi-dana", "umi-soko-l", "umi-soko-r", "umi-hikari", "umi-minamo"] : []).forEach(n => { new Image().src = "bg/" + n + ".webp?v=1"; }), 5000);   // ほかの 場所の 絵も 先に よんで おく
 function initTheme() {
   let t = "auto"; try { t = localStorage.getItem("umiNazoKeshiki") || "auto"; } catch (e) {}   // まえの「umiNazoTheme」は 意味が ちがうので つかわない
   document.querySelectorAll("#themes button").forEach(b => b.onclick = () => applyTheme(b.dataset.t));
@@ -9324,7 +9314,7 @@ document.addEventListener("keydown", e => { if (!zOpen && !kOpenId && !sjOpen) r
 /* 2026-10-26 ふしぎな 海：ずかんが 100しゅに なると ひらく。つった 生きものから 12しゅ えらんで よべる。
    絵は 1回だけ 画像に して、動きは 位置・大きさ・向きだけ（かるい 加工の きまり） */
 const UMI_NEED = 100, UMI_K = 2.3, UMI_SCHOOL = ["maiwashi", "katakuchi", "maaji"];
-const umiImg = {};
+const umiImg = {}; let umiOff = false; addEventListener("scroll", () => { umiOff = document.body.dataset.tab === "umi" && umiH > 0 && window.scrollY > umiH; }, { passive: true });   // 海が 画面の 外に あるか（毎コマ しらべると 重いので、スクロールした ときだけ）
 let umiA = [], umiW = 0, umiH = 0, umiRun = false, umiLast = 0, umiNext = 3, umiPass = new Set(), umiLastP = null, umiFilter = "", umiDirty = true;
 const umiGot = p => SHARKS.filter(s => (p && p.book || {})[s.id]);
 const umiKings = p => Object.keys((p && p.kings) || {}).map(id => kingById(id)).filter(Boolean);
@@ -9354,13 +9344,14 @@ const umiSrc = s => umiImg[s.id] || (umiImg[s.id] = "data:image/svg+xml;charset=
 const umiZone = s => { umiSrc(s); if (umiSurf[s.id]) return "surf"; const b = s.king ? (byId(s.base) || s) : s; return ["float", "coin"].includes((b.a || {}).special) ? "surf" : (b.spot === "deep" || b.type === "deep") ? "deep" : "mid"; };
 const umiMode = s0 => { umiSrc(s0); if (umiSurf[s0.id]) return "float"; const s = s0.king ? (byId(s0.base) || s0) : s0; return umiMode0(s); };
 const umiMode0 = s => ["float", "coin"].includes((s.a || {}).special) ? "float" : s.kind === "jelly" ? "jelly" : ["crust", "uninamako", "kabuto", "worm", "polyp", "amph", "sponge"].includes(s.type) ? "walk" : s.type === "mollusc" ? "drift" : s.type === "turtle" ? "turtle" : UMI_SCHOOL.includes(s.id) ? "school" : "swim";
-let UMI_Z = { surf: [.085, .13], mid: [.17, .55], deep: [.68, .9] }, umiUD = .62;
+const UMI_SK = .16;   // 空の 高さ（CSS の --sk と おなじ）
+let UMI_Z = { surf: [.14, .18], mid: [.23, .55], deep: [.68, .9] }, umiUD = .62, umiS = 0, umiLw = 155;   // umiS＝生きものの 大きさの もと（画面が 大きくても 大きく なりすぎない） umiLw＝左の たなの はば
 function umiBands(list) {   // えらんだ 生きものの 数で、明るい 海と 深い 海の はばを わける（深い 海だけでも ごちゃつかない）
   const n = { mid: 0, deep: 0 }; list.forEach(s => { const z = umiZone(s); if (z !== "surf") n[z]++; });
   const share = Math.min(.78, Math.max(.22, (n.deep + .5) / (n.mid + n.deep + 1)));
-  umiUD = .14 + (1 - share) * .79;
-  UMI_Z = { surf: [.085, .13], mid: [.17, Math.max(.2, umiUD - .06)], deep: [Math.min(.86, umiUD + .05), .9] };
-  $("usea").style.setProperty("--ud", (umiUD * 100).toFixed(1) + "%");
+  umiUD = UMI_SK + .035 + (1 - share) * (.93 - UMI_SK - .035);
+  UMI_Z = { surf: [UMI_SK - .02, UMI_SK + .02], mid: [UMI_SK + .07, Math.max(UMI_SK + .1, umiUD - .06)], deep: [Math.min(.82, umiUD + .05), .86] };
+  $("ucol").style.setProperty("--ud", (umiUD * umiH).toFixed(1) + "px");
 }
 function umiSel(p) {
   const got = umiPickable(p), have = new Set(got.map(s => s.id));
@@ -9403,13 +9394,16 @@ function umiTabBtn() {
 function umiBuild() {
   const p = players[cur], L = $("ulayer"); if (!p || !L) return;
   const r = $("usea").getBoundingClientRect(); umiW = r.width; umiH = r.height; if (!umiW) return;
+  umiS = Math.min(umiW, umiH * .8, 560); const uu = Math.max(.6, Math.min(1.5, umiW / 383, umiH / 720)); umiLw = Math.round(Math.max(155 * uu, Math.min(umiW * .38, 240 * uu)));
+  $("ucol").style.setProperty("--uu", uu.toFixed(3)); $("ucol").style.setProperty("--dana", umiLw + "px");
   L.innerHTML = ""; umiA = []; umiPass = new Set(); umiLastP = null;
   const list = umiSel(p).map(umiById).filter(Boolean); umiBands(list);
   const raw = c => 1.5 * Math.min(.36, .06 + Math.sqrt(c.cm) / 120), mx = Math.max(.01, ...list.map(raw));
-  let f = Math.min(2.2, Math.max(1, .48 / mx));                       // みんな 小さい ときは 大きく
-  const area = list.reduce((t, c) => t + Math.pow(raw(c) * f * umiW, 2) * .45 * (umiMode(c) === "school" ? 2.5 : 1), 0);
+  const few = Math.max(0, 8 - list.length) / 7;   // 少ない ときは 大きめに（広い 海が さびしく 見えない）
+  let f = Math.min(2.2 + few, Math.max(1, (.48 + few * .1) / mx));                       // みんな 小さい ときは 大きく
+  const area = list.reduce((t, c) => t + Math.pow(raw(c) * f * umiS, 2) * .45 * (umiMode(c) === "school" ? 2.5 : 1), 0);
   if (area > umiW * umiH * .32) f *= Math.sqrt(umiW * umiH * .32 / area);   // こみあう ときは 少し 小さく
-  const base = c => Math.max(Math.max(70, umiW * .16), raw(c) * f * umiW);
+  const base = c => Math.max(Math.max(70, umiS * (.16 + few * .12)), raw(c) * f * umiS);
   list.forEach((s, i) => {
     const mode = umiMode(s), zone = umiZone(s), n = mode === "school" ? 10 : 1;
     let lead = null;
@@ -9432,11 +9426,12 @@ function umiBuild() {
 function umiStartPass(t) {
   const can = umiA.filter(a => !a.lead && !a.flat && a.mode !== "school" && !umiPass.has(a) && a !== umiLastP); if (!can.length) return;
   const a = can[Math.floor(Math.random() * can.length)]; umiPass.add(a); umiLastP = a;
-  a.dir = Math.random() < .5 ? 1 : -1; a.x = a.dir > 0 ? -a.w : umiW + a.w; a.passEnd = t + 18; a.zt = a.w < umiW * .18 ? 3.1 : 2.6;
+  a.dir = Math.random() < .5 ? 1 : -1; a.x = a.dir > 0 ? -a.w : umiW + a.w; a.passEnd = t + 18; a.zt = a.w < umiS * .18 ? 3.1 : 2.6;
 }
 function umiStep(now) {
   if (!umiRun) return;
   if (document.body.dataset.tab !== "umi" || document.hidden || document.body.classList.contains("mopen")) { umiRun = false; return; }
+  if (umiOff) { umiLast = now; requestAnimationFrame(umiStep); return; }   // 下で えらんで いる あいだ（海が 見えない とき）は うごかさない
   const dt = Math.min(.05, (now - umiLast) / 1000); umiLast = now; const t = now / 1000, W = umiW, H = umiH;
   if (t > umiNext && umiPass.size < 2) { umiStartPass(t); umiNext = t + 5; }
   for (const a of umiA) {
@@ -9446,15 +9441,15 @@ function umiStep(now) {
     const k = a.flat ? 1 : .45 + .55 * a.z, half = a.w * k / 2, v = a.sp * k;
     if (a.lead) { const L = a.lead; a.x += (L.x - a.ox * L.dir - a.x) * 1.6 * dt; a.y += (L.y + a.oy - a.y) * 1.6 * dt; a.dir = L.dir; a.z = L.z; }
     else if (a.mode === "float") { a.x += a.dir * v * dt; if (!isP && (a.x < half || a.x > W - half)) a.dir = a.x < half ? 1 : -1; const fz = Math.min(1, Math.max(0, (a.z - .35) / 2.75));   // 2026-10-26 近づくほど 画面の 下へ（水面より 上の 30%くらいまで）。遠近で「水の 上」に 見える
-      a.y = H * (.105 + .195 * fz) - (umiSurf[a.s.id] ? (umiSurf[a.s.id] / 150 - .5) * a.w * k / 2 : 0) + Math.sin(t * .8 + a.ph) * 3; }
-    else if (a.mode === "walk") { const deep = a.zone === "deep", xmax = deep ? W - half : W * .38 - half;
+      a.y = H * (UMI_SK + .16 * fz) - (umiSurf[a.s.id] ? (umiSurf[a.s.id] / 150 - .5) * a.w * k / 2 : 0) + Math.sin(t * .8 + a.ph) * 3; }
+    else if (a.mode === "walk") { const deep = a.zone === "deep", xmax = deep ? W - half : umiLw * .9 - half;
       if (a.pause > 0) a.pause -= dt; else { a.x += a.dir * v * dt; if (Math.random() < .004) a.pause = 1 + Math.random() * 2; }
       if (a.x < half) { a.x = half; a.dir = 1; } if (a.x > xmax) { a.x = Math.max(half, xmax); a.dir = -1; }
-      a.y = deep ? H * .955 - a.w * .2 : H * (umiUD - .06) - a.w * .18; }
+      a.y = deep ? H - 30 - a.w * .2 : H * (umiUD - .06) - a.w * .18; }
     else if (isP) { a.x += a.dir * v * dt; a.y += (H * (z0 + z1) / 2 - a.y) * .3 * dt; }
     else if (a.mode === "jelly" || a.mode === "drift") { a.x += a.dir * v * dt; if (a.x < half || a.x > W - half) a.dir = a.x < half ? 1 : -1; a.y = H * (z0 + (z1 - z0) * (.5 + .4 * Math.sin(t * .25 + a.ph))); }
     else { a.x += a.dir * v * dt; if (a.x < 0 && a.dir < 0 || a.x > W && a.dir > 0) a.dir *= -1;
-      let by = H * (z0 + (z1 - z0) * a.base); if (a.mode === "turtle" && (t * .05 + a.ph) % 1 < .15) by = H * .12;
+      let by = H * (z0 + (z1 - z0) * a.base); if (a.mode === "turtle" && (t * .05 + a.ph) % 1 < .15) by = H * (UMI_SK + .015);
       a.y += (by + Math.sin(t * .5 + a.ph) * H * .03 - a.y) * .6 * dt; }
     a.el.classList.toggle("flip", a.dir < 0);
     const sq = a.mode === "jelly" ? 1 + Math.sin(t * 1.4 + a.ph) * .05 : 1, kk = k / UMI_K;
@@ -9516,14 +9511,16 @@ const umiSongId = () => "hikari";   // 2026-10-27 ふしぎな 海は「ひか�
 function umiSongUI() { document.querySelectorAll(".usong [data-us]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.us === umiSongId()); b.onclick = () => { try { localStorage.setItem("umiNazoUmiSong", b.dataset.us); } catch (e) {} umiSongUI(); if (typeof BGM !== "undefined") BGM.update(); }; }); }
 function umiOpen() {
   const p = players[cur]; if (!p) return;
-  { const h = curHour(), band = timeBand(h), sea = $("usea"); sea.dataset.band = band;   // 空：つりの 時間と おなじ
+  { const h = curHour(), band = timeBand(h); $("ucol").dataset.band = band; umiCap();   // 空：つりの 時間と おなじ
     const day = band === "day" || band === "mazume", t = day ? Math.min(1, Math.max(0, (h - 4) / 15)) : ((h + 6) % 24) / 12, c = $("ucel");
-    c.style.left = (8 + t * 84).toFixed(1) + "%"; c.style.top = (8.5 - Math.sin(Math.min(1, t) * Math.PI) * 5.5).toFixed(1) + "%"; }
-  $("umititle").innerHTML = '<span class="sr">' + escB(p.name + " の ふしぎな 海") + '</span>' + umiBanner(p);
+    c.style.left = (8 + t * 84).toFixed(1) + "%"; c.style.top = (84 - Math.sin(Math.min(1, t) * Math.PI) * 46).toFixed(1) + "%"; }
+  $("umititle").textContent = p.name + " の ふしぎな 海"; $("uav").innerHTML = avatarSVG(p.av, p.hat);   // じぶんの キャラは しんでんの はしらの そばに
+  $("uback").onclick = () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  $("udown").onclick = () => window.scrollTo({ top: $("upick").getBoundingClientRect().top + scrollY - 8 - (parseFloat(getComputedStyle(document.documentElement).paddingTop) || 0), behavior: reduce ? "auto" : "smooth" });
   const m = $("umotes"); if (m && !m.childElementCount) for (let i = 0; i < 12; i++) m.insertAdjacentHTML("beforeend", '<i class="umote" style="left:' + (4 + (i * 37) % 92) + '%;top:' + (40 + (i * 17) % 55) + '%;animation-delay:' + (-i * 1.7) + 's;animation-duration:' + (12 + (i % 5) * 2) + 's"></i>');
   umiPick(); umiSongUI(); requestAnimationFrame(() => { umiBuild(); umiGo(); });
 }
-addEventListener("resize", () => { if (document.body.dataset.tab === "umi") umiBuild(); });
+addEventListener("resize", () => { if (document.body.dataset.tab !== "umi") return; const r = $("usea").getBoundingClientRect(); if (Math.abs(r.width - umiW) > 1 || Math.abs(r.height - umiH) > 1) umiBuild(); });   // 海の 大きさが 変わった ときだけ（スクロールで 画面の 高さが 少し 変わっても 作りなおさない）
 document.addEventListener("visibilitychange", () => { if (!document.hidden && document.body.dataset.tab === "umi") umiGo(); });
 
 /* ---------- 2026-11-04 つり画面の 上：プレイヤーの ステータス ---------- */
@@ -10166,6 +10163,10 @@ $("tkcvb").onclick = e => { e.stopPropagation(); const p = tkMe(); if (!p) retur
 /* 画面の きりかえタブ：タブごとに スクロール位置を おぼえる。つっている 最中は つり画面に いる */
 const tabY = {};
 const fighting = () => S.st === "hook" || S.st === "reel";
+// 公開版：時計の まわりの 帯の 色。ふしぎな 海では その 海の 空の 色、ほかでは つり画面の 空の 色（--kt）
+function umiCap() { const b = document.body, u = b.dataset.tab === "umi", c = u ? { mazume: "#ef9f7e", twilight: "#4a3d8c", night: "#141c4c" }[timeBand(curHour())] || "#8fd0e8" : b.style.getPropertyValue("--kt").trim();
+  if (u) b.style.setProperty("--ut", c); const m = document.querySelector('meta[name="theme-color"]'); if (m && c) m.content = c; }
+new MutationObserver(umiCap).observe(document.body, { attributes: true, attributeFilter: ["data-tab"] });
 function setTab(t) {
   const cur = document.body.dataset.tab;
   if (t !== "tsuri" && fighting()) return;
