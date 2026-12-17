@@ -103,6 +103,7 @@ html,body{touch-action:manipulation}
 </head>
 <body>
 <div id="topcap" aria-hidden="true"></div>
+<link rel="preload" as="image" href="bg/ttl-logo.webp?v=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
 /* Layout: fishing stage on top (scene + one big action button), spot tabs above it, card zukan below. Wide: stage left, zukan right. Single deliberate sea-at-dusk theme. */
@@ -10274,12 +10275,15 @@ initTheme();
 <style>
 /* 2026-10-29 タイトル画面（大水槽）。動かすのは transform と opacity だけ */
 #ttl { position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif; }
-#ttl.pb { background: linear-gradient(180deg, #6fd0f0 0%, #2a8ac8 26%, #145a9e 58%, #0a2a5a 100%); }
+#ttl { background: #33699f; }
 #ttl .layer { position: absolute; inset: 0; pointer-events: none; }
-#ttl .rays { position: absolute; left: 50%; top: -10%; width: 160%; height: 90%; transform-origin: 50% 0; translate: -50% 0; opacity: .5; animation: ttlSway 12s ease-in-out infinite alternate; }
-@keyframes ttlSway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-#ttl .bub { position: absolute; bottom: -20px; width: var(--z); height: var(--z); border-radius: 50%; border: 1.5px solid #ffffffaa; background: #ffffff22; will-change: transform; animation: ttlBub var(--d) linear infinite; animation-delay: var(--dl); }
-@keyframes ttlBub { from { transform: translate(0, 0); } 50% { transform: translate(8px, -55vh); } to { transform: translate(-6px, -112vh); } }
+/* 2026-12-17 絵本の 表紙：海は「ふしぎな 海」と おなじ 部品（.ubg・.usky・.uwater…）と おなじ 空の 時間。ロゴは クレヨンの 切り絵 1まい（bg/ttl-logo.webp。tools/keshiki/ehon.js の ttlLogo） */
+#ttl .tumi { display: block !important; position: absolute; inset: 0; --uh: 100vh; --sk: max(96px, 17vh); --ud: 72vh; pointer-events: none; }
+@supports (height: 100svh) { #ttl .tumi { --uh: 100svh; --sk: max(96px, 17svh); --ud: 72svh; } }
+#ttl .tav { position: absolute; left: 3%; bottom: 23%; width: 34%; } #ttl .tav svg { display: block; width: 100%; height: auto; }
+#ttl .tumi .ushinden { opacity: .62; }
+#ttl .bub { position: absolute; bottom: -20px; width: var(--z); height: var(--z); border-radius: 50%; border: 2px solid #fffaf0aa; background: #fffaf01f; will-change: transform; animation: ttlBub var(--d) linear infinite; animation-delay: var(--dl); }
+@keyframes ttlBub { from { transform: translate(0, 0); } 50% { transform: translate(8px, -41vh); } 94% { opacity: 1; } to { transform: translate(-6px, -82vh); opacity: 0; } }   /* あわは 水面で きえる */
 /* B：大きな 海を たくさんの 魚が 泳ぐ（おくは 小さく うすく ゆっくり、手前は 大きく はやく）。一定の 速さで 流れる */
 #ttl .sw2 { position: absolute; left: 0; top: var(--y); will-change: transform; animation: ttlSwim var(--d) linear infinite; animation-delay: var(--dl); }
 #ttl .sw2 > div { width: var(--w); opacity: var(--o); animation: ttlWave var(--wd) ease-in-out infinite alternate; }
@@ -10288,19 +10292,6 @@ initTheme();
 @keyframes ttlSwim { from { transform: translateX(var(--x0)); } to { transform: translateX(var(--x1)); } }
 @keyframes ttlWave { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
 
-/* B 大水槽：光の 網（コースティクス）・強い 光の すじ・きらめく つぶ・見上げる 親子の かげ */
-#ttl.pb { background: linear-gradient(180deg, #7ad8f4 0%, #2a9ad6 18%, #1468b0 45%, #0b3a78 75%, #061a40 100%) !important; }
-#ttl .hz { position: absolute; display: block; pointer-events: none; }
-#ttl .hz1 { left: -30%; top: -32%; width: 170%; height: 90%; background: radial-gradient(ellipse 50% 50% at 58% 42%, #f4feff 0%, #d0f6fff0 20%, #98e2ffa8 42%, #5cc0f04d 62%, #4ab0e800 80%); animation: ttlHz 14s ease-in-out infinite alternate; }
-#ttl .hz2 { left: 30%; top: -12%; width: 90%; height: 48%; background: radial-gradient(ellipse 50% 50% at 50% 45%, #ffffffe6 0%, #e0faff99 30%, #a8e8ff00 70%); animation: ttlHz2 9s ease-in-out infinite alternate; }
-#ttl .hz3 { left: -25%; top: 8%; width: 80%; height: 42%; background: radial-gradient(ellipse 50% 50% at 50% 50%, #c8f4ff59 0%, #9ae0ff26 45%, #9ae0ff00 72%); animation: ttlHz2 12s ease-in-out infinite alternate-reverse; }
-#ttl .hz1, #ttl .hz2, #ttl .hz3 { animation: none !important; opacity: .92; }   /* 2026-10-29 光の ゆらぎは とめる（うごかない 光） */
-@keyframes ttlHz { from { transform: translateX(-3%); opacity: .85; } to { transform: translateX(3%); opacity: 1; } }
-@keyframes ttlHz2 { from { transform: translate(-4%, 0) scale(1); opacity: .7; } to { transform: translate(4%, 2%) scale(1.06); opacity: 1; } }
-#ttl .caus { position: absolute; left: -20%; top: 0; width: 140%; height: 34%; opacity: .32; will-change: transform; animation: ttlCaus 14s ease-in-out infinite alternate; }
-#ttl .caus.b2 { opacity: .18; animation-duration: 19s; animation-direction: alternate-reverse; }
-@keyframes ttlCaus { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
-#ttl .rays.r2 { opacity: .35; animation-duration: 17s; animation-direction: alternate-reverse; }
 #ttl .spk { position: absolute; width: var(--z); height: var(--z); border-radius: 50%; background: #fffbe0; box-shadow: 0 0 6px 2px #fffbe088; opacity: .2; animation: ttlTw var(--d) ease-in-out infinite alternate; animation-delay: var(--dl); }
 @keyframes ttlTw { to { opacity: .85; transform: scale(1.4); } }
 #ttl .sw2 img { display: block; width: 100%; height: auto; }
@@ -10311,21 +10302,21 @@ initTheme();
 /* C：夕やけの 桟橋 */
 /* 共通 */
 #ttl .center { z-index: 5; position: absolute; left: 0; right: 0; top: 30%; display: grid; justify-items: center; gap: 10px; pointer-events: none; }
-#ttl .logo { display: block; width: min(81.3vw, 396px); filter: drop-shadow(0 6px 0 #0003); }   /* 2026-10-29 発熱対策：影（filter）つきの 絵そのものは 動かさない */
+#ttl .logo { display: block; width: min(90vw, 440px, calc(54vh * 1.89)); aspect-ratio: 420 / 222; height: auto; }
 @keyframes ttlIn { from { transform: scale(.2) translateY(40px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
 @keyframes ttlBob { 50% { transform: translateY(-6px); } }
-#ttl .tag { font-weight: 900; font-size: 15px; color: #fff; background: #0a2a5a66; border-radius: 99px; padding: 4px 14px; letter-spacing: .06em; animation: ttlFade 1s .6s both; }
+#ttl .tag { font-weight: 900; font-size: 15px; color: #5a3e26; background: #fffaf0e6; border-radius: 99px; padding: 4px 16px; letter-spacing: .06em; animation: ttlFade 1s .6s both; }
 #ttl .av { z-index: 5; position: absolute; left: 50%; bottom: 18%; width: 110px; translate: -50% 0; animation: ttlFloat 3.6s ease-in-out infinite; pointer-events: none; }
 #ttl .av svg { display: block; width: 100%; height: auto; }
 @keyframes ttlFloat { 50% { transform: translateY(-8px) rotate(-2deg); } }
-#ttl .tap { z-index: 6; position: absolute; left: 0; right: 0; bottom: calc(8% + env(safe-area-inset-bottom, 0px)); text-align: center; font-weight: 900; font-size: 20px; color: #fff; letter-spacing: .12em; text-shadow: 0 2px 0 #0a2a5a; width: max-content; margin: 0 auto; padding: 8px 22px; border-radius: 99px; background: #0a2a5acc; animation: ttlFade 1s 1s both, ttlPulse 2.6s ease-in-out 2s infinite; pointer-events: none; }
+#ttl .tap { z-index: 6; position: absolute; left: 0; right: 0; bottom: calc(8% + env(safe-area-inset-bottom, 0px)); text-align: center; font-weight: 900; font-size: 19px; color: #5a3e26; letter-spacing: .1em; width: max-content; margin: 0 auto; padding: 10px 26px; border-radius: 99px; background: #fffaf0f2; animation: ttlFade 1s 1s both, ttlPulse 2.6s ease-in-out 2s infinite; pointer-events: none; }
 @keyframes ttlFade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes ttlPulse { 50% { opacity: .5; } }
+@keyframes ttlPulse { 50% { opacity: .72; } }
 #ttl .sw { z-index: 7; position: absolute; right: max(10px, env(safe-area-inset-right, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); display: flex; gap: 6px; }
 #ttl .sw button { font: inherit; font-weight: 900; font-size: 13px; color: #fff; background: #0a2a5a99; border: 2px solid #ffffff66; border-radius: 99px; padding: 5px 11px; cursor: pointer; }
 #ttl .sw button[aria-pressed="true"] { background: #ffd84a; color: #5a3a1a; border-color: #ffd84a; }
 #ttl .ver { z-index: 7; position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); top: calc(14px + env(safe-area-inset-top, 0px)); font-size: 12px; font-weight: 700; color: #ffffffcc; pointer-events: none; }
-#ttl .ttlsnd { position: absolute; z-index: 7; right: max(12px, env(safe-area-inset-right, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); display: inline-flex; align-items: center; gap: 4px; font: inherit; font-weight: 900; font-size: 14px; color: #fff; background: #0a2a5acc; border: 2px solid #ffffff99; border-radius: 99px; padding: 6px 12px 6px 8px; cursor: pointer; }
+#ttl .ttlsnd { position: absolute; z-index: 7; right: max(12px, env(safe-area-inset-right, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); display: inline-flex; align-items: center; gap: 4px; font: inherit; font-weight: 900; font-size: 14px; color: #5a3e26; background: #fffaf0f2; border: 0; border-radius: 99px; padding: 8px 14px 8px 10px; cursor: pointer; }
 #ttl .ttlsnd svg { width: 22px; height: 22px; }
 #ttl .ttlsnd[hidden] { display: none; }
 #ttl .rip { position: absolute; z-index: 8; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid #fff; opacity: .9; animation: ttlRip .7s ease-out forwards; pointer-events: none; }
@@ -10336,70 +10327,40 @@ initTheme();
 #ttl .lw { position: relative; will-change: transform; animation: ttlIn .9s cubic-bezier(.2, 1.6, .4, 1) both, ttlBob 4.5s ease-in-out .9s infinite; }   /* ゆれるのは 外がわの 箱だけ（GPUで 動く） */
 #ttl .tap { will-change: opacity; }
 #ttl.rest, #ttl.rest * { animation-play-state: paused !important; }   /* 3分 さわらないと 動きを 止めて 休む */
-#ttl .emb { position: absolute; left: 1%; top: -12%; width: 33%; z-index: 1; filter: drop-shadow(0 6px 0 #0003); }
-#ttl .emb svg { display: block; width: 100%; height: auto; }
 #ttl .center { top: 45%; }   /* 人の 目は まん中より 少し 上を「まん中」と 感じるので 45% に */
-#ttl .lw { margin-top: calc(min(81.3vw, 396px) * -0.2262); }   /* 2026-10-29 「うみのナゾずかん」の 文字の まん中を 画面の 高さの まん中に（ロゴの 高さの 半分だけ 上へ） */
+#ttl .lw { margin-top: calc(min(90vw, 440px, 54vh * 1.89) * -.27); }   /* ロゴの まん中を 画面の 高さの 45% に */
+@media (max-height: 499px) { #ttl .center { top: 40%; gap: 4px; } #ttl .tap { bottom: calc(4% + env(safe-area-inset-bottom, 0px)); } #ttl .tumi .udana { display: none; } }
 </style>
 <script>
 (() => {
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const F = '"Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif';
-  const LOGO = '<svg class="logo" viewBox="0 0 420 190" role="img" aria-label="うみのナゾずかん">' +
-    '<text x="210" y="62" text-anchor="middle" font-family=\'' + F + '\' font-weight="900" font-size="46" fill="#ffffff" stroke="#5a3a1a" stroke-width="13" stroke-linejoin="round" paint-order="stroke">うみの</text>' +
-    '<text x="210" y="150" text-anchor="middle" font-family=\'' + F + '\' font-weight="900" font-size="84" fill="#ffd84a" stroke="#5a3a1a" stroke-width="22" stroke-linejoin="round" paint-order="stroke" letter-spacing="-2">ナゾずかん</text>' +
-    '<text x="210" y="150" text-anchor="middle" font-family=\'' + F + '\' font-weight="900" font-size="84" fill="none" stroke="#fff6c0" stroke-width="2" letter-spacing="-2" opacity=".6">ナゾずかん</text>' + '</svg>';
-  // ウミナゾの エンブレム（ゲーム内の ロゴと 同じ うきの スタンプ）
-  const EMB = (() => { const F = '&quot;Zen Maru Gothic&quot;, &quot;M PLUS Rounded 1c&quot;, sans-serif';
-  const ET = (x, y, size) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="' + F + '" font-weight="900" font-size="' + size + '" stroke="#5a3a1a" stroke-width="' + size * .3 + '" stroke-linejoin="round" paint-order="stroke" fill="#fff">ウミナゾ</text>';
-  const ukiStamp = (x, y) => { let e = ""; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, r = i % 2 ? 24.5 : 27.5; e += (i ? "L" : "M") + (Math.cos(a) * r).toFixed(1) + " " + (Math.sin(a) * r).toFixed(1); }
-      return '<g transform="translate(' + x + ' ' + y + ') rotate(-16) scale(.9)">' +
-        '<clipPath id="ttlFs"><circle r="21"/></clipPath>' +
-        '<path d="' + e + 'Z" fill="#ff8a3a" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<circle r="21" fill="#bff0ff"/><g clip-path="url(#ttlFs)"><rect x="-22" y="4" width="44" height="20" fill="#2a8ac8"/><path d="M-22 4 q5.5 -3 11 0 t11 0 t11 0 t11 0" stroke="#fff" stroke-width="1.6" fill="none"/>' +
-        '<ellipse cx="0" cy="6" rx="15" ry="3" fill="none" stroke="#fff" stroke-width="1.2" opacity=".75"/><ellipse cx="0" cy="6.5" rx="9" ry="1.8" fill="none" stroke="#fff" stroke-width="1.2" opacity=".9"/>' +
-        '<circle cx="11" cy="-11" r="4" fill="#ffd84a"/></g>' +
-        // うき本体（アンテナ・赤い 頭・黒い おび・白い どう・足）
-        '<path d="M0 -20 V-11" stroke="#5a3a1a" stroke-width="1.8" stroke-linecap="round"/><path d="M0 -21 V-16" stroke="#ff5a4a" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<path d="M-6.5 -4 Q-6.5 -12 0 -12 Q6.5 -12 6.5 -4Z" fill="#ff5a4a" stroke="#5a3a1a" stroke-width="1.6" stroke-linejoin="round"/>' +
-        '<rect x="-7" y="-4.5" width="14" height="3" fill="#2a1a12"/>' +
-        '<path d="M-6.5 -1.5 L6.5 -1.5 Q6 6 0 9 Q-6 6 -6.5 -1.5Z" fill="#fffaf0" stroke="#5a3a1a" stroke-width="1.6" stroke-linejoin="round"/>' +
-        '<path d="M0 9 V13" stroke="#5a3a1a" stroke-width="1.6" stroke-linecap="round"/>' +
-        '<path d="M-3.8 -9.5 q1.5 -1.5 3.2 -1.6" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".85"/>' +
-        '<rect x="-21" y="4" width="42" height="2" fill="#2a8ac8" opacity=".35"/>' +
-        // リボン
-        '<path d="M-36 12 L-28 22 L-36 31 L-22 31 L-22 15Z M36 12 L28 22 L36 31 L22 31 L22 15Z" fill="#c8601a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>' +
-        '<path d="M-29 14 Q0 10 29 14 L29 29 Q0 25 -29 29Z" fill="#ff8a3a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>' + ET(0, 25.5, 11.5) + '</g>'; };
-    return '<div class="emb" aria-hidden="true"><svg viewBox="-40 -34 80 70">' + ukiStamp(0, 0) + '</svg></div>'; })();
-  const W = window.innerWidth;
+  const LOGO = '<img class="logo" src="bg/ttl-logo.webp?v=1" width="420" height="222" alt="うみのナゾずかん">';
   // 2026-11-02 タイトルに およがせる 生きもの（その 端末で さいごに 遊んだ 子が「タイトルで およがせる」に して いる とき）
   function ttlMine() { try { const p = players[cur]; if (!p || !p.umiTitle || !umiOpenOK(p)) return null; const L = umiSel(p).map(umiById).filter(Boolean); return L.length ? L : null; } catch (e) { return null; } }
-  function ttlSig() { const L = ttlMine(); return L ? cur + ":" + L.map(s => s.id).join(",") : "-"; }
+  function ttlSig() { const L = ttlMine(); return (L ? cur + ":" + L.map(s => s.id).join(",") : "-") + "|" + (ttlMe() ? [ttlMe().av, ttlMe().hat] : ""); }
+  const ttlMe = () => { try { return players[cur] || null; } catch (e) { return null; } };   // さいごに あそんだ 子の キャラが、はしらの そばに 立つ
   function patB() {
+    const W = window.innerWidth, H = window.innerHeight, SK = Math.max(96, H * .17), uu = Math.max(.6, Math.min(1.5, W / 383, H / 720)), dana = Math.round(Math.max(155 * uu, Math.min(W * .38, 240 * uu)));
     // 絵は 1回だけ 画像に して（重さ対策）、動かすのは 位置と ゆれだけ
-    const IMG = {}, img = id => { if (!IMG[id]) IMG[id] = byId(id) ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(creatureSVG(byId(id), { nobg: true }).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')) : umiSrc(umiById(id)); return IMG[id]; };
+    const IMG = {}, img = id => { if (!IMG[id]) IMG[id] = umiSrc(umiById(id)); return IMG[id]; };   // ふしぎな 海と おなじ 絵（足もとの かげと、水面の 四角い 水は けして ある）
     const MINE = ttlMine();
     const TROP = ["kiirohagi", "kakurekumanomi", "nanyouhagi", "kingyohanadai", "purplequeen", "sazanamiyakko", "tsunodashi", "chouchouuo", "hanagoi", "rurisuzumedai", "nishikiyakko", "tatejimakinchaku", "mongarakawahagi", "hatatatedai", "fueyakkodai", "hamakumanomi", "harisenbon", "aoumigame"].filter(id => byId(id));
     const BIG = ["jinbee", "manta", "shachi", "kuromaguro", "rouninaji"].filter(id => byId(id));
     const SZ = { jinbee: 2.4, manta: 1.8, shachi: 1.9, purplejelly: .9, kuromaguro: 1.4, rouninaji: 1.1, aoumigame: 1.1 };
     const pick = a => a[Math.floor(Math.random() * a.length)];
-    // 光：光の 網（2まい）と 光の すじ（2まい）
-    const caus = cls => { let c = '<svg class="caus ' + cls + '" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#ffffff" stroke-linecap="round">';
-      for (let r = 0; r < 6; r++) { let d = "M-20 " + (12 + r * 26); for (let x = 0; x < 640; x += 40) d += " q20 " + rnd(-14, 14).toFixed(0) + " 40 " + rnd(-6, 6).toFixed(0); c += '<path d="' + d + '" stroke-width="' + (2.6 - r * .35).toFixed(1) + '" opacity="' + (.9 - r * .13).toFixed(2) + '"/>'; }
-      for (let k = 0; k < 26; k++) { const x = rnd(0, 600), y = rnd(0, 140); c += '<path d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' q12 -10 24 0 q-6 14 -24 0" stroke-width="1.6" opacity=".6"/>'; }
-      return c + "</g></svg>"; };
-    const rays = cls => { let r = '<svg class="rays ' + cls + '" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">';
-      // 2026-10-29 さしこむ 光は 3本だけ（太さと こさを 少し かえる）
-      [[10, 46, .24], [150, 34, .18], [270, 54, .26]].forEach(([x, w, op]) => { r += '<path d="M' + (x + 30) + ' 0 L' + (x + 30 + w * .5) + ' 0 L' + (x + w * 1.8) + ' 300 L' + (x - w * .7) + ' 300 Z" fill="#fffef0" opacity="' + op + '"/>'; });
-      return r + "</svg>"; };
-    // 2026-10-29 光は すじではなく、水面から ふんわり 広がる あかるさ（海の 底までは とどかない）
-    let o = '<div class="layer"><i class="hz hz1"></i><i class="hz hz2"></i><i class="hz hz3"></i>' + caus("") + caus("b2");
-    for (let k = 0; k < 26; k++) { const d = rnd(2.4, 5); o += '<i class="spk" style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(2, 70).toFixed(1) + '%;--z:' + rnd(2, 4).toFixed(1) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"></i>'; }
+    // 海：ふしぎな 海と おなじ 部品。空の 色も おなじ 時間で かわる
+    let band = "day", h = 12; try { h = curHour(); band = timeBand(h); } catch (e) {}
+    const me = ttlMe(), cel = (() => { const d = band === "day" || band === "mazume", t = d ? Math.min(1, Math.max(0, (h - 4) / 15)) : ((h + 6) % 24) / 12; return "left:" + (8 + Math.min(1, t) * 58).toFixed(1) + "%;top:" + ((.86 - Math.sin(Math.min(1, t) * Math.PI) * .42) * 100).toFixed(1) + "%"; })();
+    let o = '<div class="layer tumi t-umi" data-band="' + band + '" style="--uu:' + uu.toFixed(3) + ';--dana:' + dana + 'px"><div class="ubg"><div class="usky"><i class="ustars"></i><i class="uaur"></i><i class="ucel" style="' + cel + '"></i><i class="ukumo" style="left:30%;top:52%"></i><i class="ukumo b" style="left:62%;top:74%"></i><i class="ukumo b" style="left:10%;top:80%"></i></div>' +
+      '<div class="uwater"><i class="uhikari"></i><i class="ushinden"></i><i class="uhashira">' + (me ? '<span class="tav">' + avatarSVG(me.av, me.hat) + '</span>' : "") + '</i><i class="udana"></i></div><i class="uminamo"></i>' +
+      '<svg class="usuna" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 V22 Q50 6 110 16 T230 14 T330 18 T400 8 V60Z" fill="var(--us2)"/><path d="M0 60 V34 Q70 22 140 30 T280 28 T400 26 V60Z" fill="var(--us)"/></svg><i class="usoko l"></i><i class="usoko r"></i><i class="udark"></i><i class="ukami"></i></div></div><div class="layer">';
+    for (let k = 0; k < 14; k++) { const d = rnd(2.4, 5); o += '<i class="spk" style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(24, 80).toFixed(1) + '%;--z:' + rnd(2, 4).toFixed(1) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"></i>'; }
     o += "</div>";
-    const fish = (id, sc, op, d, y) => { const w = 150 * (SZ[id] || 1) * sc, right = Math.random() < .5, x0 = right ? -w - 20 : W + 20, x1 = right ? W + 20 : -w - 20;
-      return '<div class="sw2" style="--y:' + y.toFixed(0) + '%;--x0:' + x0.toFixed(0) + 'px;--x1:' + x1.toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"><div style="--w:' + w.toFixed(0) + 'px;--o:' + op + ';--wd:' + rnd(2.4, 4).toFixed(1) + 's"><div style="--f:' + (right ? 1 : -1) + '"><img alt="" src="' + img(id) + '"></div></div></div>'; };
+    const YY = (y, hh) => SK + 14 + (H * .93 - SK - 14 - hh) * Math.max(0, Math.min(1, y / 97));
+    const fish = (id, sc, op, d, y) => { const w = 150 * (SZ[id] || 1) * sc, sf = (img(id), umiSurf[id]), top = sf ? SK + 3 - w * sf / 300 : YY(y, w / 2), right = Math.random() < .5, x0 = right ? -w - 20 : W + 20, x1 = right ? W + 20 : -w - 20;
+      return '<div class="sw2" style="--y:' + top.toFixed(0) + 'px;--x0:' + x0.toFixed(0) + 'px;--x1:' + x1.toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"><div style="--w:' + w.toFixed(0) + 'px;--o:' + op + ';--wd:' + rnd(2.4, 4).toFixed(1) + 's"><div style="--f:' + (right ? 1 : -1) + '"><img alt="" src="' + img(id) + '"></div></div></div>'; };
     const school = (id, n, sc, op, d, y) => { const w = 150 * sc, sw = w * 7, sh = w * 2.6, right = Math.random() < .5, x0 = right ? -sw : W, x1 = right ? W + 20 : -sw - 20;
-      let g = '<div class="school" style="--y:' + y.toFixed(0) + '%;--sw:' + sw.toFixed(0) + 'px;--sh:' + sh.toFixed(0) + 'px;--x0:' + x0.toFixed(0) + 'px;--x1:' + x1.toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"><div style="position:absolute;inset:0;transform:scaleX(' + (right ? 1 : -1) + ')">';   // 2026-10-29 むきは 内がわの 箱で 反転（img の transform は ゆれに 上書きされて いた）
+      let g = '<div class="school" style="--y:' + YY(y, sh).toFixed(0) + 'px;--sw:' + sw.toFixed(0) + 'px;--sh:' + sh.toFixed(0) + 'px;--x0:' + x0.toFixed(0) + 'px;--x1:' + x1.toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"><div style="position:absolute;inset:0;transform:scaleX(' + (right ? 1 : -1) + ')">';   // 2026-10-29 むきは 内がわの 箱で 反転（img の transform は ゆれに 上書きされて いた）
       for (let k = 0; k < n; k++) g += '<img alt="" src="' + img(id) + '" style="left:' + rnd(0, sw - w).toFixed(0) + 'px;top:' + rnd(0, sh - w / 2).toFixed(0) + 'px;--w:' + (w * rnd(.85, 1.1)).toFixed(0) + 'px;--o:' + op + ';--wd:' + rnd(1.8, 3).toFixed(1) + 's">';
       return g + "</div></div>"; };
     // おく
@@ -10423,8 +10384,8 @@ initTheme();
     for (let k = 0; k < 3; k++) o += fish(k < 2 ? pick(BIG.filter(id => id !== "jinbee" && id !== BIG[1])) : pick(TROP),   /* ジンベエは 1ぴきだけ */ k < 2 ? rnd(.7, .9) : rnd(.8, 1), 1, rnd(16, 24), rnd(8, 86));
     o += "</div>";
     }
-    let bubs = '<div class="layer" style="z-index:4">'; for (let i = 0; i < 10; i++) { const d = rnd(9, 16); bubs += '<i class="bub" style="left:' + rnd(2, 96).toFixed(1) + '%;--z:' + rnd(6, 14).toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"></i>'; } bubs += "</div>";
-    return o + bubs + '<div class="center"><div class="lw">' + LOGO + EMB + '</div>' + '<div class="tag">ふしぎな 海で、ナゾが まっている</div></div>';
+    let bubs = '<div class="layer" style="z-index:4">'; for (let i = 0; i < 8; i++) { const d = rnd(9, 16); bubs += '<i class="bub" style="left:' + rnd(2, 96).toFixed(1) + '%;--z:' + rnd(6, 14).toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"></i>'; } bubs += "</div>";
+    return o + bubs + '<div class="center"><div class="lw">' + LOGO + '</div>' + '<div class="tag">ふしぎな 海で、ナゾが まっている</div></div>';
   }
 
   // ひらくたびに 出る タイトル。タップで 消えて ゲームへ（音も ここで 目ざめる）
