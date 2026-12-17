@@ -8598,6 +8598,16 @@ $("stage").addEventListener("pointerup", e => { if (relDown === null || e.pointe
   if (S.st === "hook" || S.st === "reel") { e.preventDefault(); act(e); } });
 $("stage").addEventListener("pointercancel", () => { relDown = null; });
 $("stage").addEventListener("contextmenu", e => e.preventDefault());
+/* 2026-12-18 Android（Pixel など）：「はなす」で ゆびを おいた まま まつと、ながおしの メニュー（コピー・すべてを選択）と 音が 出た。
+   ゆびを おく あいだは ながおしの うごき そのものを 止める（ボタンの 上は そのまま）。iPhone は もとから 出ないので かえない。
+   ゲームの どこでも、入力らんの ほかは 文字を えらばない・メニューを 出さない */
+if (/Android/i.test(navigator.userAgent)) $("stage").addEventListener("touchstart", e => {
+  if (!relOn() || !S || !(S.st === "wait" || S.st === "hook" || S.st === "reel")) return;
+  if (e.target.closest && e.target.closest("button, a, input, select, textarea, [role=button], [data-sjread]")) return;
+  e.preventDefault(); }, { passive: false });
+{ const typing = e => e.target && e.target.closest && e.target.closest("input, textarea, [contenteditable]");
+  document.addEventListener("contextmenu", e => { if (!typing(e)) e.preventDefault(); });
+  document.addEventListener("selectstart", e => { if (!typing(e)) e.preventDefault(); }); }
 $("ui").addEventListener("click", e => { const b = e.target.closest("[data-sjread]"); if (b) { e.stopPropagation(); sjShow(b.dataset.sjread, +b.dataset.pg); } });   // 2026-12-05 見つけた ページを その場で ひらく
 $("stage").addEventListener("click", e => { if (e.target.closest("#act") || e.target.closest(".reveal")) return; if (S.st === "idle" || S.st === "lost") act(); });
 document.addEventListener("keydown", e => { if (e.code === "Space" && e.target === document.body && !$("game").hidden) { e.preventDefault(); act(e); } });
