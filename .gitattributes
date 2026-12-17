@@ -1,0 +1,12 @@
+# 2026-12-18 改行の 形を LF（\n）に そろえる。Windows の 設定（core.autocrlf）で
+# 保存の たびに 改行が CRLF に かわり、ファイル まるごとが 書きかわる 事故を ふせぐ。
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.ico binary
