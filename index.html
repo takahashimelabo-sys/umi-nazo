@@ -1463,6 +1463,8 @@ body[data-theme]::before { display: none; }
 .pcard:has(.new) { padding: 0; } .padd { display: grid; gap: 12px; } .padd:first-child, .pcard:nth-child(even) + .padd { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }   /* 人数が きすうなら 空いた ますに つむ、ぐうすうなら 下に 1れつ */
  .pbtn.new { flex: 1; min-height: 58px; border-radius: 20px; padding: 8px 6px; flex-direction: row; justify-content: center; gap: 8px; } .pbtn.new b { font-size: 13px; word-break: keep-all; white-space: normal; line-height: 1.35; text-align: left; } .pbtn.new i { font-size: 28px; color: #e07a4a; } .pbtn.new.inv { background: none; } .pbtn.new.inv .qri { width: 24px; height: 24px; margin: 0; flex: none; } .pbtn.new.inv { gap: 6px; } .pbtn.new.inv b { letter-spacing: -.03em; }
 .pform { background: #fffaf0f2; border-radius: 20px; } .pform input { border-color: #ecdcb8; border-radius: 14px; } .pform .cancel { background: #f3e9d4; }
+.marus { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .marus button { font: inherit; font-size: 11px; font-weight: 900; color: var(--ink); white-space: nowrap; display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 4px 2px; border: 3px solid transparent; border-radius: 16px; background: none; cursor: pointer; } .marus i { width: 100%; max-width: 48px; aspect-ratio: 1; background: center / 100% 100% no-repeat; } .marus button[aria-pressed="true"] { border-color: var(--win); background: #fff0b8; } .marus button:focus-visible { outline: 3px solid var(--win); outline-offset: 2px; }
+.avs button[aria-pressed="true"] { background-position: center 7px; background-size: 100% auto; background-repeat: no-repeat; }
 .players .adult, .players .pmove, .players #pnote { background: #fffaf0e6; border: 0; border-radius: 20px; padding: 10px 14px; margin: 0; box-shadow: none; color: var(--ink); } .players #pnote { font-size: 12px; }
 .pttl { font: inherit; font-size: 12.5px; font-weight: 900; justify-self: center; align-self: center; border: 0; border-radius: 999px; height: 36px; padding: 0 18px; background: #fffaf0b3; color: #7a5a38; cursor: pointer; } .pttl:focus-visible { outline: 3px solid var(--win); }
 .players #pmove .pmove { background: #fffaf0e6; } .players #pmove summary { letter-spacing: -.05em; } .players .a2hs { border: 0; border-radius: 20px; padding: 10px 14px; } .pubfoot { border-radius: 20px; } .players .phelp { flex: none; margin: 0; border: 0; border-radius: 20px; box-shadow: none; background: #fffaf0e6; color: #7a5a38; font-size: 13px; min-height: 44px; } .players .a2b { margin: 0; border: 0; border-radius: 20px; background: #fff3c4; }
@@ -2056,6 +2058,9 @@ const CH = {
 const AV_OLD = { same: "kuma", kurage: "usagi", tako: "neko", kame: "kuma", fugu: "neko", kujira: "penguin" };
 const normAv = k => CH[k] ? k : (AV_OLD[k] || "kuma");
 const AV_MARU = { penguin: 0, shirokuma: 0, iruka: 1, panda: 1, lion: 2, kuma: 2, usagi: 3, neko: 3 };   // だれが あそぶ？ の まるの 色は キャラで きめる（0 水色・1 みどり・2 きいろ・3 ピンク）。ならびは あそぶ たびに かわるので、場所では きめない
+const MARU_NAME = ["みずいろ", "みどり", "きいろ", "ピンク"];   // 2026-12-17「すがたを かえる」で えらべる。えらんだ 子だけ 記録（maru）に のこし、えらんで いない 子は キャラの 色
+const maruPick = v => Number.isInteger(v) && v >= 0 && v < MARU_NAME.length ? v : null;
+const maruOf = p => maruPick(p.maru) ?? AV_MARU[normAv(p.av)], maruBg = i => "background-image:url(bg/maru-" + i + ".webp?v=1)";
 let agid = 0;
 function softG(col) { const id = "ag" + (++agid); return { id, def: '<radialGradient id="' + id + '" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="' + shade(col, .35) + '"/><stop offset=".6" stop-color="' + col + '"/><stop offset="1" stop-color="' + shade(col, -.18) + '"/></radialGradient>' }; }
 
@@ -6024,11 +6029,11 @@ async function connectDb() {
   mode = "db";
   db.collection("players").onSnapshot(async snap => {
     const next = {}; connectDb.ok = 1;   // ok＝クラウドの 記録を 1どは よんだ（または クラウドが ない）
-    snap.docs.forEach(d => { const raw = d.data(), v = raw ? JSON.parse(JSON.stringify(raw)) : raw; if (v && v.name) next[d.id] = { name: v.name, av: v.av || "same", book: v.book || {}, coins: v.coins || 0, bait: v.bait || {}, hr: Number.isFinite(v.hr) ? v.hr : 4, stats: v.stats || {}, sea: v.sea || "hare", storm: v.storm || 0, kings: v.kings || {}, fruit: v.fruit || 0, fruitAll: v.fruitAll || 0, fruitBy: v.fruitBy || {}, fruitKey: v.fruitKey || null, fruitSeen: v.fruitSeen || {}, umiSel: Array.isArray(v.umiSel) ? v.umiSel.slice(0, 21) : undefined, umiTitle: v.umiTitle || 0, netGot: v.netGot || 0, seals: v.seals || {}, sealBook: Array.isArray(v.sealBook) ? v.sealBook : [], gachaFree: v.gachaFree && typeof v.gachaFree === "object" ? v.gachaFree : null, sealCover: typeof v.sealCover === "string" ? v.sealCover : "", gachaTix: Math.max(0, Math.floor(+v.gachaTix || 0)), seaN: v.seaN || {}, lure: lureOf(v), lureOn: lureOnOf(v), seaNAt: v.seaNAt || "", rel: !!v.rel, umiOpened: v.umiOpened || 0, umiTier: Number.isFinite(v.umiTier) ? v.umiTier : (v.umiOpened ? 1 : 0), sj: v.sj || {}, sjDay: v.sjDay || "", hats: v.hats || {}, hat: v.hat || null, rampage: v.rampage || 0, rampGot: v.rampGot || 0, wx: v.wx || null, eq: v.eq || null, rodMax: v.rodMax, news: typeof v.news === "string" ? v.news : "", at: v.at || 0 }; });
+    snap.docs.forEach(d => { const raw = d.data(), v = raw ? JSON.parse(JSON.stringify(raw)) : raw; if (v && v.name) next[d.id] = { name: v.name, av: v.av || "same", book: v.book || {}, coins: v.coins || 0, bait: v.bait || {}, hr: Number.isFinite(v.hr) ? v.hr : 4, stats: v.stats || {}, sea: v.sea || "hare", storm: v.storm || 0, kings: v.kings || {}, fruit: v.fruit || 0, fruitAll: v.fruitAll || 0, fruitBy: v.fruitBy || {}, fruitKey: v.fruitKey || null, fruitSeen: v.fruitSeen || {}, umiSel: Array.isArray(v.umiSel) ? v.umiSel.slice(0, 21) : undefined, umiTitle: v.umiTitle || 0, netGot: v.netGot || 0, seals: v.seals || {}, sealBook: Array.isArray(v.sealBook) ? v.sealBook : [], gachaFree: v.gachaFree && typeof v.gachaFree === "object" ? v.gachaFree : null, sealCover: typeof v.sealCover === "string" ? v.sealCover : "", gachaTix: Math.max(0, Math.floor(+v.gachaTix || 0)), seaN: v.seaN || {}, lure: lureOf(v), lureOn: lureOnOf(v), seaNAt: v.seaNAt || "", rel: !!v.rel, umiOpened: v.umiOpened || 0, umiTier: Number.isFinite(v.umiTier) ? v.umiTier : (v.umiOpened ? 1 : 0), sj: v.sj || {}, sjDay: v.sjDay || "", hats: v.hats || {}, hat: v.hat || null, rampage: v.rampage || 0, rampGot: v.rampGot || 0, wx: v.wx || null, eq: v.eq || null, rodMax: v.rodMax, news: typeof v.news === "string" ? v.news : "", maru: maruPick(v.maru), at: v.at || 0 }; });
     // first sync: move players kept only on this device into the shared record
     if (snap.empty && Object.keys(players).length && !connectDb.migrated) {
       connectDb.migrated = true;
-      for (const [pid, p] of Object.entries(players)) { try { await db.doc("players/" + pid).set({ name: p.name, av: p.av, book: p.book || {}, coins: p.coins || 0, bait: p.bait || {}, at: p.at || Date.now() }); } catch (e) {} }
+      for (const [pid, p] of Object.entries(players)) { try { await db.doc("players/" + pid).set({ name: p.name, av: p.av, maru: maruPick(p.maru), book: p.book || {}, coins: p.coins || 0, bait: p.bait || {}, at: p.at || Date.now() }); } catch (e) {} }
       return;
     }
     // keep this device's copy when it is newer, or while its own writes are still on the way
@@ -6059,7 +6064,7 @@ function pushPlayer(pid, build) {
     const ref = db.doc("players/" + pid), fields = build(p);
     for (let i = 0; i < 3; i++) {
       try { await ref.update(fields); return true; } catch (e) {}
-      try { const snap = await ref.get(); if (!snap.exists) { await ref.set({ name: p.name, av: p.av, book: p.book || {}, coins: p.coins || 0, bait: p.bait || {}, at: p.at || Date.now() }); return true; } } catch (e) {}
+      try { const snap = await ref.get(); if (!snap.exists) { await ref.set({ name: p.name, av: p.av, maru: maruPick(p.maru), book: p.book || {}, coins: p.coins || 0, bait: p.bait || {}, at: p.at || Date.now() }); return true; } } catch (e) {}
       await sleep(600 * (i + 1));
     }
     const n = $("pnote"); if (n) n.textContent = "きろくを サーバーに ほぞん できませんでした。この 端末（たんまつ）には のこっています。";
@@ -6138,7 +6143,7 @@ function importPlayers(got) {
   let add = 0, upd = 0;
   for (const [pid, p] of Object.entries(got)) {
     if (!p || typeof p.name !== "string" || !p.name) continue;
-    const q = { rel: !!p.rel, name: p.name.slice(0, 10), av: p.av || "same", book: p.book || {}, coins: p.coins || 0, bait: p.bait || {}, hr: Number.isFinite(p.hr) ? p.hr : 4, stats: p.stats || {}, sea: SEAS && SEAS[p.sea] ? p.sea : "hare", storm: p.storm || 0, kings: p.kings || {}, fruit: p.fruit || 0, fruitAll: p.fruitAll || 0, fruitBy: numMap(p.fruitBy), fruitKey: SERIES[p.fruitKey] ? p.fruitKey : null, fruitSeen: numMap(p.fruitSeen), umiSel: Array.isArray(p.umiSel) ? p.umiSel.filter(id => typeof id === "string" && umiById(id)).slice(0, 21) : undefined, umiTitle: p.umiTitle ? 1 : 0, netGot: p.netGot ? 1 : 0, seals: (p.seals && typeof p.seals === "object") ? Object.fromEntries(Object.entries(p.seals).filter(([k, v]) => /^[a-z_]+\|(felt|puff|drop|holo)(\|big)?$/.test(k) && Number.isFinite(+v) && +v > 0).map(([k, v]) => [k, Math.floor(+v)])) : {}, sealBook: Array.isArray(p.sealBook) ? p.sealBook.slice(0, 10).map(pg => Array.isArray(pg) ? pg.filter(o => o && typeof o.k === "string").slice(0, 60).map(o => ({ id: typeof o.id === "string" ? o.id.slice(0, 16) : undefined, k: o.k, x: +o.x || 0, y: +o.y || 0, r: +o.r || 0, w: +o.w || 30 })) : []) : [], gachaFree: p.gachaFree && Number.isFinite(p.gachaFree.n) && Number.isFinite(p.gachaFree.s) ? { n: Math.max(0, Math.min(2, Math.floor(p.gachaFree.n))), s: Math.floor(p.gachaFree.s) } : null, sealCover: typeof p.sealCover === "string" ? p.sealCover.slice(0, 40) : "", lure: lureOf(p), lureOn: lureOnOf(p), gachaTix: Math.max(0, Math.min(999, Math.floor(+p.gachaTix || 0))), guide1: p.guide1 ? 1 : 0, guide50: p.guide50 ? 1 : 0, seaN: (p.seaN && typeof p.seaN === "object") ? Object.fromEntries(Object.entries(p.seaN).filter(([k, v]) => SEAS[k] && Number.isFinite(+v)).map(([k, v]) => [k, Math.max(0, Math.floor(+v))])) : {}, seaNAt: typeof p.seaNAt === "string" ? p.seaNAt.slice(0, 12) : "", umiOpened: p.umiOpened ? 1 : 0, umiTier: Number.isFinite(p.umiTier) ? Math.max(0, Math.min(UMI_TOP, Math.floor(p.umiTier))) : (p.umiOpened ? 1 : 0), sj: (p.sj && typeof p.sj === "object") ? Object.fromEntries(Object.entries(p.sj).filter(([k, v]) => SJ[k] && v && typeof v === "object").map(([k, v]) => [k, { pg: Math.max(1, Math.min(SJ[k].pages.length, Math.floor(+v.pg || 1))), c: Math.max(0, Math.floor(+v.c || 0)), d: typeof v.d === "string" ? v.d.slice(0, 12) : "", ids: Array.isArray(v.ids) ? v.ids.filter(id => typeof id === "string" && byId(id)).slice(0, 20) : [] }])) : {}, sjDay: typeof p.sjDay === "string" ? p.sjDay.slice(0, 12) : "", hats: (p.hats && typeof p.hats === "object") ? Object.fromEntries(Object.keys(p.hats).filter(h => SJ_HATS[h]).map(h => [h, 1])) : {}, hat: SJ_HATS[p.hat] && p.hats && p.hats[p.hat] ? p.hat : null, rampage: p.rampage || 0, rampGot: p.rampGot || 0, wx: p.wx || null, eq: (p.eq && typeof p.eq === "object") ? { rod: KGEAR[p.eq.rod] || /^t\d$/.test(p.eq.rod || "") ? p.eq.rod : null, reel: KGEAR[p.eq.reel] || /^t\d$/.test(p.eq.reel || "") ? p.eq.reel : null } : null, rodMax: p.rodMax, at: p.at || Date.now() };
+    const q = { rel: !!p.rel, name: p.name.slice(0, 10), av: p.av || "same", maru: maruPick(p.maru), book: p.book || {}, coins: p.coins || 0, bait: p.bait || {}, hr: Number.isFinite(p.hr) ? p.hr : 4, stats: p.stats || {}, sea: SEAS && SEAS[p.sea] ? p.sea : "hare", storm: p.storm || 0, kings: p.kings || {}, fruit: p.fruit || 0, fruitAll: p.fruitAll || 0, fruitBy: numMap(p.fruitBy), fruitKey: SERIES[p.fruitKey] ? p.fruitKey : null, fruitSeen: numMap(p.fruitSeen), umiSel: Array.isArray(p.umiSel) ? p.umiSel.filter(id => typeof id === "string" && umiById(id)).slice(0, 21) : undefined, umiTitle: p.umiTitle ? 1 : 0, netGot: p.netGot ? 1 : 0, seals: (p.seals && typeof p.seals === "object") ? Object.fromEntries(Object.entries(p.seals).filter(([k, v]) => /^[a-z_]+\|(felt|puff|drop|holo)(\|big)?$/.test(k) && Number.isFinite(+v) && +v > 0).map(([k, v]) => [k, Math.floor(+v)])) : {}, sealBook: Array.isArray(p.sealBook) ? p.sealBook.slice(0, 10).map(pg => Array.isArray(pg) ? pg.filter(o => o && typeof o.k === "string").slice(0, 60).map(o => ({ id: typeof o.id === "string" ? o.id.slice(0, 16) : undefined, k: o.k, x: +o.x || 0, y: +o.y || 0, r: +o.r || 0, w: +o.w || 30 })) : []) : [], gachaFree: p.gachaFree && Number.isFinite(p.gachaFree.n) && Number.isFinite(p.gachaFree.s) ? { n: Math.max(0, Math.min(2, Math.floor(p.gachaFree.n))), s: Math.floor(p.gachaFree.s) } : null, sealCover: typeof p.sealCover === "string" ? p.sealCover.slice(0, 40) : "", lure: lureOf(p), lureOn: lureOnOf(p), gachaTix: Math.max(0, Math.min(999, Math.floor(+p.gachaTix || 0))), guide1: p.guide1 ? 1 : 0, guide50: p.guide50 ? 1 : 0, seaN: (p.seaN && typeof p.seaN === "object") ? Object.fromEntries(Object.entries(p.seaN).filter(([k, v]) => SEAS[k] && Number.isFinite(+v)).map(([k, v]) => [k, Math.max(0, Math.floor(+v))])) : {}, seaNAt: typeof p.seaNAt === "string" ? p.seaNAt.slice(0, 12) : "", umiOpened: p.umiOpened ? 1 : 0, umiTier: Number.isFinite(p.umiTier) ? Math.max(0, Math.min(UMI_TOP, Math.floor(p.umiTier))) : (p.umiOpened ? 1 : 0), sj: (p.sj && typeof p.sj === "object") ? Object.fromEntries(Object.entries(p.sj).filter(([k, v]) => SJ[k] && v && typeof v === "object").map(([k, v]) => [k, { pg: Math.max(1, Math.min(SJ[k].pages.length, Math.floor(+v.pg || 1))), c: Math.max(0, Math.floor(+v.c || 0)), d: typeof v.d === "string" ? v.d.slice(0, 12) : "", ids: Array.isArray(v.ids) ? v.ids.filter(id => typeof id === "string" && byId(id)).slice(0, 20) : [] }])) : {}, sjDay: typeof p.sjDay === "string" ? p.sjDay.slice(0, 12) : "", hats: (p.hats && typeof p.hats === "object") ? Object.fromEntries(Object.keys(p.hats).filter(h => SJ_HATS[h]).map(h => [h, 1])) : {}, hat: SJ_HATS[p.hat] && p.hats && p.hats[p.hat] ? p.hat : null, rampage: p.rampage || 0, rampGot: p.rampGot || 0, wx: p.wx || null, eq: (p.eq && typeof p.eq === "object") ? { rod: KGEAR[p.eq.rod] || /^t\d$/.test(p.eq.rod || "") ? p.eq.rod : null, reel: KGEAR[p.eq.reel] || /^t\d$/.test(p.eq.reel || "") ? p.eq.reel : null } : null, rodMax: p.rodMax, at: p.at || Date.now() };
     if (players[pid]) upd++; else add++;
     players[pid] = q;
   }
@@ -6248,38 +6253,40 @@ function renderPlayers() {
   $("ptitle").textContent = list.length ? "だれが あそぶ？" : "はじめに プレイヤーを つくろう";
   $("plist").innerHTML = list.map(([pid, p]) => {
     const n = SHARKS.filter(s => (p.book || {})[s.id]).length;
-    return '<div class="pcard"><button class="pbtn" data-pid="' + pid + '">' + '<span class="pav" style="background-image:url(bg/maru-' + AV_MARU[normAv(p.av)] + '.webp?v=1)">' + avatarSVG(p.av, p.hat) + '</span><b>' + esc(p.name) + '</b><div class="pbar"><i style="width:' + Math.round(n / total * 100) + '%"></i></div><span>ずかん ' + n + ' / ' + total + '</span></button>' +
+    return '<div class="pcard"><button class="pbtn" data-pid="' + pid + '">' + '<span class="pav" style="' + maruBg(maruOf(p)) + '">' + avatarSVG(p.av, p.hat) + '</span><b>' + esc(p.name) + '</b><div class="pbar"><i style="width:' + Math.round(n / total * 100) + '%"></i></div><span>ずかん ' + n + ' / ' + total + '</span></button>' +
       (pdel === pid ? '<div class="pconfirm">ほんとうに けす？<button class="yes" data-yes="' + pid + '">けす</button><button class="no" data-no="1">やめる</button></div>' : '<div class="pacts"><button class="pdel" data-edit="' + pid + '">すがたを かえる</button><button class="pdel" data-del="' + pid + '">けす</button></div>') + '</div>';
   }).join("") + (pform ? "" : '<div class="padd"><div class="pcard"><button class="pbtn new" id="pnew"><i>+</i><b>あたらしく つくる</b></button></div>' + '<div class="pcard"><button class="pbtn new inv" id="pinv" type="button"><svg class="qri" viewBox="0 0 21 21" aria-hidden="true"><g fill="#2a8ac8"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z" fill-rule="evenodd"/><path d="M14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3z" fill-rule="evenodd"/><path d="M0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/><path d="M9 0h2v2H9zM9 3h3v2H9zM8 6h2v3H8zM11 8h2v2h-2zM0 9h2v2H0zM3 8h3v2H3zM14 9h3v2h-3zM18 8h3v2h-3zM9 11h2v3H9zM12 12h3v2h-3zM16 12h2v3h-2zM19 12h2v2h-2zM9 16h3v2H9zM13 16h2v2h-2zM9 19h2v2H9zM12 19h4v2h-4zM17 17h2v4h-2zM20 16h1v5h-1z"/></g></svg><b>ともだちに おしえる</b></button></div></div>');
   $("plist").querySelectorAll("[data-pid]").forEach(b => b.onclick = () => { cur = b.dataset.pid; lsSet(LS_LAST, cur); pdel = null; showPlayers(false); renderAll(); resetStage(); });
   $("plist").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { pdel = b.dataset.del; renderPlayers(); });
-  $("plist").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { const q = players[b.dataset.edit]; pdel = null; pform = { edit: b.dataset.edit, name: q.name, av: normAv(q.av), err: "" }; renderPlayers(); $("pform").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+  $("plist").querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { const q = players[b.dataset.edit]; pdel = null; pform = { edit: b.dataset.edit, name: q.name, av: normAv(q.av), maru: maruPick(q.maru), err: "" }; renderPlayers(); $("pform").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
   $("plist").querySelectorAll("[data-yes]").forEach(b => b.onclick = () => { pdel = null; removePlayer(b.dataset.yes); });
   $("plist").querySelectorAll("[data-no]").forEach(b => b.onclick = () => { pdel = null; renderPlayers(); });
   if ($("pinv")) $("pinv").onclick = inviteOpen;
-  if ($("pnew")) $("pnew").onclick = () => { pform = { name: "", av: AVATARS[list.length % AVATARS.length], err: "" }; renderPlayers(); $("pname").focus(); };
+  if ($("pnew")) $("pnew").onclick = () => { pform = { name: "", av: AVATARS[list.length % AVATARS.length], maru: null, err: "" }; renderPlayers(); $("pname").focus(); };
   if (pform) {
     $("pform").innerHTML = '<div class="pform">' + (pform.edit ? '<div class="ptitle2">' + esc(players[pform.edit] ? players[pform.edit].name : "") + ' の すがたを かえる</div>' : '') + '<label for="pname">なまえ</label><input id="pname" maxlength="10" autocomplete="off" value="' + esc(pform.name) + '" placeholder="あそびたい なまえを いれてね">' +
-      '<label>なかまを えらぶ</label><div class="avs">' + AVATARS.map(k => '<button data-av="' + k + '" aria-pressed="' + (pform.av === k) + '">' + avatarSVG(k) + CH[k].label + '</button>').join("") + '</div>' +
+      '<label>なかまを えらぶ</label><div class="avs">' + AVATARS.map(k => '<button data-av="' + k + '" aria-pressed="' + (pform.av === k) + '"' + (pform.av === k ? ' style="' + maruBg(maruOf(pform)) + '"' : "") + '>' + avatarSVG(k) + CH[k].label + '</button>').join("") + '</div>' +
+      '<label id="pmarul">うしろの 色を えらぶ</label><div class="marus" role="group" aria-labelledby="pmarul">' + MARU_NAME.map((n, i) => '<button type="button" data-maru="' + i + '" aria-pressed="' + (maruOf(pform) === i) + '"><i style="' + maruBg(i) + '"></i>' + n + '</button>').join("") + '</div>' +
       '<div class="err" id="perr">' + esc(pform.err) + '</div><div class="prow"><button class="ok" id="pok">' + (pform.edit ? "これに する" : "つくる") + '</button>' + (list.length ? '<button class="cancel" id="pcancel">やめる</button>' : "") + '</div></div>';
     $("pname").oninput = e => { pform.name = e.target.value; if (pform.err) { pform.err = ""; $("perr").textContent = ""; } };
     $("pname").onkeydown = e => { if (e.key === "Enter") $("pok").click(); };
     $("pform").querySelectorAll("[data-av]").forEach(b => b.onclick = () => { pform.av = b.dataset.av; renderPlayers(); });
+    $("pform").querySelectorAll("[data-maru]").forEach(b => b.onclick = () => { pform.maru = +b.dataset.maru; renderPlayers(); });
     $("pok").onclick = async () => {
       const name = pform.name.trim();
       if (!name) { pform.err = "なまえを いれてね"; $("perr").textContent = pform.err; $("pname").focus(); return; }
       if (Object.entries(players).some(([id, p]) => p.name === name && id !== pform.edit)) { pform.err = "おなじ なまえの プレイヤーが いるよ"; $("perr").textContent = pform.err; return; }
       if (pform.edit) {
-        const eid = pform.edit, av = pform.av, q = players[eid]; pform = null;
-        if (q) { players[eid] = { ...q, name, av, at: Date.now() }; pushPlayer(eid, x => ({ name: x.name, av: x.av, at: x.at })); }
+        const eid = pform.edit, av = pform.av, maru = pform.maru, q = players[eid]; pform = null;
+        if (q) { players[eid] = { ...q, name, av, maru, at: Date.now() }; pushPlayer(eid, x => ({ name: x.name, av: x.av, maru: maruPick(x.maru), at: x.at })); }
         renderPlayers(); renderChip(); if (eid === cur) renderAngler("happy");
         return;
       }
       const pid = newId();
-      players[pid] = { name, av: pform.av, book: {}, coins: 0, bait: {}, rodMax: 0, at: Date.now() };
+      players[pid] = { name, av: pform.av, maru: pform.maru, book: {}, coins: 0, bait: {}, rodMax: 0, at: Date.now() };
       pform = null; cur = pid; lsSet(LS_LAST, cur);
       showPlayers(false); renderAll(); resetStage();
-      await savePlayer(pid, { name, av: players[pid].av, book: {}, coins: 0, bait: {}, rodMax: 0, at: players[pid].at });
+      await savePlayer(pid, { name, av: players[pid].av, maru: players[pid].maru, book: {}, coins: 0, bait: {}, rodMax: 0, at: players[pid].at });
     };
     if ($("pcancel")) $("pcancel").onclick = () => { pform = null; renderPlayers(); };
   } else $("pform").innerHTML = "";
@@ -9852,18 +9859,20 @@ async function tkEnsure(keys, mine) { let n = 0;   // mine：ガチャ じしん
     let done; TK_PEND[k] = new Promise(r => done = r);
     const key = TK_GEN_V + (st === "nana" ? "n4" : "") + "_" + k; let o = await tkIdb(key);
     if (!o) { try { const ls = "umi_tk_" + key; o = JSON.parse(localStorage.getItem(ls) || "null"); if (o) { await tkIdb(key, o); localStorage.removeItem(ls); } } catch (e) {} }   // localStorage に あった ものは うつす
-    if (!o || !o.u) { /* 2026-11-22 ガチャの 演出中も、うらでの まとめ作りは しない（演出と 音楽が とちゅうで 止まっていた） */ if (document.body.dataset.tab === "tsuri" || fighting() || (!mine && !$("tkov").hidden)) { delete TK_PEND[k]; done(false); break; }   // 2026-11-22 つりの 画面では 新しく 作らない（1まい 作る あいだ 画面が 止まり、ゲージが ガタガタに なっていた）。ほかの 画面に うつったら つづきを 作る
+    if (!o || !o.u) { /* 2026-11-22 ガチャの 演出中も、うらでの まとめ作りは しない（演出と 音楽が とちゅうで 止まっていた） */ if (document.body.dataset.tab === "tsuri" || (!mine && keys.length > 1 && document.body.dataset.tab === "umi") || fighting() || (!mine && !$("tkov").hidden)) { delete TK_PEND[k]; done(false); break; }   // 2026-11-22 つりの 画面では 新しく 作らない（1まい 作る あいだ 画面が 止まり、ゲージが ガタガタに なっていた）。ほかの 画面に うつったら つづきを 作る
       o = await tkBake(id, st); if (o) tkIdb(key, o); }
     delete TK_PEND[k]; done(!!o); if (!o) continue;
     TK_GEN[k] = o.u; TK_GAR[id] = o.ar; tkFill(k); n++; } return n; }
 const TK_PEND = {};
-/* 2026-11-19 つり いがいの 画面（ずかん・ふしぎな海・どうぐ・たから）の とき、もっている シールで まだ 絵の ない ものを うらで 1まいずつ 作っておく。
+/* 2026-12-17 ふしぎな海と タイトルでも 作らない。生きものを JSで うごかして いるので、1まい 作る たびに 0.5秒ほど 止まり、ガタガタに 見えて いた（iPhoneの 録画を コマごとに 測った）。
+   2026-11-19 うごきの すくない 画面（ずかん・どうぐ・たから）の とき、もっている シールで まだ 絵の ない ものを うらで 1まいずつ 作っておく。
    つりの 画面・演出中・画面を さわっている あいだは 作らない（1まい 作る あいだ 画面が 少し 止まるため） */
 let tkIdleT = 0, tkTouchAt = 0;
 ["pointerdown", "touchstart", "wheel", "keydown"].forEach(e => addEventListener(e, () => { tkTouchAt = Date.now(); }, { passive: true, capture: true }));
 function tkIdleKick(ms = 2000) { tkEnsure.stop = false; clearTimeout(tkIdleT); tkIdleT = setTimeout(tkIdleStep, ms); }
 async function tkIdleStep() {
-  const p = tkMe(); if (!p || document.body.dataset.tab === "tsuri" || fighting() || document.hidden || !$("tkov").hidden) return;
+  const p = tkMe(); if (!p || document.body.dataset.tab === "tsuri" || document.body.dataset.tab === "umi" || fighting() || document.hidden || !$("tkov").hidden) return;
+  if (document.getElementById("ttl")) return tkIdleKick(3000);   // タイトルでも 生きものが およいで いるので 作らない
   if (Date.now() - tkTouchAt < 1500) return tkIdleKick(1500);
   const ks = Object.keys(p.seals || {}).concat((p.sealBook || []).flat().map(o => o.k), p.sealCover ? [p.sealCover] : []);
   const k = ks.find(k => !tkImg(k) && tkArtOk(k.split("|")[0]) && !TK_PEND[k.replace(/\|big$/, "")]); if (!k) return;
