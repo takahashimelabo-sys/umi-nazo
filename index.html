@@ -9412,7 +9412,7 @@ const umiSrc = s => umiImg[s.id] || (umiImg[s.id] = "data:image/svg+xml;charset=
 const umiZone = s => { umiSrc(s); if (umiSurf[s.id]) return "surf"; const b = s.king ? (byId(s.base) || s) : s; return ["float", "coin"].includes((b.a || {}).special) ? "surf" : (b.spot === "deep" || b.type === "deep") ? "deep" : "mid"; };
 const umiMode = s0 => { umiSrc(s0); if (umiSurf[s0.id]) return "float"; const s = s0.king ? (byId(s0.base) || s0) : s0; return umiMode0(s); };
 const umiMode0 = s => ["float", "coin"].includes((s.a || {}).special) ? "float" : s.kind === "jelly" ? "jelly" : ["crust", "uninamako", "kabuto", "worm", "polyp", "amph", "sponge"].includes(s.type) ? "walk" : s.type === "mollusc" ? "drift" : s.type === "turtle" ? "turtle" : UMI_SCHOOL.includes(s.id) ? "school" : "swim";
-const UMI_SK = .16;   // 空の 高さ（CSS の --sk と おなじ）
+let UMI_SK = .16;   // 空の 高さ（海の 高さの なんわりか）。2026-12-17 umiBuild で 画面の 空（.usky）を はかって きめる：CSS の --sk を かえても ずれない
 let UMI_Z = { surf: [.14, .18], mid: [.23, .55], deep: [.68, .9] }, umiUD = .62, umiS = 0, umiLw = 155;   // umiS＝生きものの 大きさの もと（画面が 大きくても 大きく なりすぎない） umiLw＝左の たなの はば
 function umiBands(list) {   // えらんだ 生きものの 数で、明るい 海と 深い 海の はばを わける（深い 海だけでも ごちゃつかない）
   const n = { mid: 0, deep: 0 }; list.forEach(s => { const z = umiZone(s); if (z !== "surf") n[z]++; });
@@ -9465,6 +9465,7 @@ function umiBuild() {
   umiS = Math.min(umiW, umiH * .8, 560); const uu = Math.max(.6, Math.min(1.5, umiW / 383, umiH / 720)); umiLw = Math.round(Math.max(155 * uu, Math.min(umiW * .38, 240 * uu)));
   $("ucol").style.setProperty("--uu", uu.toFixed(3)); $("ucol").style.setProperty("--dana", umiLw + "px");
   L.innerHTML = ""; umiA = []; umiPass = new Set(); umiLastP = null;
+  { const q = $("ucol").querySelector(".usky"); if (q && q.offsetHeight) UMI_SK = q.offsetHeight / umiH; }
   const list = umiSel(p).map(umiById).filter(Boolean); umiBands(list);
   const raw = c => 1.5 * Math.min(.36, .06 + Math.sqrt(c.cm) / 120), mx = Math.max(.01, ...list.map(raw));
   const few = Math.max(0, 8 - list.length) / 7;   // 少ない ときは 大きめに（広い 海が さびしく 見えない）
@@ -9517,7 +9518,7 @@ function umiStep(now) {
     else if (isP) { a.x += a.dir * v * dt; a.y += (H * (z0 + z1) / 2 - a.y) * .3 * dt; }
     else if (a.mode === "jelly" || a.mode === "drift") { a.x += a.dir * v * dt; if (a.x < half || a.x > W - half) a.dir = a.x < half ? 1 : -1; a.y = H * (z0 + (z1 - z0) * (.5 + .4 * Math.sin(t * .25 + a.ph))); }
     else { a.x += a.dir * v * dt; if (a.x < 0 && a.dir < 0 || a.x > W && a.dir > 0) a.dir *= -1;
-      let by = H * (z0 + (z1 - z0) * a.base); if (a.mode === "turtle" && (t * .05 + a.ph) % 1 < .15) by = H * (UMI_SK + .015);
+      let by = Math.max(H * (z0 + (z1 - z0) * a.base), H * (UMI_SK + .03) + half * .5); if (a.mode === "turtle" && (t * .05 + a.ph) % 1 < .15) by = H * (UMI_SK + .015);
       a.y += (by + Math.sin(t * .5 + a.ph) * H * .03 - a.y) * .6 * dt; }
     a.el.classList.toggle("flip", a.dir < 0);
     const sq = a.mode === "jelly" ? 1 + Math.sin(t * 1.4 + a.ph) * .05 : 1, kk = k / UMI_K;
