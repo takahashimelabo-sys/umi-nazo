@@ -103,7 +103,7 @@ html,body{touch-action:manipulation}
 </head>
 <body>
 <div id="topcap" aria-hidden="true"></div>
-<link rel="preload" as="image" href="bg/ttl-logo.webp?v=1">
+<script>window.ttlSoko = Math.random() < .5; document.write('<link rel="preload" as="image" href="bg/ttl-logo' + (ttlSoko ? "-ki" : "") + '.webp?v=1">');</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
 /* Layout: fishing stage on top (scene + one big action button), spot tabs above it, card zukan below. Wide: stage left, zukan right. Single deliberate sea-at-dusk theme. */
@@ -10275,15 +10275,34 @@ initTheme();
 <style>
 /* 2026-10-29 タイトル画面（大水槽）。動かすのは transform と opacity だけ */
 #ttl { position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif; }
-#ttl { background: #33699f; }
+/* 2026-12-17 タイトルは 2つ：「明るい 海」（v-umi）と「海の 底の 底」（v-soko）。ひらくたびに どちらかが 出る */
+#ttl.v-umi { background: #33699f; --bt: 82vh; } #ttl.v-soko { background: #2b3577; --bt: 100vh; }   /* --bt=あわが のぼる 高さ */
 #ttl .layer { position: absolute; inset: 0; pointer-events: none; }
 /* 2026-12-17 絵本の 表紙：海は「ふしぎな 海」と おなじ 部品（.ubg・.usky・.uwater…）と おなじ 空の 時間。ロゴは クレヨンの 切り絵 1まい（bg/ttl-logo.webp。tools/keshiki/ehon.js の ttlLogo） */
 #ttl .tumi { display: block !important; position: absolute; inset: 0; --uh: 100vh; --sk: max(96px, 17vh); --ud: 72vh; pointer-events: none; }
 @supports (height: 100svh) { #ttl .tumi { --uh: 100svh; --sk: max(96px, 17svh); --ud: 72svh; } }
 #ttl .tav { position: absolute; left: 3%; bottom: 23%; width: 34%; } #ttl .tav svg { display: block; width: 100%; height: auto; }
 #ttl .tumi .ushinden { opacity: .62; }
+/* 2026-12-17 タイトル その2「海の 底の 底」：はるか 上の 光から、うすい 青 → こい 青 → 紺へ 紙を かさねた ような 海。いちばん 下の すなに、さいごに あそんだ 子の キャラが ランタンを ともして 立つ。絵は bg/ttl-*.webp（tools/keshiki/ehon.js）。*/
+#ttl .fk { overflow: hidden; --t0: #a5e2dc; --t1: #56b3cf; background: linear-gradient(180deg, var(--t0) 0, var(--t1) 13%, #348abb 27%, #28609f 44%, #254284 62%, #232e6c 80%, #262a66 100%); }
+#ttl .fk > i { position: absolute; display: block; background: center / 100% 100% no-repeat; }
+#ttl .fk[data-band="mazume"] { --t0: #ffd9a6; --t1: #7fb6bf; } #ttl .fk[data-band="twilight"] { --t0: #a99bd6; --t1: #4f7fb8; } #ttl .fk[data-band="night"] { --t0: #8fa8dc; --t1: #3c6fae; }
+#ttl .fk .mado { right: 0; top: 0; width: max(100%, 400px); height: 15%; background-image: url("bg/ttl-mado.webp?v=1"); opacity: .8; } #ttl .fk[data-band="night"] .mado { opacity: .45; }
+#ttl .fk .hika { right: 0; top: 0; width: max(100%, 400px); height: 74%; background-image: url("bg/ttl-hikari.webp?v=1"); opacity: .34; } #ttl .fk[data-band="night"] .hika { opacity: .18; }
+#ttl .fk .so { left: 0; right: 0; height: 150px; background-position: center top; background-size: max(100%, 800px) 100%; } #ttl .fk .so1 { top: 21%; background-image: url("bg/ttl-so-1.webp?v=1"); opacity: .7; } #ttl .fk .so2 { top: 41%; background-image: url("bg/ttl-so-2.webp?v=1"); opacity: .7; } #ttl .fk .so3 { top: 60%; background-image: url("bg/ttl-so-3.webp?v=1"); opacity: .75; }
+#ttl .fk .iseki { right: 17%; bottom: calc(138px * var(--uu)); width: calc(196px * var(--uu)); height: calc(135px * var(--uu)); background-image: url("bg/umi-shinden.webp?v=1"); opacity: .5; }
+#ttl .fk .gake { bottom: calc(84px * var(--uu)); width: calc(150px * var(--uu)); height: calc(406px * var(--uu)); } #ttl .fk .gl { left: 0; background-image: url("bg/ttl-gake-l.webp?v=1"); } #ttl .fk .gr { right: 0; background-image: url("bg/ttl-gake-r.webp?v=1"); }
+#ttl .fk .oka { left: 0; right: 0; bottom: 0; height: calc(190px * var(--uu)); background-position: center top; background-size: max(100%, calc(760px * var(--uu))) 100%; background-image: url("bg/ttl-oka.webp?v=1"); }
+#ttl .fk .kami { inset: 0; background: url("bg/kami.webp?v=1") 0 0 / 256px 256px repeat; }
+#ttl .fk .yami { left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(180deg, transparent 0, #11174a59 55%, #0e123f99 100%); }
+#ttl .fhi { z-index: 4; --mx: 50%; --mb: max(112px * var(--uu), 8vh + 56px); }   /* キャラと ランタンは 生きものより 手まえ */
+#ttl .fme { position: absolute; left: calc(var(--mx) - 98px * var(--uu)); bottom: calc(var(--mb)); width: calc(64px * var(--uu)); } #ttl .fme svg { display: block; width: 100%; height: auto; }
+#ttl .akari { position: absolute; left: calc(var(--mx) - 34px * var(--uu)); bottom: calc(var(--mb)); width: calc(27px * var(--uu)); height: calc(34px * var(--uu)); background: url("bg/ttl-akari.webp?v=1") center / 100% 100% no-repeat; }
+#ttl .hono { position: absolute; left: calc(var(--mx) - 20px * var(--uu)); bottom: calc(var(--mb) + 15px * var(--uu)); width: calc(290px * var(--uu)); height: calc(250px * var(--uu)); margin: 0 0 calc(-125px * var(--uu)) calc(-145px * var(--uu)); border-radius: 50%; background: radial-gradient(circle, #ffe7a8cc 0, #ffcf7a80 22%, #ffb85a3d 46%, transparent 70%); will-change: opacity; animation: ttlAkari 5s ease-in-out infinite alternate; }
+@keyframes ttlAkari { from { opacity: .7; } to { opacity: 1; } }
+#ttl .sw2 .top { -webkit-mask-image: linear-gradient(#000 20%, transparent 47%); mask-image: linear-gradient(#000 20%, transparent 47%); }   /* 水面の 生きものは、下を 海に とかす */
 #ttl .bub { position: absolute; bottom: -20px; width: var(--z); height: var(--z); border-radius: 50%; border: 2px solid #fffaf0aa; background: #fffaf01f; will-change: transform; animation: ttlBub var(--d) linear infinite; animation-delay: var(--dl); }
-@keyframes ttlBub { from { transform: translate(0, 0); } 50% { transform: translate(8px, -41vh); } 94% { opacity: 1; } to { transform: translate(-6px, -82vh); opacity: 0; } }   /* あわは 水面で きえる */
+@keyframes ttlBub { from { transform: translate(0, 0); } 50% { transform: translate(8px, calc(var(--bt) * -.5)); } 94% { opacity: 1; } to { transform: translate(-6px, calc(var(--bt) * -1)); opacity: 0; } }
 /* B：大きな 海を たくさんの 魚が 泳ぐ（おくは 小さく うすく ゆっくり、手前は 大きく はやく）。一定の 速さで 流れる */
 #ttl .sw2 { position: absolute; left: 0; top: var(--y); will-change: transform; animation: ttlSwim var(--d) linear infinite; animation-delay: var(--dl); }
 #ttl .sw2 > div { width: var(--w); opacity: var(--o); animation: ttlWave var(--wd) ease-in-out infinite alternate; }
@@ -10329,18 +10348,18 @@ initTheme();
 #ttl.rest, #ttl.rest * { animation-play-state: paused !important; }   /* 3分 さわらないと 動きを 止めて 休む */
 #ttl .center { top: 45%; }   /* 人の 目は まん中より 少し 上を「まん中」と 感じるので 45% に */
 #ttl .lw { margin-top: calc(min(90vw, 440px, 54vh * 1.89) * -.27); }   /* ロゴの まん中を 画面の 高さの 45% に */
-@media (max-height: 499px) { #ttl .center { top: 40%; gap: 4px; } #ttl .tap { bottom: calc(4% + env(safe-area-inset-bottom, 0px)); } #ttl .tumi .udana { display: none; } }
+@media (max-height: 499px) { #ttl .center { top: 40%; gap: 4px; } #ttl .tap { bottom: calc(4% + env(safe-area-inset-bottom, 0px)); } #ttl .fhi { --mx: 27%; --mb: 100px * var(--uu); } #ttl .tumi .udana { display: none; } }
 </style>
 <script>
 (() => {
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const LOGO = '<img class="logo" src="bg/ttl-logo.webp?v=1" width="420" height="222" alt="うみのナゾずかん">';
+  const LOGO = k => '<img class="logo" src="bg/ttl-logo' + (k ? "-ki" : "") + '.webp?v=1" width="420" height="222" alt="うみのナゾずかん">';
   // 2026-11-02 タイトルに およがせる 生きもの（その 端末で さいごに 遊んだ 子が「タイトルで およがせる」に して いる とき）
   function ttlMine() { try { const p = players[cur]; if (!p || !p.umiTitle || !umiOpenOK(p)) return null; const L = umiSel(p).map(umiById).filter(Boolean); return L.length ? L : null; } catch (e) { return null; } }
   function ttlSig() { const L = ttlMine(); return (L ? cur + ":" + L.map(s => s.id).join(",") : "-") + "|" + (ttlMe() ? [ttlMe().av, ttlMe().hat] : ""); }
-  const ttlMe = () => { try { return players[cur] || null; } catch (e) { return null; } };   // さいごに あそんだ 子の キャラが、はしらの そばに 立つ
-  function patB() {
-    const W = window.innerWidth, H = window.innerHeight, SK = Math.max(96, H * .17), uu = Math.max(.6, Math.min(1.5, W / 383, H / 720)), dana = Math.round(Math.max(155 * uu, Math.min(W * .38, 240 * uu)));
+  const ttlMe = () => { try { return players[cur] || null; } catch (e) { return null; } };   // さいごに あそんだ 子の キャラが、海の そこに 立つ
+  function patB(soko) {   // soko：true=海の 底の 底、false=明るい 海
+    const W = window.innerWidth, H = window.innerHeight, uu = Math.max(soko ? .55 : .6, Math.min(1.5, W / 383, H / 720)), SK = Math.max(96, H * .17), dana = Math.round(Math.max(155 * uu, Math.min(W * .38, 240 * uu))), SOKO = H - 118 * uu;   // SK=明るい 海の 水面、SOKO=底の すなの 上（歩く 生きものの 足もと）
     // 絵は 1回だけ 画像に して（重さ対策）、動かすのは 位置と ゆれだけ
     const IMG = {}, img = id => { if (!IMG[id]) IMG[id] = umiSrc(umiById(id)); return IMG[id]; };   // ふしぎな 海と おなじ 絵（足もとの かげと、水面の 四角い 水は けして ある）
     const MINE = ttlMine();
@@ -10348,51 +10367,85 @@ initTheme();
     const BIG = ["jinbee", "manta", "shachi", "kuromaguro", "rouninaji"].filter(id => byId(id));
     const SZ = { jinbee: 2.4, manta: 1.8, shachi: 1.9, purplejelly: .9, kuromaguro: 1.4, rouninaji: 1.1, aoumigame: 1.1 };
     const pick = a => a[Math.floor(Math.random() * a.length)];
-    // 海：ふしぎな 海と おなじ 部品。空の 色も おなじ 時間で かわる
-    let band = "day", h = 12; try { h = curHour(); band = timeBand(h); } catch (e) {}
-    const me = ttlMe(), cel = (() => { const d = band === "day" || band === "mazume", t = d ? Math.min(1, Math.max(0, (h - 4) / 15)) : ((h + 6) % 24) / 12; return "left:" + (8 + Math.min(1, t) * 58).toFixed(1) + "%;top:" + ((.86 - Math.sin(Math.min(1, t) * Math.PI) * .42) * 100).toFixed(1) + "%"; })();
-    let o = '<div class="layer tumi t-umi" data-band="' + band + '" style="--uu:' + uu.toFixed(3) + ';--dana:' + dana + 'px"><div class="ubg"><div class="usky"><i class="ustars"></i><i class="uaur"></i><i class="ucel" style="' + cel + '"></i><i class="ukumo" style="left:30%;top:52%"></i><i class="ukumo b" style="left:62%;top:74%"></i><i class="ukumo b" style="left:10%;top:80%"></i></div>' +
-      '<div class="uwater"><i class="uhikari"></i><i class="ushinden"></i><i class="uhashira">' + (me ? '<span class="tav">' + avatarSVG(me.av, me.hat) + '</span>' : "") + '</i><i class="udana"></i></div><i class="uminamo"></i>' +
-      '<svg class="usuna" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 V22 Q50 6 110 16 T230 14 T330 18 T400 8 V60Z" fill="var(--us2)"/><path d="M0 60 V34 Q70 22 140 30 T280 28 T400 26 V60Z" fill="var(--us)"/></svg><i class="usoko l"></i><i class="usoko r"></i><i class="udark"></i><i class="ukami"></i></div></div><div class="layer">';
-    for (let k = 0; k < 14; k++) { const d = rnd(2.4, 5); o += '<i class="spk" style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(24, 80).toFixed(1) + '%;--z:' + rnd(2, 4).toFixed(1) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"></i>'; }
+    let band = "day", h = 12, o; try { h = curHour(); band = timeBand(h); } catch (e) {}
+    const me = ttlMe();
+    if (soko) {
+      // 海：はるか 上の 光 → 深さの かさなり → いせき・がけ・すな。上の 光の 色だけ 時間で かわる
+      o = '<div class="layer fk" data-band="' + band + '" style="--uu:' + uu.toFixed(3) + '"><i class="mado"></i><i class="hika"></i><i class="so so1"></i><i class="so so2"></i><i class="so so3"></i><i class="iseki"></i><i class="gake gl"></i><i class="gake gr"></i><i class="oka"></i><i class="kami"></i><i class="yami"></i></div>' +
+        '<div class="layer fhi" style="--uu:' + uu.toFixed(3) + '"><i class="hono"></i>' + (me ? '<span class="fme">' + avatarSVG(me.av, me.hat) + '</span>' : "") + '<i class="akari"></i></div><div class="layer">';
+    } else {
+      // 海：ふしぎな 海と おなじ 部品。空の 色も おなじ 時間で かわる
+      const cel = (() => { const d = band === "day" || band === "mazume", t = d ? Math.min(1, Math.max(0, (h - 4) / 15)) : ((h + 6) % 24) / 12; return "left:" + (8 + Math.min(1, t) * 58).toFixed(1) + "%;top:" + ((.86 - Math.sin(Math.min(1, t) * Math.PI) * .42) * 100).toFixed(1) + "%"; })();
+      o = '<div class="layer tumi t-umi" data-band="' + band + '" style="--uu:' + uu.toFixed(3) + ';--dana:' + dana + 'px"><div class="ubg"><div class="usky"><i class="ustars"></i><i class="uaur"></i><i class="ucel" style="' + cel + '"></i><i class="ukumo" style="left:30%;top:52%"></i><i class="ukumo b" style="left:62%;top:74%"></i><i class="ukumo b" style="left:10%;top:80%"></i></div>' +
+        '<div class="uwater"><i class="uhikari"></i><i class="ushinden"></i><i class="uhashira">' + (me ? '<span class="tav">' + avatarSVG(me.av, me.hat) + '</span>' : "") + '</i><i class="udana"></i></div><i class="uminamo"></i>' +
+        '<svg class="usuna" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 V22 Q50 6 110 16 T230 14 T330 18 T400 8 V60Z" fill="var(--us2)"/><path d="M0 60 V34 Q70 22 140 30 T280 28 T400 26 V60Z" fill="var(--us)"/></svg><i class="usoko l"></i><i class="usoko r"></i><i class="udark"></i><i class="ukami"></i></div></div><div class="layer">';
+    }
+    for (let k = 0; k < 14; k++) { const d = rnd(2.4, 5); o += '<i class="spk" style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(soko ? 30 : 24, 82).toFixed(1) + '%;--z:' + rnd(2, 4).toFixed(1) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"></i>'; }
     o += "</div>";
-    const YY = (y, hh) => SK + 14 + (H * .93 - SK - 14 - hh) * Math.max(0, Math.min(1, y / 97));
-    const fish = (id, sc, op, d, y) => { const w = 150 * (SZ[id] || 1) * sc, sf = (img(id), umiSurf[id]), top = sf ? SK + 3 - w * sf / 300 : YY(y, w / 2), right = Math.random() < .5, x0 = right ? -w - 20 : W + 20, x1 = right ? W + 20 : -w - 20;
-      return '<div class="sw2" style="--y:' + top.toFixed(0) + 'px;--x0:' + x0.toFixed(0) + 'px;--x1:' + x1.toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"><div style="--w:' + w.toFixed(0) + 'px;--o:' + op + ';--wd:' + rnd(2.4, 4).toFixed(1) + 's"><div style="--f:' + (right ? 1 : -1) + '"><img alt="" src="' + img(id) + '"></div></div></div>'; };
+    const YY = (y, hh) => soko ? 8 + (SOKO - 20 - hh) * Math.max(0, Math.min(1, y / 100)) : SK + 14 + (H * .93 - SK - 14 - hh) * Math.max(0, Math.min(1, y / 97));   // 0=いちばん 上、100=すなの すぐ 上
+    const fish = (id, sc, op, d, y) => { const w = 150 * (SZ[id] || 1) * sc, sf = (img(id), umiSurf[id]), top = sf ? (soko ? 10 : SK + 3 - w * sf / 300) : soko && y >= 100 ? SOKO + (y - 100) * uu - w * .44 : YY(y, w / 2), right = Math.random() < .5, x0 = right ? -w - 20 : W + 20, x1 = right ? W + 20 : -w - 20;
+      return '<div class="sw2" style="--y:' + top.toFixed(0) + 'px;--x0:' + x0.toFixed(0) + 'px;--x1:' + x1.toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"><div style="--w:' + w.toFixed(0) + 'px;--o:' + op + ';--wd:' + rnd(2.4, 4).toFixed(1) + 's"><div style="--f:' + (right ? 1 : -1) + '"><img alt="" ' + (sf && soko ? 'class="top" ' : "") + 'src="' + img(id) + '"></div></div></div>'; };
     const school = (id, n, sc, op, d, y) => { const w = 150 * sc, sw = w * 7, sh = w * 2.6, right = Math.random() < .5, x0 = right ? -sw : W, x1 = right ? W + 20 : -sw - 20;
       let g = '<div class="school" style="--y:' + YY(y, sh).toFixed(0) + 'px;--sw:' + sw.toFixed(0) + 'px;--sh:' + sh.toFixed(0) + 'px;--x0:' + x0.toFixed(0) + 'px;--x1:' + x1.toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"><div style="position:absolute;inset:0;transform:scaleX(' + (right ? 1 : -1) + ')">';   // 2026-10-29 むきは 内がわの 箱で 反転（img の transform は ゆれに 上書きされて いた）
       for (let k = 0; k < n; k++) g += '<img alt="" src="' + img(id) + '" style="left:' + rnd(0, sw - w).toFixed(0) + 'px;top:' + rnd(0, sh - w / 2).toFixed(0) + 'px;--w:' + (w * rnd(.85, 1.1)).toFixed(0) + 'px;--o:' + op + ';--wd:' + rnd(1.8, 3).toFixed(1) + 's">';
       return g + "</div></div>"; };
-    // おく
-    o += '<div class="layer" style="z-index:1">';
-    if (!MINE) for (let k = 0; k < 8; k++) o += fish(pick(TROP), rnd(.2, .3), .45, rnd(48, 64), rnd(6, 88));   // 2026-10-29 魚を 半分に
-    if (byId("maiwashi")) o += school("maiwashi", 13, .14, .5, 56, rnd(10, 30)) + school("maiwashi", 11, .14, .45, 64, rnd(55, 75));
-    o += '</div><div class="layer" style="z-index:2">';
-    if (MINE) {   // 自分の ふしぎな 海の 生きもの：大きさで 前と 中に わける。歩く 生きものは 底を ゆっくり、クラゲは ただよう
-      const n = MINE.length; let front = "";
-      MINE.forEach((s, i) => { const b = s.king ? (byId(s.base) || s) : s, cm = s.cm, mode = umiMode0(b), z = (cm >= 1000 ? 2.3 : cm >= 300 ? 1.7 : cm >= 100 ? 1.15 : cm >= 30 ? .8 : .6) * (b.kind === "jelly" ? .9 : 1);
-        SZ[s.id] = z; const slow = mode === "walk" || mode === "jelly" || mode === "drift" || mode === "float", y = mode === "walk" ? rnd(93, 97) : mode === "float" ? rnd(4, 10) : 6 + (i + rnd(.1, .9)) / n * 80;
-        const h = fish(s.id, z >= 1.7 ? .9 : 1, 1, slow ? rnd(70, 100) : rnd(26, 40), y); if (z >= 1.7) front += h; else o += h; });
-      o += '</div><div class="layer" style="z-index:3">' + front + '</div>';
+    if (soko) {
+      // 深さ：うすい 青は あさい 海、まん中は 沖、こい 青は 深海。生きものは じっさいに すむ 深さの じゅんに ならぶ
+      const DEEP = ["chouchinankou", "coelacanth", "kinmedai", "akafuusen", "demenigisu", "tengaihata", "blobfish", "orangeroughy"].filter(id => byId(id)), TADA = ["akachouchinkurage", "nijikurage", "kamuri", "mendako", "juumonjidako"].filter(id => byId(id)), ARUKU = ["takaashigani", "daiougusoku", "senjunamako"].filter(id => byId(id));
+      const mix = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(v => v[1]);
+      Object.assign(SZ, { daiouika: 2.1, daiou: 1, coelacanth: 1.15, tengaihata: 1.25, takaashigani: 1, daiougusoku: .55, senjunamako: .45, mendako: .7, juumonjidako: .6, akachouchinkurage: .6, nijikurage: .5, kamuri: .5, demenigisu: .65, kinmedai: .75 });
+      o += '<div class="layer" style="z-index:1">';
+      if (!MINE) for (let k = 0; k < 7; k++) o += fish(pick(TROP), rnd(.2, .3), .75, rnd(48, 64), rnd(1, 22));
+      if (byId("maiwashi")) o += school("maiwashi", 13, .14, .6, 56, rnd(4, 14)) + school("maiwashi", 11, .14, .5, 64, rnd(18, 30));
+      o += '</div><div class="layer" style="z-index:3">';
+      if (MINE) {   // 自分の ふしぎな 海の 生きもの：大きさで 前と 中に わける。あさい 海 → 沖 → 深海の じゅんに 上から ならべる。歩く 生きものは 底を ゆっくり、クラゲは ただよう
+        const n = MINE.length, dep = s => { const t = s.hab || ""; return s.type === "deep" || /深海|深い/.test(t) ? 2 : /沖|外洋|大洋/.test(t) ? 1 : 0; }; let front = "";
+        mix(MINE).map(s => [s, s.king ? (byId(s.base) || s) : s]).sort((p, q) => dep(p[1]) - dep(q[1])).forEach(([s, b], i) => { const cm = s.cm, mode = umiMode0(b), z = (cm >= 1000 ? 2.3 : cm >= 300 ? 1.7 : cm >= 100 ? 1.15 : cm >= 30 ? .8 : .6) * (b.kind === "jelly" ? .9 : 1);
+          SZ[s.id] = z; const slow = mode === "walk" || mode === "jelly" || mode === "drift" || mode === "float", y = mode === "walk" ? rnd(100, 112) : mode === "float" ? rnd(1, 5) : 4 + (i + rnd(.1, .9)) / n * 88;
+          const h = fish(s.id, z >= 1.7 ? .9 : 1, 1, slow ? rnd(70, 100) : rnd(26, 40), y); if (z >= 1.7) front += h; else o += h; });
+        o = o + '</div><div class="layer" style="z-index:3">' + front + '</div>';
+      } else {
+        for (let k = 0; k < 4; k++) o += fish(pick(TROP), rnd(.38, .5), .95, rnd(30, 42), rnd(2, 24));
+        if (byId("kingyohanadai")) o += school("kingyohanadai", 6, .24, .95, 34, rnd(6, 20));
+        o += fish(pick(["kuromaguro", "manta", "shachi"].filter(id => byId(id))), .8, 1, 26, 26) + fish("jinbee", .95, 1, 40, 42);
+        if (byId("daiouika")) o += fish("daiouika", .9, 1, 46, 63);
+        mix(DEEP).slice(0, 4).forEach((id, i) => { o += fish(id, rnd(.62, .78), 1, rnd(36, 50), 66 + i * 8 + rnd(0, 5)); });
+        mix(TADA).slice(0, 3).forEach((id, i) => { o += fish(id, rnd(.8, 1), 1, rnd(80, 110), 56 + i * 13 + rnd(0, 8)); });
+        mix(ARUKU).slice(0, 2).forEach((id, i) => { o += fish(id, .9, 1, rnd(90, 120), 100 + i * 9); });
+        o += "</div>";
+      }
     } else {
-    for (let k = 0; k < 8; k++) o += fish(pick(TROP), rnd(.4, .58), .8, rnd(28, 40), rnd(4, 90));
-    if (byId("debasuzumedai")) o += school("debasuzumedai", 7, .26, .9, 34, rnd(60, 78));
-    if (byId("kingyohanadai")) o += school("kingyohanadai", 6, .3, .9, 30, rnd(12, 30));
-    if (byId("purplejelly")) o += fish("purplejelly", .85, .9, rnd(70, 90), rnd(15, 40)) + fish("purplejelly", .6, .75, rnd(80, 100), rnd(55, 75));   // 2026-10-29 クラゲは ゆっくり ただよう
-    o += '</div><div class="layer" style="z-index:3">';
-    o += fish("jinbee", 1, 1, 34, 52) + fish(BIG[1] || "jinbee", .95, 1, 26, 22);
-    for (let k = 0; k < 3; k++) o += fish(k < 2 ? pick(BIG.filter(id => id !== "jinbee" && id !== BIG[1])) : pick(TROP),   /* ジンベエは 1ぴきだけ */ k < 2 ? rnd(.7, .9) : rnd(.8, 1), 1, rnd(16, 24), rnd(8, 86));
-    o += "</div>";
+      // おく
+      o += '<div class="layer" style="z-index:1">';
+      if (!MINE) for (let k = 0; k < 8; k++) o += fish(pick(TROP), rnd(.2, .3), .45, rnd(48, 64), rnd(6, 88));   // 2026-10-29 魚を 半分に
+      if (byId("maiwashi")) o += school("maiwashi", 13, .14, .5, 56, rnd(10, 30)) + school("maiwashi", 11, .14, .45, 64, rnd(55, 75));
+      o += '</div><div class="layer" style="z-index:2">';
+      if (MINE) {   // 自分の ふしぎな 海の 生きもの：大きさで 前と 中に わける。歩く 生きものは 底を ゆっくり、クラゲは ただよう
+        const n = MINE.length; let front = "";
+        MINE.forEach((s, i) => { const b = s.king ? (byId(s.base) || s) : s, cm = s.cm, mode = umiMode0(b), z = (cm >= 1000 ? 2.3 : cm >= 300 ? 1.7 : cm >= 100 ? 1.15 : cm >= 30 ? .8 : .6) * (b.kind === "jelly" ? .9 : 1);
+          SZ[s.id] = z; const slow = mode === "walk" || mode === "jelly" || mode === "drift" || mode === "float", y = mode === "walk" ? rnd(93, 97) : mode === "float" ? rnd(4, 10) : 6 + (i + rnd(.1, .9)) / n * 80;
+          const h = fish(s.id, z >= 1.7 ? .9 : 1, 1, slow ? rnd(70, 100) : rnd(26, 40), y); if (z >= 1.7) front += h; else o += h; });
+        o += '</div><div class="layer" style="z-index:3">' + front + '</div>';
+      } else {
+      for (let k = 0; k < 8; k++) o += fish(pick(TROP), rnd(.4, .58), .8, rnd(28, 40), rnd(4, 90));
+      if (byId("debasuzumedai")) o += school("debasuzumedai", 7, .26, .9, 34, rnd(60, 78));
+      if (byId("kingyohanadai")) o += school("kingyohanadai", 6, .3, .9, 30, rnd(12, 30));
+      if (byId("purplejelly")) o += fish("purplejelly", .85, .9, rnd(70, 90), rnd(15, 40)) + fish("purplejelly", .6, .75, rnd(80, 100), rnd(55, 75));   // 2026-10-29 クラゲは ゆっくり ただよう
+      o += '</div><div class="layer" style="z-index:3">';
+      o += fish("jinbee", 1, 1, 34, 52) + fish(BIG[1] || "jinbee", .95, 1, 26, 22);
+      for (let k = 0; k < 3; k++) o += fish(k < 2 ? pick(BIG.filter(id => id !== "jinbee" && id !== BIG[1])) : pick(TROP),   /* ジンベエは 1ぴきだけ */ k < 2 ? rnd(.7, .9) : rnd(.8, 1), 1, rnd(16, 24), rnd(8, 86));
+      o += "</div>";
+      }
     }
     let bubs = '<div class="layer" style="z-index:4">'; for (let i = 0; i < 8; i++) { const d = rnd(9, 16); bubs += '<i class="bub" style="left:' + rnd(2, 96).toFixed(1) + '%;--z:' + rnd(6, 14).toFixed(0) + 'px;--d:' + d.toFixed(1) + 's;--dl:-' + rnd(0, d).toFixed(1) + 's"></i>'; } bubs += "</div>";
-    return o + bubs + '<div class="center"><div class="lw">' + LOGO + '</div>' + '<div class="tag">ふしぎな 海で、ナゾが まっている</div></div>';
+    return o + bubs + '<div class="center"><div class="lw">' + LOGO(soko) + '</div>' + '<div class="tag">ふしぎな 海で、ナゾが まっている</div></div>';
   }
 
   // ひらくたびに 出る タイトル。タップで 消えて ゲームへ（音も ここで 目ざめる）
   function showTitle(fromBtn) {
     if (document.getElementById("ttl")) return;
-    const ov = document.createElement("div"); ov.id = "ttl"; ov.className = "pb"; ov.setAttribute("role", "button"); ov.setAttribute("aria-label", "うみのナゾずかん タップして はじめる");
-    ov.innerHTML = patB() + '<div class="tap">タップして はじめる</div><button class="ttlsnd" type="button" aria-label="おとを ならす"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5q2.2 3.5 0 7M18.6 6q4 6 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>おと</button>';
+    const ov = document.createElement("div"); ov.id = "ttl"; const soko = fromBtn === true ? Math.random() < .5 : !!window.ttlSoko; ov.dataset.v = soko ? "soko" : "umi"; ov.className = "pb v-" + ov.dataset.v; ov.setAttribute("role", "button"); ov.setAttribute("aria-label", "うみのナゾずかん タップして はじめる");
+    ov.innerHTML = patB(soko) + '<div class="tap">タップして はじめる</div><button class="ttlsnd" type="button" aria-label="おとを ならす"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5q2.2 3.5 0 7M18.6 6q4 6 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>おと</button>';
     // スマホは さいしょに タップするまで 音を 出せないので、タイトルだけ 先に 音を つける ボタン
     const sbn = ov.querySelector(".ttlsnd");
     const sndOn = () => { try { if (typeof BGM !== "undefined" && BGM.on && BGM.song === "minato" && SFX.ctx() && SFX.ctx().state === "running") sbn.hidden = true; } catch (er) {} };
@@ -10411,7 +10464,7 @@ initTheme();
   }
   window.showTitle = showTitle;
   window.ttlRefresh = () => { const ov = document.getElementById("ttl"); if (!ov || ov.dataset.leaving || ov.classList.contains("go") || ov.dataset.sig === ttlSig()) return;
-    ov.querySelectorAll(":scope > .layer, :scope > .center").forEach(e => e.remove()); ov.insertAdjacentHTML("afterbegin", patB()); ov.dataset.sig = ttlSig(); };
+    ov.querySelectorAll(":scope > .layer, :scope > .center").forEach(e => e.remove()); ov.insertAdjacentHTML("afterbegin", patB(ov.dataset.v === "soko")); ov.dataset.sig = ttlSig(); };
   window.addEventListener("pointerdown", e => { const t = document.getElementById("ttl"); if (t && t.contains(e.target) && !e.target.closest(".ttlsnd")) t.dataset.leaving = "1"; }, true);
   showTitle();
   // 2026-10-29 タイトルに もどる：ボタンと、上の ロゴを タップ
