@@ -1067,7 +1067,7 @@ setInterval(() => { if (!pill) return; const busy = ["gift", "modal"].some(id =>
 /* 2026-12-16 ベーリング海の 港（試験版だけ・ためし）。港の 町は bering.js に わけて、船に のった ときだけ よみこむ（島の 町は 重く しない） */
 const SHIP_OK = typeof portGo === "function";   // 2026-12-18 ベーリング海の 船は 試験版だけ（港の しくみが index.html に ある ときだけ 船を 出す。家族版も おなじ town.js を つかう）
 let portNow = null;   // いま いる 港（null＝島の 町）
-function loadPort(k) { if (window.UmiPorts && window.UmiPorts[k]) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = (/^yashiki/.test(k) ? "yashiki" : k) + ".js?v=" + (/^yashiki/.test(k) ? "20261219k" : "20261216d"); sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
+function loadPort(k) { if (window.UmiPorts && window.UmiPorts[k]) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = (/^yashiki/.test(k) ? "yashiki" : k) + ".js?v=" + (/^yashiki/.test(k) ? "20261219n" : "20261216d"); sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
 function loadGlobe() { if (window.UmiGlobe) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = "globe.js?v=20261216b"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function sail(to, start) {   // 船の 旅：地球儀（globe.js）の 上を 船が すすみ、ついた 海が 光る。つぎの 町は、船が ついて 地球儀が 止まってから 作る（動きが かたまって 見えない ように）
@@ -1091,7 +1091,8 @@ function yskPick() { let b = 0; try { b = Math.min(4, ((players[cur] || {}).obk 
   const bs = "font:inherit;font-weight:900;font-size:17px;padding:12px 18px;border:0;border-radius:999px;cursor:pointer;min-width:260px;";
   ov.innerHTML = '<b style="font-size:22px">どこから はじめる？</b><small style="font-size:13px;opacity:.75;margin-bottom:6px">石灯籠に あかりが ついた 層から はじめられるよ' + (test ? "<br>（しけんばんは どの 層でも）" : "") + "</small>" + L.slice(0, top + 1).map((x, i) => '<button type="button" data-i="' + i + '" style="' + bs + (i === b ? "background:#ffd88a;color:#4a3460" : "background:#fff4e0;color:#4a3460") + '">' + x[2] + (i === b && b ? "（つづき）" : "") + "</button>").join("") + '<button type="button" data-i="-1" style="' + bs + 'background:none;color:#f4ecff;border:2px solid #f4ecff66">やめる</button>';
   ov.querySelectorAll("button").forEach(bt => bt.onclick = () => { ov.remove(); const i = +bt.dataset.i; if (i >= 0) goHouse(L[i][0], L[i][1]); else openTown({ at: "obake" }); }); document.body.appendChild(ov); }
-function goHouse(to, at) { const ov = document.createElement("div"); ov.className = "twnhouse"; ov.setAttribute("role", "status");
+function goHouse(to, at) { warmUp();   // 12/19 タップの うちに 音を あたためて、つぎの 階で すぐ 曲が ながれる ように
+  const ov = document.createElement("div"); ov.className = "twnhouse"; ov.setAttribute("role", "status");
   ov.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-content:center;gap:6px;text-align:center;background:#1e1a32;color:#f4ecff;font-weight:900;transition:opacity .6s";
   ov.innerHTML = '<b style="font-size:24px">' + (to === "yashikie" ? "クジラの せなかに のって、ふかく……" : at === "ddown" ? "クジラの せなかに のって、上へ……" : (to === "yashikib" && at === "bup") || (to === "yashikic" && at === "cup") || to === "yashikid" ? "こつ、こつ…　かいだんを おりる" : at === "ydown" || at === "bdown" || at === "cdown" ? "かいだんを のぼる" : to ? "ぎいい…　とびらが あいた" : "そとへ でよう") + '</b><small style="font-size:15px;opacity:.85">' + (to === "yashikie" ? "クラゲの おばけやしき 第5層" : to === "yashikid" ? "クラゲの おばけやしき 第4層" : to === "yashikic" ? "クラゲの おばけやしき 第3層" : to === "yashikib" ? "クラゲの おばけやしき 第2層" : to ? "クラゲの おばけやしき 第1層" : "まちへ もどるよ") + "</small>"; document.body.appendChild(ov);
   let gone = false; const end = () => { if (gone) return; gone = true; setTimeout(() => { ov.style.opacity = 0; setTimeout(() => ov.remove(), 650); }, 350); };
@@ -1139,7 +1140,7 @@ function build(root, opts) {
   let alive = true, raf = 0; const offs = [];
   const on = (t, ev, fn) => { t.addEventListener(ev, fn); offs.push(() => t.removeEventListener(ev, fn)); };
   function stop() { if (!alive) return; alive = false; cancelAnimationFrame(raf); offs.forEach(f => f());
-    try { if (AC) { const a = AC; tuneStop(); master.gain.setTargetAtTime(0, a.currentTime, .08); setTimeout(() => { try { a.close(); } catch (e) {} }, 500); } } catch (e) {}   // ぷつっと 切れない ように、しずかに して から とじる
+    try { portBgmOff(); } catch (e) {} try { if (AC) { const a = AC; tuneStop(); master.gain.setTargetAtTime(0, a.currentTime, .08); setTimeout(() => { try { a.close(); } catch (e) {} }, 500); } } catch (e) {}   // ぷつっと 切れない ように、しずかに して から とじる
     try { rtA && rtA.dispose(); rtB && rtB.dispose(); } catch (e) {}
     try { S.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } catch (e) {}
     try { R.dispose(); R.forceContextLoss(); } catch (e) {}
@@ -1898,12 +1899,19 @@ let AC = null, master = null, noiseBuf = null, waveG = null, soundOn = true;
 try { soundOn = localStorage.getItem("toySound") !== "0"; } catch (e) {}
 const sndBtn = $("#twn-snd"); const setSndBtn = () => { sndBtn.setAttribute("aria-pressed", soundOn); sndBtn.textContent = soundOn ? "おと" : "おと なし"; }; setSndBtn();
 sndBtn.onclick = () => { soundOn = !soundOn; try { localStorage.setItem("toySound", soundOn ? "1" : "0"); } catch (e) {} setSndBtn(); initAudio(); if (master) master.gain.value = soundOn ? .8 : 0; tuneGo(); };
-function initAudio() { try { if (AC) { if (AC.state !== "running") AC.resume(); return; } if (!PORT && warmAC && warmAC.state !== "closed") { AC = warmAC; warmAC = null; if (AC.state !== "running") AC.resume(); } else AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = soundOn ? .8 : 0; master.connect(AC.destination);
+function initAudio() { try { if (AC) { if (AC.state !== "running") AC.resume(); return; } if ((!PORT || PORT.bgm) && warmAC && warmAC.state !== "closed") { AC = warmAC; warmAC = null; if (AC.state !== "running") AC.resume(); } else AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = soundOn ? .8 : 0; master.connect(AC.destination);
   noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   const src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true; const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420; waveG = AC.createGain(); waveG.gain.value = 0; src.connect(lp).connect(waveG).connect(master); src.start(); } catch (e) { AC = null; } }
 // まちの 曲：「おと」と、ゲームの「きょく」の どちらも オンの ときだけ。クイズや クラゲの あいだは 小さく、おんがくの いえでは とめる
 const TUNE_V = .2; let tuneSrc = null, tuneG = null, tuneReady = false;
-function tuneGo() { const want = tuneReady && alive && !PORT && soundOn && $("#twn-hall").hidden && typeof BGM !== "undefined" && BGM.on; if (!want) { tuneStop(); return; } tunePlay(TUNE_V); }
+function tuneGo() { const base = tuneReady && alive && soundOn && $("#twn-hall").hidden && typeof BGM !== "undefined" && BGM.on;
+  if (PORT && PORT.bgm) { if (base) portBgmOn(); else portBgmOff(); return; }   // 12/19 屋内（おばけやしき）は その 場所の 曲
+  const want = base && !PORT; if (!want) { tuneStop(); return; } tunePlay(TUNE_V); }
+// 12/19 屋内の 曲（おばけやしきに いったん 使って いない「しずむ しんでん」を。作るのは こんど）。ゲームの 音の しくみ（UmiBGM）で ならす
+let portPl = null, portG = null;
+function portBgmOn() { if (!AC || portPl || !window.UmiBGM || !UmiBGM.SONGS || !UmiBGM.SONGS[PORT.bgm]) return; portG = AC.createGain(); portG.gain.value = .45; portG.connect(AC.destination); const g = portG;
+  portPl = UmiBGM.player(new Proxy(AC, { get: (t, k) => k === "destination" ? g : (typeof t[k] === "function" ? t[k].bind(t) : t[k]) })); try { portPl.play(PORT.bgm); } catch (e) { portPl = null; } }
+function portBgmOff() { if (!portPl) return; try { portPl.stop(); } catch (e) {} portPl = null; try { portG.disconnect(); } catch (e) {} portG = null; }
 function tunePlay(v) { if (!AC || tuneSrc) return;
   if (!tuneBuf) { loadTune(AC).then(() => { if (alive) v === TUNE_V ? tuneGo() : hallId === "hiru" && tunePlay(v); }, () => {}); return; }   // よみこめなくても、まちは あそべる
   const M = window.UmiMachiBgm, t = AC.currentTime; tuneG = AC.createGain(); tuneG.gain.setValueAtTime(0, t); tuneG.gain.linearRampToValueAtTime(v, t + .4); tuneG.connect(AC.destination);
@@ -2212,7 +2220,7 @@ $("#twn-back").onclick = () => stop();
         if (!free(x, z) || zoneY(x, z) == null || people.some(q => q !== p && !q.me && Math.hypot(q.pos.x - x, q.pos.z - z) < 1.6)) continue; const d = Math.hypot(x - p.pos.x, z - p.pos.z); if (d < bd) { bd = d; best = [x, z]; } }
       if (best) { p.pos.set(best[0], zoneY(best[0], best[1]), best[1]); p.t.g.position.copy(p.pos); p.lastPrint.copy(p.pos); if (p.home) p.home.set(best[0], 0, best[1]); } } }
   if (location.protocol === "file:" || location.hostname === "localhost") window.__twnOcc = () => OCC.map(o => [o.ms.length, o.b.map(v => +v.toFixed(1)).join(), +o.top.toFixed(1), o.k, o.ms.map(m => m.userData.solid === mOcc ? "w" : m.userData.solid === mOccP ? "p" : m.userData.solid.map ? "t" : "#" + m.userData.solid.color.getHexString()).join(" ")]); window.__twnTp = (x, z, yaw) => { me.pos.set(x, zoneY(x, z), z); camTgt.copy(me.pos); if (yaw !== undefined) camYaw = camYawT = yaw; let c = 0, n = 0; S.traverseVisible(o => { if (o.isMesh || o.isSprite) { c++; const q = o.geometry; n += (q.index ? q.index.count : q.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); } }); return { fps: fpsEl.textContent, parts: c, tris: Math.round(n) }; };
-  $("#twn-load").classList.add("done"); raf = requestAnimationFrame(frame); tuneReady = true; if (!PORT) { if (warmAC) initAudio(); tuneGo(); } if (opts.onReady) opts.onReady();
+  $("#twn-load").classList.add("done"); raf = requestAnimationFrame(frame); tuneReady = true; if (!PORT || PORT.bgm) { if (warmAC) initAudio(); tuneGo(); } if (opts.onReady) opts.onReady();
 })();
 
   return stop;
