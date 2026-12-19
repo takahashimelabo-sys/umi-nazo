@@ -1067,7 +1067,7 @@ setInterval(() => { if (!pill) return; const busy = ["gift", "modal"].some(id =>
 /* 2026-12-16 ベーリング海の 港（試験版だけ・ためし）。港の 町は bering.js に わけて、船に のった ときだけ よみこむ（島の 町は 重く しない） */
 const SHIP_OK = typeof portGo === "function";   // 2026-12-18 ベーリング海の 船は 試験版だけ（港の しくみが index.html に ある ときだけ 船を 出す。家族版も おなじ town.js を つかう）
 let portNow = null;   // いま いる 港（null＝島の 町）
-function loadPort(k) { if (window.UmiPorts && window.UmiPorts[k]) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = (/^yashiki/.test(k) ? "yashiki" : k) + ".js?v=" + (/^yashiki/.test(k) ? "20261219p" : "20261216d"); sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
+function loadPort(k) { if (window.UmiPorts && window.UmiPorts[k]) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = (/^yashiki/.test(k) ? "yashiki" : k) + ".js?v=" + (/^yashiki/.test(k) ? "20261219q" : "20261216d"); sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
 function loadGlobe() { if (window.UmiGlobe) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = "globe.js?v=20261216b"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function sail(to, start) {   // 船の 旅：地球儀（globe.js）の 上を 船が すすみ、ついた 海が 光る。つぎの 町は、船が ついて 地球儀が 止まってから 作る（動きが かたまって 見えない ように）
@@ -1084,20 +1084,20 @@ function sail(to, start) {   // 船の 旅：地球儀（globe.js）の 上を �
 /* 2026-12-18 クラゲの おばけやしき：まちの おやしきの 戸を あけると、中の 第1層（yashiki.js）へ。中は 港と おなじ しくみで 作る（はいる ときだけ よみこむ） */
 // 12/19 試験版だけ（港の しくみ portGo が ある 版）：おばけやしきの 入り口で、どの 層から はじめるかを えらぶ
 function yskPick() { let b = 0; try { b = Math.min(4, ((players[cur] || {}).obk || {}).b || 0); } catch (e) {}
-  const test = typeof portGo === "function", top = test ? 4 : b; if (!top) { goHouse("yashiki", "yout"); return; }   // まだ セーブが ない ときは、いつもの とおり 第1層へ
+  const test = typeof portGo === "function", top = test ? 4 : b; if (!top) { goHouse("yashiki", "yout"); return; } houseGoing = true;   // えらぶ あいだも つりの 曲は とめた まま   // まだ セーブが ない ときは、いつもの とおり 第1層へ
   const ov = document.createElement("div"); ov.id = "ysk-pick"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "どこから はじめる？");
   ov.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-content:center;gap:10px;padding:20px;text-align:center;background:#1e1a32;color:#f4ecff;font-weight:900";
   const L = [["yashiki", "yout", "第1層・しずんだ おやしき"], ["yashikib", "bup", "第2層・やしきの ちかぐら"], ["yashikic", "cup", "第3層・わだつみの もん"], ["yashikid", "dup", "第4層・クジラの ねどこ"], ["yashikie", "eup", "第5層・ダイオウイカの ひろま"]];
   const bs = "font:inherit;font-weight:900;font-size:17px;padding:12px 18px;border:0;border-radius:999px;cursor:pointer;min-width:260px;";
   ov.innerHTML = '<b style="font-size:22px">どこから はじめる？</b><small style="font-size:13px;opacity:.75;margin-bottom:6px">石灯籠に あかりが ついた 層から はじめられるよ' + (test ? "<br>（しけんばんは どの 層でも）" : "") + "</small>" + L.slice(0, top + 1).map((x, i) => '<button type="button" data-i="' + i + '" style="' + bs + (i === b ? "background:#ffd88a;color:#4a3460" : "background:#fff4e0;color:#4a3460") + '">' + x[2] + (i === b && b ? "（つづき）" : "") + "</button>").join("") + '<button type="button" data-i="-1" style="' + bs + 'background:none;color:#f4ecff;border:2px solid #f4ecff66">やめる</button>';
-  ov.querySelectorAll("button").forEach(bt => bt.onclick = () => { ov.remove(); const i = +bt.dataset.i; if (i >= 0) goHouse(L[i][0], L[i][1]); else openTown({ at: "obake" }); }); document.body.appendChild(ov); }
-function goHouse(to, at) { warmUp();   // 12/19 タップの うちに 音を あたためて、つぎの 階で すぐ 曲が ながれる ように
+  ov.querySelectorAll("button").forEach(bt => bt.onclick = () => { ov.remove(); const i = +bt.dataset.i; if (i >= 0) goHouse(L[i][0], L[i][1]); else openTown({ at: "obake" }).then(() => { houseGoing = false; mainBgmBack(); }); }); document.body.appendChild(ov); }
+function goHouse(to, at) { warmUp(); houseGoing = true;   // 12/19 タップの うちに 音を あたためて、つぎの 階で すぐ 曲が ながれる ように
   const ov = document.createElement("div"); ov.className = "twnhouse"; ov.setAttribute("role", "status");
   ov.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-content:center;gap:6px;text-align:center;background:#1e1a32;color:#f4ecff;font-weight:900;transition:opacity .6s";
   ov.innerHTML = '<b style="font-size:24px">' + (to === "yashikie" ? "クジラの せなかに のって、ふかく……" : at === "ddown" ? "クジラの せなかに のって、上へ……" : (to === "yashikib" && at === "bup") || (to === "yashikic" && at === "cup") || to === "yashikid" ? "こつ、こつ…　かいだんを おりる" : at === "ydown" || at === "bdown" || at === "cdown" ? "かいだんを のぼる" : to ? "ぎいい…　とびらが あいた" : "そとへ でよう") + '</b><small style="font-size:15px;opacity:.85">' + (to === "yashikie" ? "クラゲの おばけやしき 第5層" : to === "yashikid" ? "クラゲの おばけやしき 第4層" : to === "yashikic" ? "クラゲの おばけやしき 第3層" : to === "yashikib" ? "クラゲの おばけやしき 第2層" : to ? "クラゲの おばけやしき 第1層" : "まちへ もどるよ") + "</small>"; document.body.appendChild(ov);
   let gone = false; const end = () => { if (gone) return; gone = true; setTimeout(() => { ov.style.opacity = 0; setTimeout(() => ov.remove(), 650); }, 350); };
-  (to ? loadPort(to) : Promise.resolve()).then(() => wait(420)).then(() => openTown({ at, port: to || undefined, onReady: end })).then(() => { if (!running) end(); })
-    .catch(() => { ov.querySelector("b").textContent = "おやしきに はいれなかったよ"; ov.querySelector("small").textContent = "電波の いい ところで もう いちど ためしてね"; setTimeout(() => { ov.remove(); openTown({ at: "obake" }); }, 2600); }); }
+  (to ? loadPort(to) : Promise.resolve()).then(() => wait(420)).then(() => openTown({ at, port: to || undefined, onReady: end })).then(() => { houseGoing = false; if (!running) { end(); mainBgmBack(); } })
+    .catch(() => { ov.querySelector("b").textContent = "おやしきに はいれなかったよ"; ov.querySelector("small").textContent = "電波の いい ところで もう いちど ためしてね"; setTimeout(() => { ov.remove(); houseGoing = false; openTown({ at: "obake" }).then(() => mainBgmBack()); }, 2600); }); }
 async function openTown(o = {}) {
   if (portNow && !o.port) o = Object.assign({}, o, { port: portNow });   // 港に いる あいだは、「まち」を おすと 港の 町
   if (running) return; try { if (typeof fighting === "function" && fighting()) return; } catch (e) {}
@@ -1133,7 +1133,10 @@ async function openTown(o = {}) {
 }
 function closeTown() { if (!running) return; const r = running; running = null; try { r.root.remove(); } catch (e) {}
   document.documentElement.classList.remove("twn-on");
-  try { if (r.prevTab && r.prevTab !== "tsuri" && typeof setTab === "function") setTab(r.prevTab); } catch (e) {} try { if (typeof BGM !== "undefined") { BGM.pause(false); BGM.update(); } } catch (e) {} }
+  try { if (r.prevTab && r.prevTab !== "tsuri" && typeof setTab === "function") setTab(r.prevTab); } catch (e) {} setTimeout(mainBgmBack, 0); }
+// 12/19 階と 階の あいだで べつの 曲（つりの 曲）が まじる → つぎの 階や まちへ うつる あいだは、つりの 曲を とめた まま に する
+let houseGoing = false;
+function mainBgmBack() { if (running || houseGoing) return; try { if (typeof BGM !== "undefined") { BGM.pause(false); BGM.update(); } } catch (e) {} }
 window.umiTownOpen = openTown;
 const OVERLAY = '<canvas id="twn-cv"></canvas>\n<div class="top">\n  <div class="tl"><div class="ttl"><b>ふしぎな 島</b><small hidden></small></div><button id="twn-map" type="button" aria-label="町の 地図を 大きく ひらく"><canvas aria-hidden="true"></canvas><i class="mk"><s></s><u></u></i></button></div>\n  <div class="tools">\n    <button class="tb" id="twn-rotL" type="button" aria-label="カメラを 左に まわす">↺</button>\n    <button class="tb" id="twn-rotR" type="button" aria-label="カメラを 右に まわす">↻</button>\n    <button class="tb" id="twn-view" type="button"></button>\n    <button class="tb" id="twn-snd" type="button" aria-pressed="true">おと</button>\n    <button class="tb back" id="twn-back" type="button">もどる</button>\n  </div>\n</div>\n<div class="panel" id="twn-panel" hidden><div class="fps" id="twn-fps"></div><button type="button" id="twn-lightBtn" aria-pressed="false">かるく する</button><button id="twn-dbgBtn" hidden></button></div>\n<div class="joy" id="twn-joy" hidden><i></i></div>\n<div id="twn-says"></div>\n<div class="bot">\n  <div class="hint" id="twn-hint">ゆびで なぞると あるくよ。いきたい ところを タップしても いいよ<br>かいだんを のぼった 大通りに おみせが あるよ。うみべ や さんばしの さきにも いってみてね</div>\n  <button class="enter" id="twn-enter" type="button" hidden></button>\n  <div class="who" id="twn-who" hidden></div>\n</div>\n<div class="hall" id="twn-hall" hidden><div class="hin"><div class="hcur"></div><div class="hhd"><small>うみの おんがくかい</small><b>おんがくの いえ</b><p>ききたい 曲を タップしてね。もう いちど タップすると とまるよ</p></div><div class="hlist"></div><button type="button" class="hclose">そとに でる</button></div></div>\n<div class="tale" id="twn-tale" hidden><div class="tin"><div class="thd"><span class="tface"></span><div><small>むかしばなし</small><b class="tname"></b></div></div><h3 class="tt"></h3><p class="tb"></p><div class="tf"><small></small><p></p></div><div class="tdots"></div><div class="tact"><button type="button" class="tprev">まえ</button><button type="button" class="tnext">つぎの おはなし</button><button type="button" class="tclose">おわる</button></div></div></div>\n<div class="load" id="twn-load">まちを じゅんび中…</div>';
 function build(root, opts) {
