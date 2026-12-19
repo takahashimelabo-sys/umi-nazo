@@ -1256,7 +1256,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       flee: () => true, lostMsg: "でも、ここまでに した ことは そのまま だよ。",
       paths: [[[[-9.6, -18.6], [-4.4, -18.6], [-4.4, -23.4], [-9.6, -23.4]], 1.2, [0]], [[[5.4, -18.6], [10.6, -18.6], [10.6, -23.4], [5.4, -23.4]], 1.2, [.5]], [[[-10.4, -36.4], [10.4, -36.4]], 1.4, [0]]],
       reds: [],
-      help: { id: "yskHelpB5:", t: "ダイオウイカの ひろま", b: "まんなかに、大きな " + cR("ダイオウイカ") + "が いる。<br>ゆかの " + cY("あかるい ところ") + "は、イカの 目が 見て いる ところ。はいると すこしで 見つかるよ。" + cB("いわの かげ") + "には 目が とどかない。<br>目が " + cY("ぴかっ") + "と 光ったら、ふりかえる あいず。<br>ひろまには " + cR("わかい ダイオウイカ") + "も およいで いる。見つかると おいかけて きて、うでを にゅっと のばすよ。<br>イカが " + cY("ぐっと ちぢんだら") + "、よこへ よけよう。いわかげに かくれれば あきらめる。<br>これまでの 階で 手に いれた ものを つかって、イカを おちつかせよう。" },
+      help: { id: "yskHelpB5:", t: "ダイオウイカの ひろま", b: "まんなかに、大きな " + cR("ダイオウイカ") + "が いる。<br>ゆかの " + cY("あかるい ところ") + "は、イカの 目が 見て いる ところ。はいると すこしで 見つかるよ。" + cB("いわの かげ") + "には 目が とどかない。<br>目が " + cY("ぴかっ") + "と 光ったら、ふりかえる あいず。<br>ひろまには " + cR("わかい ダイオウイカ") + "も およいで いる。見つかると おいかけて きて、うでを にゅっと のばすよ。<br>大きな 目で " + cY("とおくまで 見て いる") + "よ。いわかげに かくれれば あきらめる。<br>これまでの 階で 手に いれた ものを つかって、イカを おちつかせよう。" },
       hides: [["いわかげに かくれる", -12, -27.9, .8, -12, -30, -12, -27.8], ["いわかげに かくれる", 10, -25.5, .8, 10, -27.6, 10, -25.4],
         ["いわかげに かくれる", -7, -41.1, .8, -7, -39, -7, -41.2], ["いわかげに かくれる", 7, -41.1, .8, 7, -39, 7, -41.2]],
       onReset: () => { if (calm) C.G3.key = true; sus = 0; if (typeof ksReset === "function") ksReset(); },
@@ -1291,12 +1291,12 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     if (location.hostname === "localhost") window.__ysk5 = { get s() { return { gateOpen, drained, calm, done, awake, sus, ang, lamps: lamps.map(l => l.lit) }; }, set ang(v) { ang = v; }, F: { COVER, LAMPS, tamaD }, S, sq, get ks() { return KS; } };
     const toCP = () => C.toDoor();
     const spotted = () => { SND.bubbles(); page("ダイオウイカに 見つかった！", "大きな 目が、じっと こちらを 見た。<br>……ふわっと スミが ひろがって、まっくらに。気が つくと、さっきの ところに もどって いた。<br>でも、ここまでに した ことは そのまま だよ。", ["もう いちど"], () => { toCP(); G3.grace = 2; }); };
-    /* ==== 12/19 わかい ダイオウイカ（ひろまを およぐ 4ひき）====
+    /* ==== 12/19 わかい ダイオウイカ（ひろまを およぐ 5ひき）====
        子どもの イメージ「大きな キャラが 触手を のばして おいかけて くる」。手本：本物の ダイオウイカは、2本の 触腕（しょくわん）を さっと のばして えものを つかまえる。
        ゲームの 手本は「見つかると おいかけて くる、でも かくれれば あきらめる」かくれんぼ（パックマンの おばけの おいかけっこ と にげる じかん）。こだわり：のばす まえに かならず「ぐっ」と ためる（よければ にげられる）。
        はやさ：見つかると プレイヤー（1びょうに 4.3m）より すこし おそい 4.0m で おいかける（あかい クラゲは 4.8m）。いわかげに かくれたり、6びょう にげきると あきらめる。
-       3ひきは ひろまの てまえ、1ぴきは うずの おく（うずが しずまってから うごきだす）。3つの とうろうが ともると、みんな しずかに なる。 */
-    const KS = [], KZ = [[-15, 15, -33.6, -15.4], [-15, 15, -33.6, -15.4], [-15, 15, -33.6, -15.4], [-15, 15, -47, -35.4]], KH = [[-10, -17.5], [11, -17.5], [-3, -31], [-9, -44]];
+       3びきは ひろまの てまえ、2ひきは うずの おく（うずが しずまってから うごきだす）。3つの とうろうが ともると、みんな しずかに なる。 */
+    const KS = [], KZ = [[-15, 15, -33.6, -15.4], [-15, 15, -33.6, -15.4], [-15, 15, -33.6, -15.4], [-15, 15, -47, -35.4], [-15, 15, -47, -35.4]], KH = [[-10, -17.5], [11, -17.5], [-6, -32.5], [-9, -44], [9, -44]];   // 12/19 5ひきに（もう 1ぴき）
     const TM = M("#dc7a58", { k: "edkika", p: { map: null, roughness: .7, emissive: new THREE.Color("#2a0a06"), emissiveIntensity: .4 } });
     KH.forEach(([x0, z0], i) => { const g = new THREE.Group(); g.position.set(x0, Y0, z0); g.scale.setScalar(1.3); S.add(g); const b = new THREE.Group(); g.add(b);   // クラゲより ひとまわり 大きい
       const ma = live(SPH(1, 16, 12), TM, 0, 1.75, -.75, b); ma.scale.set(.5, .48, 1.05); ma.rotation.x = .38;   // 胴（うしろへ のびる）
@@ -1305,8 +1305,8 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       const ey = [-1, 1].map(s2 => { live(SPH(.27, 12, 8), EYEW, s2 * .36, 1.5, .34, b); const p = live(SPH(.17, 10, 8), new THREE.MeshStandardMaterial({ color: "#1a1020", emissive: new THREE.Color("#ffb060"), emissiveIntensity: .2, roughness: .3 }), s2 * .43, 1.51, .5, b); live(SPH(.05, 6, 4), M("#ffffff"), s2 * .4, 1.6, .62, b); return p; });
       const arms = []; for (let k = 0; k < 8; k++) { const a = ((k + .5) / 8) * TAU, r0 = new THREE.Group(); r0.position.set(Math.sin(a) * .26, 1.02, .42 + Math.cos(a) * .2); r0.rotation.x = 1.15; r0.rotation.z = -Math.sin(a) * .5; b.add(r0); const c = live(CONE(.09, .95, 6), k % 2 ? TM : RED2, 0, .48, 0, r0); c.rotation.x = Math.PI; arms.push(r0); }
       const tents = [-1, 1].map(s2 => { const tg = new THREE.Group(); tg.position.set(s2 * .14, 1.05, .55); b.add(tg); const rod = live(CYL(.06, .06, 1, 6), RED2, 0, 0, .5, tg); rod.rotation.x = Math.PI / 2; const club = live(SPH(1, 8, 6), TM, 0, 0, 1, tg); club.scale.set(.14, .1, .3); tg.scale.set(1, 1, .5); return tg; });
-      KS.push({ g, b, ey, arms, tents, zn: KZ[i], x0, z0, x: x0, z: z0, h: rr(0, TAU), tgt: null, tl: 0, st: "walk", stT: 0, seenT: 0, cool: 0, lastX: 0, lastZ: 0, reach: .5, ph: rr(0, 6), back: i === 3 }); });
-    const ksReset = () => KS.forEach(k => { k.x = k.x0; k.z = k.z0; k.tgt = null; k.st = "walk"; k.stT = 0; k.cool = 0; k.reach = .5; k.chaseT = 0; });
+      KS.push({ g, b, ey, arms, tents, zn: KZ[i], x0, z0, x: x0, z: z0, h: rr(0, TAU), tgt: null, tl: 0, st: "walk", stT: 0, seenT: 0, cool: 0, lastX: 0, lastZ: 0, reach: .5, ph: rr(0, 6), back: i >= 3, sT: -1, scd: 0 }); });
+    const ksReset = () => KS.forEach(k => { k.x = k.x0; k.z = k.z0; k.tgt = null; k.st = "walk"; k.stT = 0; k.cool = 0; k.reach = .5; k.chaseT = 0; k.sT = -1; k.scd = 0; });
     const inZ = (k, x, z) => x > k.zn[0] && x < k.zn[1] && z > k.zn[2] && z < k.zn[3];
     const kCaught = () => { if (G3.page) return; SND.bubbles(); page("ダイオウイカに つかまった！", "にゅるっと のびた うでに、つかまっちゃった！<br>……ふわっと スミが ひろがって、気が つくと さっきの ところに もどって いた。<br>でも、ここまでに した ことは そのまま だよ。", ["もう いちど"], () => { toCP(); ksReset(); G3.grace = 2; }); };
     ticks.push((t, dt, mp) => { if (!mp) return;
@@ -1317,34 +1317,37 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         k.arms.forEach((r, j) => { r.rotation.x = 1.15 + Math.sin(t * (k.st === "chase" ? 7 : 2.4) + j * .8 + k.ph) * .14; });
         if (act) {
           const dx = mp.x - k.x, dz = mp.z - k.z, d = Math.hypot(dx, dz), hx = Math.sin(k.h), hz = Math.cos(k.h);
-          const canSee = !G3.hid && G3.grace <= 0 && d < 8 && inZ(k, mp.x, mp.z) && (dx * hx + dz * hz) > .5 * d && rayLen(k.x, k.z, dx / (d || 1), dz / (d || 1), 8) >= d - .2;
+          const canSee = !G3.hid && G3.grace <= 0 && d < 14 && inZ(k, mp.x, mp.z) && (dx * hx + dz * hz) > .5 * d && rayLen(k.x, k.z, dx / (d || 1), dz / (d || 1), 14) >= d - .2;   // 12/19 目が 大きいので 見える はんいは あかい クラゲ（7m）の 倍の 14m
           if (k.cool > 0) k.cool -= dt;
           const turnTo = (ax, az, sp) => { let da = Math.atan2(ax, az) - k.h; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU; k.h += da * Math.min(1, dt * sp); };
           const step = (tx, tz, sp) => { const ax = tx - k.x, az = tz - k.z, L = Math.hypot(ax, az); if (L < .15) return true; turnTo(ax, az, 6); const m = Math.min(L, sp * dt), nx = k.x + ax / L * m, nz = k.z + az / L * m;
-            const ok = (x, z) => inZ(k, x, z) && !C.blocked(x, z, .7); if (ok(nx, nz)) { k.x = nx; k.z = nz; } else if (ok(nx, k.z)) k.x = nx; else if (ok(k.x, nz)) k.z = nz; else return true; return false; };
+            const inB = C.blocked(k.x, k.z, .7), ok = (x, z) => inZ(k, x, z) && (inB || !C.blocked(x, z, .7)); if (ok(nx, nz)) { k.x = nx; k.z = nz; k.av = 0; return false; }
+            // 12/19 いわや 大きな イカに ぶつかったら、よこへ まわりこむ（まえは そこで とまって いた）。まわる 向きは しばらく おなじに
+            const b0 = Math.atan2(ax, az); for (const o of [.5, 1, 1.4, 1.9]) for (const sg of (k.av ? [k.av, -k.av] : [1, -1])) { const bb = b0 + sg * o, x = k.x + Math.sin(bb) * m, z = k.z + Math.cos(bb) * m; if (ok(x, z)) { k.x = x; k.z = z; k.av = sg; turnTo(Math.sin(bb), Math.cos(bb), 6); return false; } }
+            return true; };
           if (k.st === "walk") {   // うろうろ（ゆっくり）
-            if (canSee && !(k.cool > 0)) { k.st = "spot"; k.stT = .5; SND.beat(1); }
+            if (canSee && !(k.cool > 0)) { k.st = "spot"; k.stT = .4; SND.beat(1); }
             else { if (!k.tgt || (k.tl -= dt) <= 0) { for (let n = 0; n < 12; n++) { const x = k.zn[0] + 1.5 + rr(0, k.zn[1] - k.zn[0] - 3), z = k.zn[2] + 1.5 + rr(0, k.zn[3] - k.zn[2] - 3); if (!C.blocked(x, z, .8)) { k.tgt = [x, z]; k.tl = rr(4, 7); break; } } }
               if (k.tgt && step(k.tgt[0], k.tgt[1], 1.3)) k.tgt = null; } }
           else if (k.st === "spot") { turnTo(dx, dz, 8); if ((k.stT -= dt) <= 0) { k.st = "chase"; k.chaseT = 0; k.lastX = mp.x; k.lastZ = mp.z; k.lost = 0; } }   // 見つけた！（0.5びょう とまって 目が 光る）
           else if (k.st === "chase") { k.chaseT += dt;
             if (canSee) { k.lastX = mp.x; k.lastZ = mp.z; k.lost = 0; } else k.lost += dt;
             if (k.chaseT > 6 || k.lost > 1.5 || G3.hid || !inZ(k, mp.x, mp.z)) { k.st = "walk"; k.tgt = null; k.cool = 3; }   // あきらめる
-            else if (canSee && d < 3.4 && k.chaseT > .6) { k.st = "wind"; k.stT = .5; k.ax = mp.x; k.az = mp.z; SND.creak(false); }   // 触手を のばす まえに「ぐっ」と ためる
-            else step(k.lastX, k.lastZ, 4.0); }
-          else if (k.st === "wind") { turnTo(k.ax - k.x, k.az - k.z, 10); k.reach = .5 - .3 * (1 - k.stT / .5); if ((k.stT -= dt) <= 0) { k.st = "shoot"; k.stT = 0; } }
-          else if (k.st === "shoot") { k.stT += dt; const L = k.stT < .22 ? .2 + 4.2 * k.stT / .22 : k.stT < .42 ? 4.4 : Math.max(.5, 4.4 - (k.stT - .42) * 9); k.reach = L;   // のびる（0.22びょう）→ とまる → もどる
-            if (k.stT < .42 && !G3.hid && G3.grace <= 0) { const tx = k.x + Math.sin(k.h) * (L + .5), tz = k.z + Math.cos(k.h) * (L + .5), ux = tx - k.x, uz = tz - k.z, ul = Math.hypot(ux, uz) || 1, pr = Math.max(0, Math.min(ul, (dx * ux + dz * uz) / ul)), qx = k.x + ux / ul * pr - mp.x, qz = k.z + uz / ul * pr - mp.z;
-              if (Math.hypot(qx, qz) < .55) { k.st = "walk"; k.reach = .5; kCaught(); return; } }
-            if (k.stT > .9) { k.st = "chase"; k.reach = .5; k.chaseT = Math.min(k.chaseT, 4); } }
+            else { step(k.lastX, k.lastZ, 4.0);   // 12/19 とまって ためると にげきれて しまう → おいかけながら 触手を のばす
+              if (k.scd > 0) k.scd -= dt;
+              if (!(k.sT >= 0) && canSee && d < 4.6 && !(k.scd > 0)) { k.sT = 0; SND.creak(false); } } }
+          if (k.st === "chase" && k.sT >= 0) { k.sT += dt; const L = k.sT < .18 ? .2 + 4.2 * k.sT / .18 : k.sT < .38 ? 4.4 : Math.max(.5, 4.4 - (k.sT - .38) * 9); k.reach = L;   // のびる（0.18びょう）→ とまる → もどる。からだは うごいた まま
+            if (k.sT < .38 && !G3.hid && G3.grace <= 0) { const ux = Math.sin(k.h), uz = Math.cos(k.h), pr = Math.max(0, Math.min(L + .6, dx * ux + dz * uz)), qx = k.x + ux * pr - mp.x, qz = k.z + uz * pr - mp.z;
+              if (Math.hypot(qx, qz) < .6) { k.st = "walk"; k.sT = -1; k.reach = .5; kCaught(); return; } }
+            if (k.sT > .85) { k.sT = -1; k.reach = .5; k.scd = 1.0; } } else if (k.st !== "chase") { k.sT = -1; if (k.reach > .5) k.reach = .5; }
           if (!G3.hid && G3.grace <= 0 && d < 1.1) { kCaught(); return; }   // からだに さわる
         } else if (quiet && calm) { k.st = "walk"; if (k.reach > .5) k.reach = .5; }
         else if (!act && k.st !== "walk" && !G3.page) { k.st = "walk"; k.reach = .5; }
         // みため
-        const ch = k.st === "chase" || k.st === "wind" || k.st === "shoot", spot = k.st === "spot";
+        const ch = k.st === "chase", spot = k.st === "spot", sh = k.sT >= 0;
         k.g.position.set(k.x, Y0 + .1 + Math.sin(t * 1.6 + k.ph) * .1, k.z); k.g.rotation.y = k.h; k.b.rotation.x = ch ? .18 : 0;
-        k.tents.forEach((tg, j) => { tg.scale.z = k.reach / 1.3; tg.rotation.y = (j ? -1 : 1) * (k.st === "shoot" ? .03 : .12); tg.rotation.x = k.st === "shoot" ? .12 : .55; });
-        k.ey.forEach(e => { e.material.emissiveIntensity = calm ? .2 : spot || k.st === "wind" ? 1.6 + .6 * Math.sin(t * 30) : ch ? 1 : .2; e.material.emissive.setRGB(...(calm ? [.45, .7, 1] : [1, .5, .3])); });
+        k.tents.forEach((tg, j) => { tg.scale.z = k.reach / 1.3; tg.rotation.y = (j ? -1 : 1) * (sh ? .03 : .12); tg.rotation.x = sh ? .12 : .55; });
+        k.ey.forEach(e => { e.material.emissiveIntensity = calm ? .2 : spot || sh ? 1.6 + .6 * Math.sin(t * 30) : ch ? 1 : .2; e.material.emissive.setRGB(...(calm ? [.45, .7, 1] : [1, .5, .3])); });
         k.b.children[0].material.emissiveIntensity = ch ? .9 + .3 * Math.sin(t * 9) : .4; } });
     const allReset = () => { gateOpen = drained = calm = done = awake = false; whaleGo = false; rise = 0; izumiK = 0; ang = 0; sus = 0; gateG.position.y = Y0; gateG.visible = true; kg.material.opacity = .4; tamaS.visible = false; tamaS.material.emissiveIntensity = 0;
       uzu.forEach(g => { g.visible = true; g.scale.setScalar(1); }); uzuWall.visible = true; lamps.forEach(l => { l.lit = false; l.pearl.visible = false; }); whale.position.set(0, Y0 + 8.5, 10); whale.rotation.set(0, Math.PI, 0);
