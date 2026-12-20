@@ -1067,7 +1067,7 @@ setInterval(() => { if (!pill) return; const busy = ["gift", "modal"].some(id =>
 /* 2026-12-16 ベーリング海の 港（試験版だけ・ためし）。港の 町は bering.js に わけて、船に のった ときだけ よみこむ（島の 町は 重く しない） */
 const SHIP_OK = typeof portGo === "function";   // 2026-12-18 ベーリング海の 船は 試験版だけ（港の しくみが index.html に ある ときだけ 船を 出す。家族版も おなじ town.js を つかう）
 let portNow = null;   // いま いる 港（null＝島の 町）
-function loadPort(k) { if (window.UmiPorts && window.UmiPorts[k]) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = (/^yashiki/.test(k) ? "yashiki" : k) + ".js?v=" + (/^yashiki/.test(k) ? "20261219q" : "20261216d"); sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
+function loadPort(k) { if (window.UmiPorts && window.UmiPorts[k]) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = (/^yashiki/.test(k) ? "yashiki" : k) + ".js?v=" + (/^yashiki/.test(k) ? "20261220a" : "20261216d"); sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
 function loadGlobe() { if (window.UmiGlobe) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = "globe.js?v=20261216b"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function sail(to, start) {   // 船の 旅：地球儀（globe.js）の 上を 船が すすみ、ついた 海が 光る。つぎの 町は、船が ついて 地球儀が 止まってから 作る（動きが かたまって 見えない ように）

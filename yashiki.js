@@ -327,14 +327,20 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       for (let i = 0; i < 4; i++) { const x = 144 + i * 32, gl = g.createLinearGradient(0, 128, 0, 256); gl.addColorStop(0, c3); gl.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gl; g.beginPath(); g.moveTo(x - 7, 128); for (let y = 128; y <= 256; y += 6) g.lineTo(x - 7 + Math.sin(y * .2) * 5, y); for (let y = 256; y >= 128; y -= 6) g.lineTo(x + 7 + Math.sin(y * .2 + 1.4) * 5, y); g.closePath(); g.fill(); }
       const t = tex(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; };
     const JT = { p: jtex("#f2ecf6", "#7a3fb0", "#d9c4e8", "#8a4fc0"),   // むらさき＝パープルストライプトジェリー（図鑑の カードの 色）
-      w: jtex("#f4dcc8", "#b8402c", "#ecc0a6", "#c95a44") };            // あか＝アカクラゲ（図鑑の カードの 色）。おそいかかる ときは 暴王の いかりの 赤を まとう
+      w: jtex("#f4dcc8", "#b8402c", "#ecc0a6", "#c95a44"),
+      m: (() => { const [c, g] = mk(256, 256); g.lineCap = "round";   // 12/19 マミズクラゲ（真水の クラゲ）：すきとおった かさに 4本の すじと 4つの しろい ひだ、ふちに ほそく みじかい しょくしゅが 何百本も
+        const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, "rgba(255,255,255,.75)"); gr.addColorStop(1, "rgba(214,236,240,.55)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 128);
+        for (let i = 0; i < 4; i++) { const x = 32 + i * 64; g.strokeStyle = "rgba(170,206,214,.9)"; g.lineWidth = 3; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 128); g.stroke(); g.fillStyle = "rgba(244,240,214,.95)"; g.beginPath(); g.ellipse(x, 82, 9, 22, 0, 0, TAU); g.fill(); }   // すじ（放射管）と ひだ（生殖巣）
+        for (let i = 0; i < 64; i++) { const x = 2 + i * 2, gl = g.createLinearGradient(0, 128, 0, 190); gl.addColorStop(0, "rgba(236,246,248,.95)"); gl.addColorStop(1, "rgba(236,246,248,0)"); g.strokeStyle = gl; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, 128); g.lineTo(x + Math.sin(i) * 3, 128 + 30 + (i % 3) * 14); g.stroke(); }   // ほそく みじかい しょくしゅ
+        { const gl = g.createLinearGradient(0, 128, 0, 200); gl.addColorStop(0, "rgba(240,236,206,.9)"); gl.addColorStop(1, "rgba(240,236,206,0)"); g.fillStyle = gl; g.fillRect(150, 128, 92, 72); }   // まん中の 口（みじかい）
+        const t = tex(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; })() };            // あか＝アカクラゲ（図鑑の カードの 色）。おそいかかる ときは 暴王の いかりの 赤を まとう
     const JGEO = (() => { const parts = [], pos = [], uv = [];
       const bell = new THREE.SphereGeometry(1, 18, 6, 0, TAU, 0, Math.PI / 2); bell.scale(1, .75, 1); parts.push([bell, (u, v) => [u, v]]);
       const skirt = new THREE.CylinderGeometry(.92, .78, 2.0, 18, 1, true); skirt.translate(0, -1.0, 0); parts.push([skirt, (u, v) => [u * .5, v * .5]]);
       const arms = new THREE.CylinderGeometry(.3, .14, 1.5, 8, 1, true); arms.translate(0, -.75, 0); parts.push([arms, (u, v) => [.5 + u * .5, v * .5]]);
       for (const [g0, f] of parts) { const g1 = g0.index ? g0.toNonIndexed() : g0, P = g1.attributes.position.array, U = g1.attributes.uv.array; for (let i = 0; i < P.length; i++) pos.push(P[i]); for (let i = 0; i < U.length; i += 2) { const r = f(U[i], U[i + 1]); uv.push(r[0], r[1]); } }
       const g2 = new THREE.BufferGeometry(); g2.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g2.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); return g2; })();
-    const JMAT = { p: new THREE.MeshBasicMaterial({ map: JT.p, transparent: true, opacity: .9, depthWrite: false, side: THREE.DoubleSide }), w: new THREE.MeshBasicMaterial({ map: JT.w, transparent: true, opacity: .9, depthWrite: false, side: THREE.DoubleSide }) };
+    const JMAT = { p: new THREE.MeshBasicMaterial({ map: JT.p, transparent: true, opacity: .9, depthWrite: false, side: THREE.DoubleSide }), w: new THREE.MeshBasicMaterial({ map: JT.w, transparent: true, opacity: .9, depthWrite: false, side: THREE.DoubleSide }), m: new THREE.MeshBasicMaterial({ map: JT.m, transparent: true, opacity: .85, depthWrite: false, side: THREE.DoubleSide }) };
 
     const blocked = (x, z, r = .45) => { if (!room(x, z)) return true; for (const b of OBL) if (x > b[0] - r && x < b[1] + r && z > b[2] - r && z < b[3] + r) return true; for (const c of OCL) if ((x - c[0]) ** 2 + (z - c[1]) ** 2 < (c[2] + r) ** 2) return true; return false; };
     const jels = [], mkJel = (kind, o) => { const s = new THREE.Mesh(JGEO, JMAT[kind].clone()); s.renderOrder = 2; S.add(s);   // まわりの ぼんやりした 光（ハロー）は なくした。見つけた ときは クラゲ そのものが 明るく なる
@@ -342,12 +348,25 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const loop = (pts, sp) => { let L = 0; const seg = pts.map((p, i) => { const q = pts[(i + 1) % pts.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); L += l; return l; }); return { pts, seg, L, sp }; };
     F.paths.forEach(([pts, sp, us]) => { const pa = loop(pts, sp); us.forEach(u => mkJel("p", { pa, u, u0: u })); });
     F.reds.forEach(([home, p]) => mkJel("w", { home, x: p[0], z: p[1], x0: p[0], z0: p[1] }));
+    (F.mami || []).forEach(([home, p]) => mkJel("m", { home, x: p[0], z: p[1], x0: p[0], z0: p[1], bc: 0 }));   // 12/19 マミズクラゲ（真水に つよい クラゲ。第3層・第4層）
     if (location.hostname === "localhost") window.__ysk = { jels, G3, blocked, F };
     const placeP = j => { const pa = j.pa; let d = (j.u % 1) * pa.L; for (let i = 0; i < pa.pts.length; i++) { if (d <= pa.seg[i] || i === pa.pts.length - 1) { const a = pa.pts[i], b = pa.pts[(i + 1) % pa.pts.length], k = Math.min(1, d / pa.seg[i]); j.x = a[0] + (b[0] - a[0]) * k; j.z = a[1] + (b[1] - a[1]) * k; return; } d -= pa.seg[i]; } };
-    const vanish = () => jels.forEach(j => { if (!j.pa) { j.s.visible = false; j.x = j.z = 999; j.chase = 0; j.tgt = null; } });   // もう 真水が ある ときは、あかい クラゲは はじめから いない
+    const vanish = () => jels.forEach(j => { if (!j.pa && j.kind !== "m") { j.s.visible = false; j.x = j.z = 999; j.chase = 0; j.tgt = null; } });   // もう 真水が ある ときは、あかい クラゲは はじめから いない
     const reset = () => { unhide(); G3.key = false; G3.grace = 2.5; if (F.onReset) F.onReset(); jels.forEach(j => { if (j.pa) j.u = j.u0; else { j.x = j.x0; j.z = j.z0; j.tgt = null; j.chase = 0; j.ct = 0; j.cool = 0; j.fl = 0; j.s.visible = true; j.s.material.opacity = .9; } }); if (F.flee && F.flee()) vanish(); };
     const toDoor = () => { const me = G3.me; if (!me) return; me.pos.set(F.door[0], Y0, F.door[1]); if (me.t) me.t.g.position.copy(me.pos); };
     const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    // 12/19 マミズクラゲ：真水の クラゲ なので 真水が でても にげない。ゆっくり ただよう だけで おいかけない。
+    // さわると「ちくっ」と おされる（さす ちからが とても よわい ので、つかまらない）。はじめて さわった ときだけ 本物の はなし
+    const mamiTick = (j, t, dt, mp) => { const R = ROOMS[j.home];
+      if (!j.tgt || (j.tl -= dt) <= 0) { j.tgt = null; for (let n = 0; n < 12; n++) { const x = R[0] + 1 + rr(0, R[1] - R[0] - 2), z = R[2] + 1 + rr(0, R[3] - R[2] - 2); if (!blocked(x, z)) { j.tgt = [x, z]; j.tl = rr(5, 9); break; } } }
+      if (j.tgt) { const dx = j.tgt[0] - j.x, dz = j.tgt[1] - j.z, d = Math.hypot(dx, dz), m = Math.min(d, .7 * dt); if (d < .2) j.tgt = null; else { const nx = j.x + dx / d * m, nz = j.z + dz / d * m; if (!blocked(nx, nz, .3)) { j.x = nx; j.z = nz; } else j.tgt = null; } }
+      const pu = Math.max(0, Math.sin(t * 3.4 + j.ph)); j.s.position.set(j.x, Y0 + 1.5 + Math.sin(t * 1.1 + j.ph) * .15, j.z); j.s.rotation.set(0, 0, 0); j.s.scale.set(.4 * (1 - pu * .12), .4 * (1 + pu * .08), .4 * (1 - pu * .12));
+      if (j.bc > 0) j.bc -= dt; const dP = Math.hypot(mp.x - j.x, mp.z - j.z);
+      if (!G3.hid && !G3.page && G3.grace <= 0 && !(j.bc > 0) && dP < .7) { j.bc = 1.2; const ux = (mp.x - j.x) / (dP || 1), uz = (mp.z - j.z) / (dP || 1);
+        for (let k = 0; k < 8; k++) { const nx = mp.x + ux * .17, nz = mp.z + uz * .17; if (blocked(nx, nz, .3)) break; mp.x = nx; mp.z = nz; }   // ちくっ → 1.3m ほど おされる
+        SND.chiku(); mamiPop();
+        let met = false; try { met = localStorage.getItem("yskMami:" + cur) === "1"; localStorage.setItem("yskMami:" + cur, "1"); } catch (e) {} if (!met && !G3.mamiMet) { G3.mamiMet = true; page("ちくっ！　マミズクラゲ", "ちいさな しろい クラゲに さわった。……でも、ほとんど いたくない。<br><span style=\"color:#7a5ab0\">マミズクラゲは、池や みずうみに すむ " + cY("真水の クラゲ") + "。だから 真水が でても にげない。</span><span style=\"color:#7a5ab0\">かさは 2センチほど。ふちに ほそい しょくしゅが 何百本も ある。</span><span style=\"color:#7a5ab0\">さす ちからは とても よわく、人の ひふは ほとんど とおらない と いわれて いる。</span><span style=\"color:#7a5ab0\">はじめて 見つかったのは 1880年、ロンドンの 植物園の、大きな スイレンを そだてる 水そう だった。</span>", ["わかった"]); } } };
+    const mamiPop = () => { const b = document.createElement("div"); b.textContent = "ちくっ！（でも いたくない）"; b.style.cssText = "position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:30;pointer-events:none;background:rgba(240,248,250,.92);color:#3a5a64;border-radius:14px;padding:6px 14px;font-weight:900;font-size:16px;transition:opacity .5s"; root.appendChild(b); setTimeout(() => { b.style.opacity = 0; setTimeout(() => b.remove(), 520); }, 900); };
     const caught = () => { unhide(); SND.bubbles(); page("クラゲに さわられた！", "ぷるるん。……あれ？　わだつみの クジラが きて、あわで つつんで いりぐちまで はこんで くれたよ。<br>" + (F.lostMsg || "かぎは もとの へやに もどって しまった。"), ["もう いちど"], () => { reset(); toDoor(); }); };
     // きろく：とどいた ふかさ（1＝第1層、2＝第2層 …）
     const record = (lv, name) => { let rec = ""; try { const p = players[cur], o = p.obk || { b: 0, d: "", t: 0 }, first = !(o.b >= lv); p.obk = { b: Math.max(o.b || 0, lv), d: today(), t: Math.max(o.d === today() ? o.t || 0 : 0, lv) }; try { pushPlayer(cur, x => ({ obk: x.obk, at: x.at })); } catch (e) {}
@@ -396,6 +415,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       if (G3.hid) { mp.set(G3.hid.out[0], Y0, G3.hid.out[1]); if (me && me.t) me.t.g.position.copy(mp); }
       G3.grace -= dt; const fast = G3.key ? 1.2 : 1;
       for (const j of jels) {
+        if (j.kind === "m") { mamiTick(j, t, dt, mp); continue; }
         // 12/18 真水（どの 階も F.flee() が true の あいだ。第1層＝真水の かぎ、第2層＝しおひる たま、第3層＝しんじゅが 3つ そろったら（12/19。いずみの しんじゅ 1つでは はやすぎた））。もとは 真水の かぎ（つくった 人：むずかしすぎるけど、かんたんに しすぎるのも つまらない）：かぎを とると、あかい クラゲは 真水を いやがって、
         // プレイヤーから はなれながら 3びょうで ふわっと きえて かえって いく（もう さわらない）。むらさきは のこる。さわられて やりなおすと もどって くる
         if (!j.pa && F.flee && F.flee()) { j.chase = 0; j.wind = 0; j.seen = false; if (j.s.visible) { j.fl = (j.fl || 0) + dt; const ax = j.x - mp.x, az = j.z - mp.z, al = Math.hypot(ax, az) || 1, nx = j.x + ax / al * 1.4 * dt, nz = j.z + az / al * 1.4 * dt;
@@ -436,6 +456,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       gate: () => { SND.creak(true); const A = au(); if (A) blip(A, now(A) + .6, 110, 55, .14, .7, "triangle"); },   // ギギギ…ガシャン
       drain: () => { const A = au(); if (!A) return; const t = now(A); hiss(A, t, "lowpass", 500, .8, .22, 3.2, .6); blip(A, t + .2, 120, 40, .12, 3, "triangle"); for (let i = 0; i < 10; i++) { const f = rr(200, 420); blip(A, t + .5 + rr(0, 2.4), f, f * 1.8, .05, .14); } },   // ごぼごぼ… 水が ひいて いく
       bubbles: () => { const A = au(); if (!A) return; const t = now(A); for (let i = 0; i < 12; i++) { const f = rr(260, 520); blip(A, t + rr(0, .9), f, f * 2.4, .07, .12); } },   // あわで つつまれる
+      chiku: () => { const A = au(); if (!A) return; const t = now(A); blip(A, t, 2400, 1500, .05, .06); blip(A, t + .07, 1800, 1200, .03, .05); },   // ちくっ（かるく）
       rustle: () => { const A = au(); if (!A) return; hiss(A, now(A), "highpass", 3000, .6, .08, .35, .05); },   // ごそごそ
       clear: () => { const A = au(); if (!A) return; const t = now(A); [523, 659, 784, 1047].forEach((f, i) => blip(A, t + .5 + i * .16, f, f, .1, 1.1)); }
     };
@@ -452,7 +473,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       if (hemi) hemi.intensity = hemiI * (1 - dim * .45);
       if (G3.page) { dangerUI.style.opacity = 0; rageUI.style.opacity = 0; rageO = 0; return; }
       // いちばん ちかい クラゲ → どくん、どくん
-      let d = 99; for (const j of jels) d = Math.min(d, Math.hypot(mp.x - j.x, mp.z - j.z)); const v = Math.max(0, Math.min(1, (6 - d) / 4.5));
+      let d = 99; for (const j of jels) if (j.kind !== "m") d = Math.min(d, Math.hypot(mp.x - j.x, mp.z - j.z)); const v = Math.max(0, Math.min(1, (6 - d) / 4.5));
       if (v > 0) { hbT -= dt; if (hbT <= 0) { hbT = 1 / (1 + 2 * v); pulse = 1; SND.beat(v); } } else hbT = 0;
       pulse = Math.max(0, pulse - dt * 3); const o = v * (.55 + .35 * pulse); if (Math.abs(o - dangerO) > .01) { dangerO = o; dangerUI.style.opacity = o.toFixed(2); }
       { const on = jels.some(j => j.kind === "w" && j.chase > 0) ? 1 : 0; rageV += (on - rageV) * Math.min(1, dt * (on ? 5 : 1.5)); const ro = rageV * (.75 + .25 * pulse); if (Math.abs(ro - rageO) > .01) { rageO = ro; rageUI.style.opacity = ro.toFixed(2); } }
@@ -897,8 +918,8 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         [[[5, -11.4], [12.6, -11.4], [12.6, -15.8], [5, -15.8]], 1.3, [0, .5]],   // 宝物の 蔵
         [[[-10, -29], [10, -29], [10, -37.2], [-10, -37.2]], 1.6, [0, .33, .66]],   // 拝殿
         [[[15.8, -25.8], [21.6, -25.8], [21.6, -35.8], [15.8, -35.8]], 1.3, [0]]],   // 玉座の ま：ほらがいの かざりの まわり
-      reds: [["kagami", [-28.4, -18]], ["kagami", [-27, -21]], ["niwa", [-21, -37]], ["niwa", [-30.5, -31.6]], ["takara", [9, -17.4]], ["haiden", [-12, -33]], ["haiden", [12, -35]], ["gyokuza", [24, -37]]],
-      help: { id: "yskHelpB2:", t: "わだつみの みやの ひみつ", b: "拝殿の いちばん おくの " + cB("わだつみの もん") + "に、" + cY("しんじゅを 3つ") + " はめると、もんが ひらく。<br>しんじゅは 大きな 貝の 中（" + cB("宮殿の 庭") + "・" + cB("宝物の 蔵") + "・" + cB("玉座の ま") + "）。貝が " + cY("ひらいて いる ときだけ") + " とれるよ。<br>もんに はめた しんじゅは、クラゲに さわられても なくならない。" },
+      reds: [["kagami", [-28.4, -18]], ["kagami", [-27, -21]], ["niwa", [-21, -37]], ["niwa", [-30.5, -31.6]], ["takara", [9, -17.4]], ["haiden", [-12, -33]], ["haiden", [12, -35]], ["gyokuza", [24, -37]]], mami: [["sando", [1, -15]], ["haiden", [-5, -29]], ["gyokuza", [19, -27]]],
+      help: { id: "yskHelpB2:", t: "わだつみの みやの ひみつ", b: "拝殿の いちばん おくの " + cB("わだつみの もん") + "に、" + cY("しんじゅを 3つ") + " はめると、もんが ひらく。<br>しんじゅは 大きな 貝の 中（" + cB("宮殿の 庭") + "・" + cB("宝物の 蔵") + "・" + cB("玉座の ま") + "）。貝が " + cY("ひらいて いる ときだけ") + " とれるよ。<br>もんに はめた しんじゅは、クラゲに さわられても なくならない。<br>しろくて ちいさな " + cB("マミズクラゲ") + "は 真水でも にげない。さわると ちくっと おされるよ。" },
       hides: [["みすの うしろに かくれる", -26, -5.6, .9, -26, -4.5, -26, -5.6], ["かがみの だいの かげに かくれる", -25, -16.2, .8, -25, -14, -25, -16.3], ["サンゴの かげに かくれる", -28.8, -25.4, .9, -30.4, -25.6, -28.9, -25.2], ["チューブワームの しげみに かくれる", -20.8, -35, .9, -19.4, -35, -20.9, -35],
         ["大きな つぼに かくれる", 13.6, -10, .9, 14.9, -9.3, 13.6, -10.1], ["ながもちに かくれる", 4.6, -17.8, .9, 4.6, -19.2, 4.6, -17.7],
         ["さいだんの 下に かくれる", -8, -38.9, .9, -8, -40.6, -8, -38.8], ["たいこの うしろに かくれる", 12.4, -29.2, .9, 12.4, -27.6, 12.4, -29.3], ["まくの うしろに かくれる", 18, -23.8, .9, 18, -22.4, 18, -23.9]],
@@ -1093,8 +1114,8 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         [[[-11, -23.2], [-3, -23.2], [-3, -30.8], [-11, -30.8]], 1.3, [0]], [[[3, -23.2], [11, -23.2], [11, -30.8], [3, -30.8]], 1.3, [.5]], [[[-12, -34], [12, -34]], 1.5, [0]],   // まんなか：こもりうたの 石の まわり
         [[[16.2, -10.6], [21.8, -10.6], [21.8, -17.4], [16.2, -17.4]], 1.3, [0]], [[[20.4, -20.2], [27.6, -20.2], [27.6, -27.8], [20.4, -27.8]], 1.3, [.5]],   // ウミユリの にわ
         [[[-5, -37.2], [13, -37.2], [13, -64.4], [-5, -64.4]], 1.6, [0, .5]]],   // クジラの まわり（あたまの まえも とおる）
-      reds: [["hone", [-28.4, -30]], ["koori", [-17, -49.2]], ["naka", [-12, -21]], ["naka", [11.5, -33]], ["yuri", [16, -29]], ["yuri", [28, -9]], ["nedoko", [-9, -54]], ["nedoko", [18, -56]]],
-      help: { id: "yskHelpB3:", t: "クジラの ねどこの ひみつ", b: "いちばん おくで、大きな " + cB("クジラ") + "が ねむって いる。<br>西の " + cB("こおりの くぼみ") + "に、クジラを おこす " + cY("ほらがい") + "が とじこめられて いる らしい。<br>ほらがいを もって、クジラの " + cB("あたまの まえ") + "へ いこう。" },
+      reds: [["hone", [-28.4, -30]], ["koori", [-17, -49.2]], ["naka", [-12, -21]], ["naka", [11.5, -33]], ["yuri", [16, -29]], ["yuri", [28, -9]], ["nedoko", [-9, -54]], ["nedoko", [18, -56]]], mami: [["iri", [6, -10]], ["naka", [1, -27]], ["yuri", [22, -17]]],
+      help: { id: "yskHelpB3:", t: "クジラの ねどこの ひみつ", b: "いちばん おくで、大きな " + cB("クジラ") + "が ねむって いる。<br>西の " + cB("こおりの くぼみ") + "に、クジラを おこす " + cY("ほらがい") + "が とじこめられて いる らしい。<br>ほらがいを もって、クジラの " + cB("あたまの まえ") + "へ いこう。<br>しろくて ちいさな " + cB("マミズクラゲ") + "は 真水でも にげない。さわると ちくっと おされるよ。" },
       hides: [["ほねの かげに かくれる", -25.2, -18, .9, -23.6, -18, -25.2, -18.1], ["ほねの かげに かくれる", -18.8, -25, .9, -20.4, -25, -18.8, -25.1], ["こおりの かげに かくれる", -23.8, -46.2, .9, -25, -46.5, -23.7, -46.1],
         ["石の うらに かくれる", -7, -28.7, .9, -7, -27, -7, -28.8], ["石の うらに かくれる", 7, -28.7, .9, 7, -27, 7, -28.8], ["ウミユリの かげに かくれる", 26.2, -12.2, .9, 27.6, -12, 26.1, -12.2], ["いわかげに かくれる", 24, -22.1, .8, 24, -24, 24, -22],
         ["いわかげに かくれる", -8.4, -44, .9, -10, -44, -8.3, -44], ["いわかげに かくれる", 16.9, -46, .9, 18.5, -46, 16.8, -46]],
@@ -1256,7 +1277,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       flee: () => true, lostMsg: "でも、ここまでに した ことは そのまま だよ。",
       paths: [[[[-9.6, -18.6], [-4.4, -18.6], [-4.4, -23.4], [-9.6, -23.4]], 1.2, [0]], [[[5.4, -18.6], [10.6, -18.6], [10.6, -23.4], [5.4, -23.4]], 1.2, [.5]], [[[-10.4, -36.4], [10.4, -36.4]], 1.4, [0]]],
       reds: [],
-      help: { id: "yskHelpB5:", t: "ダイオウイカの ひろま", b: "まんなかに、大きな " + cR("ダイオウイカ") + "が いる。<br>ゆかの " + cY("あかるい ところ") + "は、イカの 目が 見て いる ところ。はいると すこしで 見つかるよ。" + cB("いわの かげ") + "には 目が とどかない。<br>目が " + cY("ぴかっ") + "と 光ったら、ふりかえる あいず。<br>ひろまには " + cR("わかい ダイオウイカ") + "も およいで いる。見つかると おいかけて きて、うでを にゅっと のばすよ。<br>大きな 目で " + cY("とおくまで 見て いる") + "よ。いわかげに かくれれば あきらめる。<br>これまでの 階で 手に いれた ものを つかって、イカを おちつかせよう。" },
+      help: { id: "yskHelpB5:", t: "ダイオウイカの ひろま", b: "まんなかに、大きな " + cR("ダイオウイカ") + "が いる。<br>ゆかの " + cY("あかるい ところ") + "は、イカの 目が 見て いる ところ。はいると すこしで 見つかるよ。" + cB("いわの かげ") + "には 目が とどかない。<br>目が " + cY("ぴかっ") + "と 光ったら、ふりかえる あいず。<br>ひろまには " + cR("わかい ダイオウイカ") + "も およいで いる。見つかると おいかけて くるよ。ぐるぐる にげて、はさまれない ように。<br>大きな 目で " + cY("とおくまで 見て いる") + "よ。いわかげに かくれれば あきらめる。<br>これまでの 階で 手に いれた ものを つかって、イカを おちつかせよう。" },
       hides: [["いわかげに かくれる", -12, -27.9, .8, -12, -30, -12, -27.8], ["いわかげに かくれる", 10, -25.5, .8, 10, -27.6, 10, -25.4],
         ["いわかげに かくれる", -7, -41.1, .8, -7, -39, -7, -41.2], ["いわかげに かくれる", 7, -41.1, .8, 7, -39, 7, -41.2]],
       onReset: () => { if (calm) C.G3.key = true; sus = 0; if (typeof ksReset === "function") ksReset(); },
@@ -1293,7 +1314,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const spotted = () => { SND.bubbles(); page("ダイオウイカに 見つかった！", "大きな 目が、じっと こちらを 見た。<br>……ふわっと スミが ひろがって、まっくらに。気が つくと、さっきの ところに もどって いた。<br>でも、ここまでに した ことは そのまま だよ。", ["もう いちど"], () => { toCP(); G3.grace = 2; }); };
     /* ==== 12/19 わかい ダイオウイカ（ひろまを およぐ 5ひき）====
        子どもの イメージ「大きな キャラが 触手を のばして おいかけて くる」。手本：本物の ダイオウイカは、2本の 触腕（しょくわん）を さっと のばして えものを つかまえる。
-       ゲームの 手本は「見つかると おいかけて くる、でも かくれれば あきらめる」かくれんぼ（パックマンの おばけの おいかけっこ と にげる じかん）。こだわり：のばす まえに かならず「ぐっ」と ためる（よければ にげられる）。
+       ゲームの 手本は「見つかると おいかけて くる、でも かくれれば あきらめる」かくれんぼ（パックマンの おばけの おいかけっこ と にげる じかん）。こだわり：1ぴき なら ぐるぐる にげれば なんとか なる、2ひき 3びきに はさまれると つかまる。
        はやさ：見つかると プレイヤー（1びょうに 4.3m）より すこし おそい 4.0m で おいかける（あかい クラゲは 4.8m）。いわかげに かくれたり、6びょう にげきると あきらめる。
        3びきは ひろまの てまえ、2ひきは うずの おく（うずが しずまってから うごきだす）。3つの とうろうが ともると、みんな しずかに なる。 */
     const KS = [], KZ = [[-15, 15, -33.6, -15.4], [-15, 15, -33.6, -15.4], [-15, 15, -33.6, -15.4], [-15, 15, -47, -35.4], [-15, 15, -47, -35.4]], KH = [[-10, -17.5], [11, -17.5], [-6, -32.5], [-9, -44], [9, -44]];   // 12/19 5ひきに（もう 1ぴき）
@@ -1305,10 +1326,10 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       const ey = [-1, 1].map(s2 => { live(SPH(.27, 12, 8), EYEW, s2 * .36, 1.5, .34, b); const p = live(SPH(.17, 10, 8), new THREE.MeshStandardMaterial({ color: "#1a1020", emissive: new THREE.Color("#ffb060"), emissiveIntensity: .2, roughness: .3 }), s2 * .43, 1.51, .5, b); live(SPH(.05, 6, 4), M("#ffffff"), s2 * .4, 1.6, .62, b); return p; });
       const arms = []; for (let k = 0; k < 8; k++) { const a = ((k + .5) / 8) * TAU, r0 = new THREE.Group(); r0.position.set(Math.sin(a) * .26, 1.02, .42 + Math.cos(a) * .2); r0.rotation.x = 1.15; r0.rotation.z = -Math.sin(a) * .5; b.add(r0); const c = live(CONE(.09, .95, 6), k % 2 ? TM : RED2, 0, .48, 0, r0); c.rotation.x = Math.PI; arms.push(r0); }
       const tents = [-1, 1].map(s2 => { const tg = new THREE.Group(); tg.position.set(s2 * .14, 1.05, .55); b.add(tg); const rod = live(CYL(.06, .06, 1, 6), RED2, 0, 0, .5, tg); rod.rotation.x = Math.PI / 2; const club = live(SPH(1, 8, 6), TM, 0, 0, 1, tg); club.scale.set(.14, .1, .3); tg.scale.set(1, 1, .5); return tg; });
-      KS.push({ g, b, ey, arms, tents, zn: KZ[i], x0, z0, x: x0, z: z0, h: rr(0, TAU), tgt: null, tl: 0, st: "walk", stT: 0, seenT: 0, cool: 0, lastX: 0, lastZ: 0, reach: .5, ph: rr(0, 6), back: i >= 3, sT: -1, scd: 0 }); });
-    const ksReset = () => KS.forEach(k => { k.x = k.x0; k.z = k.z0; k.tgt = null; k.st = "walk"; k.stT = 0; k.cool = 0; k.reach = .5; k.chaseT = 0; k.sT = -1; k.scd = 0; });
+      KS.push({ g, b, ey, arms, tents, zn: KZ[i], x0, z0, x: x0, z: z0, h: rr(0, TAU), tgt: null, tl: 0, st: "walk", stT: 0, seenT: 0, cool: 0, lastX: 0, lastZ: 0, ph: rr(0, 6), back: i >= 3 }); });
+    const ksReset = () => KS.forEach(k => { k.x = k.x0; k.z = k.z0; k.tgt = null; k.st = "walk"; k.stT = 0; k.cool = 0; k.chaseT = 0; });
     const inZ = (k, x, z) => x > k.zn[0] && x < k.zn[1] && z > k.zn[2] && z < k.zn[3];
-    const kCaught = () => { if (G3.page) return; SND.bubbles(); page("ダイオウイカに つかまった！", "にゅるっと のびた うでに、つかまっちゃった！<br>……ふわっと スミが ひろがって、気が つくと さっきの ところに もどって いた。<br>でも、ここまでに した ことは そのまま だよ。", ["もう いちど"], () => { toCP(); ksReset(); G3.grace = 2; }); };
+    const kCaught = () => { if (G3.page) return; SND.bubbles(); page("ダイオウイカに つかまった！", "むぎゅっと、だきつかれちゃった！<br>……ふわっと スミが ひろがって、気が つくと さっきの ところに もどって いた。<br>でも、ここまでに した ことは そのまま だよ。", ["もう いちど"], () => { toCP(); ksReset(); G3.grace = 2; }); };
     ticks.push((t, dt, mp) => { if (!mp) return;
       const quiet = calm || done || !gateOpen;
       for (const k of KS) {
@@ -1333,21 +1354,15 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
           else if (k.st === "chase") { k.chaseT += dt;
             if (canSee) { k.lastX = mp.x; k.lastZ = mp.z; k.lost = 0; } else k.lost += dt;
             if (k.chaseT > 6 || k.lost > 1.5 || G3.hid || !inZ(k, mp.x, mp.z)) { k.st = "walk"; k.tgt = null; k.cool = 3; }   // あきらめる
-            else { step(k.lastX, k.lastZ, 4.0);   // 12/19 とまって ためると にげきれて しまう → おいかけながら 触手を のばす
-              if (k.scd > 0) k.scd -= dt;
-              if (!(k.sT >= 0) && canSee && d < 4.6 && !(k.scd > 0)) { k.sT = 0; SND.creak(false); } } }
-          if (k.st === "chase" && k.sT >= 0) { k.sT += dt; const L = k.sT < .18 ? .2 + 4.2 * k.sT / .18 : k.sT < .38 ? 4.4 : Math.max(.5, 4.4 - (k.sT - .38) * 9); k.reach = L;   // のびる（0.18びょう）→ とまる → もどる。からだは うごいた まま
-            if (k.sT < .38 && !G3.hid && G3.grace <= 0) { const ux = Math.sin(k.h), uz = Math.cos(k.h), pr = Math.max(0, Math.min(L + .6, dx * ux + dz * uz)), qx = k.x + ux * pr - mp.x, qz = k.z + uz * pr - mp.z;
-              if (Math.hypot(qx, qz) < .6) { k.st = "walk"; k.sT = -1; k.reach = .5; kCaught(); return; } }
-            if (k.sT > .85) { k.sT = -1; k.reach = .5; k.scd = 1.0; } } else if (k.st !== "chase") { k.sT = -1; if (k.reach > .5) k.reach = .5; }
+            else step(k.lastX, k.lastZ, 4.0); }   // 12/20 ためなしの 触手は 反則球、ためると にげきれる → 触手は のばさず、からだで おいかける
           if (!G3.hid && G3.grace <= 0 && d < 1.1) { kCaught(); return; }   // からだに さわる
-        } else if (quiet && calm) { k.st = "walk"; if (k.reach > .5) k.reach = .5; }
-        else if (!act && k.st !== "walk" && !G3.page) { k.st = "walk"; k.reach = .5; }
+        } else if (quiet && calm) k.st = "walk";
+        else if (!act && k.st !== "walk" && !G3.page) k.st = "walk";
         // みため
-        const ch = k.st === "chase", spot = k.st === "spot", sh = k.sT >= 0;
+        const ch = k.st === "chase", spot = k.st === "spot";
         k.g.position.set(k.x, Y0 + .1 + Math.sin(t * 1.6 + k.ph) * .1, k.z); k.g.rotation.y = k.h; k.b.rotation.x = ch ? .18 : 0;
-        k.tents.forEach((tg, j) => { tg.scale.z = k.reach / 1.3; tg.rotation.y = (j ? -1 : 1) * (sh ? .03 : .12); tg.rotation.x = sh ? .12 : .55; });
-        k.ey.forEach(e => { e.material.emissiveIntensity = calm ? .2 : spot || sh ? 1.6 + .6 * Math.sin(t * 30) : ch ? 1 : .2; e.material.emissive.setRGB(...(calm ? [.45, .7, 1] : [1, .5, .3])); });
+        k.tents.forEach((tg, j) => { tg.rotation.y = (j ? -1 : 1) * (.12 + (ch ? .06 * Math.sin(t * 7 + j) : 0)); tg.rotation.x = .55; });
+        k.ey.forEach(e => { e.material.emissiveIntensity = calm ? .2 : spot ? 1.6 + .6 * Math.sin(t * 30) : ch ? 1 : .2; e.material.emissive.setRGB(...(calm ? [.45, .7, 1] : [1, .5, .3])); });
         k.b.children[0].material.emissiveIntensity = ch ? .9 + .3 * Math.sin(t * 9) : .4; } });
     const allReset = () => { gateOpen = drained = calm = done = awake = false; whaleGo = false; rise = 0; izumiK = 0; ang = 0; sus = 0; gateG.position.y = Y0; gateG.visible = true; kg.material.opacity = .4; tamaS.visible = false; tamaS.material.emissiveIntensity = 0;
       uzu.forEach(g => { g.visible = true; g.scale.setScalar(1); }); uzuWall.visible = true; lamps.forEach(l => { l.lit = false; l.pearl.visible = false; }); whale.position.set(0, Y0 + 8.5, 10); whale.rotation.set(0, Math.PI, 0);
@@ -1360,7 +1375,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       { key: "eup", act: "クジラに のる（第4層へ）", start: [0, -2.6], test: (x, z) => x > -2.6 && x < 2.6 && z > -1.8 && z < .6, run: () => K.go("eup") },
       { key: "egate", act: "真水の かぎで とびらを あける", test: (x, z) => !gateOpen && Math.abs(x) < 3 && z > -13.6 && z < -11.4,
         run: d => { gateOpen = true; DOOR[0] = 0; DOOR[1] = -12; SND.gate(); kg.material.opacity = 0; anim(1.6, u => { gateG.position.y = Y0 - u * (WH2 + .1); }, () => { gateG.visible = false; });
-          page("とびらが ひらいた！", "第1層の 真水の かぎで、さいごの とびらが ひらいた。<br>……ひろまの まんなかで、" + cR("大きな 目") + "が ゆっくり ひらいた。ダイオウイカだ！<br>ゆかの " + cY("あかるい ところ") + "は、イカの 目が 見て いる ところ。はいらない ように、" + cB("いわの かげ") + "を つたって すすもう。<br>まずは、東の だいで " + cY("しおひる たま") + "を かざして、おくの うずを とめよう。<br>" + cR("わかい ダイオウイカ") + "にも 気を つけて。見つかると おいかけて きて、うでを のばして くるよ。", ["すすむ"], () => { awake = true; G3.grace = 1.5; d(); }); } },
+          page("とびらが ひらいた！", "第1層の 真水の かぎで、さいごの とびらが ひらいた。<br>……ひろまの まんなかで、" + cR("大きな 目") + "が ゆっくり ひらいた。ダイオウイカだ！<br>ゆかの " + cY("あかるい ところ") + "は、イカの 目が 見て いる ところ。はいらない ように、" + cB("いわの かげ") + "を つたって すすもう。<br>まずは、東の だいで " + cY("しおひる たま") + "を かざして、おくの うずを とめよう。<br>" + cR("わかい ダイオウイカ") + "にも 気を つけて。見つかると おいかけて くるよ。", ["すすむ"], () => { awake = true; G3.grace = 1.5; d(); }); } },
       { key: "etama", act: "しおひる たまを かざす", test: (x, z) => gateOpen && !drained && Math.hypot(x - tamaD[0], z - tamaD[1] - .6) < 1.8,
         run: d => { drained = true; SND.drain(); tamaS.visible = true; anim(2.4, u => { tamaS.material.emissiveIntensity = 1.5 * Math.sin(u * Math.PI); uzu.forEach(g => g.scale.setScalar(1 - u)); uzuWall.material.opacity = .25 * (1 - u); }, () => { uzu.forEach(g => { g.visible = false; }); uzuWall.visible = false; });
           sus = 0; page("うずが しずまった！", "第2層の しおひる たまを かざすと、おくの うずが すうっと しずまった。<br>ダイオウイカが おどろいて、" + cY("ぐるりと まわりを 見はじめた") + "。目が ぴかっと 光ったら、ふりかえる あいずだよ。<br>おくの 3つの とうろうに、第3層の " + cY("しんじゅ") + "の 光を ともそう。<br>うずの おくに いた " + cR("わかい ダイオウイカ") + "も、うごきだしたよ。", ["すすむ"], () => { G3.grace = 1.5; d(); }); } },
