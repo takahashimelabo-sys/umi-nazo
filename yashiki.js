@@ -303,6 +303,13 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         if (AUTO.test(t.key)) { autoL.push(t); keep.push({ key: t.key, act: "", start: t.start, lockMsg: t.lockMsg, get locked() { return true; }, test: (x, z) => !!t.locked && !!t.lockMsg && t.test(x, z) }); }
         else if (t.key.indexOf("look:") === 0) { const tt = t.test; t.test = (x, z) => !!G3.key && tt(x, z); keep.push(t); }
         else keep.push(t); } o.trig = keep.filter(t => /^yhide/.test(t.key)).concat(keep.filter(t => !/^yhide/.test(t.key))); return o; };   // かくれる ほうを さきに（しらべる ボタンと かさなっても かくれられる）
+    // 12/20 とおしで ちょうせん（1〜5層を とおしで クリアする モードと タイマー）。まちの 入り口で えらぶと window.yskRun が できる。ページを よんで いる あいだと よみこみ中は とまる
+    const runFmt = v => Math.floor(v / 60) + ":" + String(Math.floor(v % 60)).padStart(2, "0"), runB = document.createElement("div"); let runL = performance.now();
+    runB.id = "ysk-run"; runB.style.cssText = "position:absolute;left:14px;top:174px;z-index:25;pointer-events:none;display:none;background:rgba(30,26,50,.82);color:#ffd88a;border-radius:999px;padding:4px 14px;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums"; root.appendChild(runB);
+    ticks.push(() => { const now = performance.now(), d = Math.min(1, (now - runL) / 1000), r = window.yskRun; runL = now; if (!r) { if (runB.style.display !== "none") runB.style.display = "none"; return; }
+      if (!G3.page && !G3.leaving) r.t += d; const x = runFmt(r.t); if (runB.textContent !== x) runB.textContent = x; if (runB.style.display) runB.style.display = ""; });
+    const runEnd = () => { const r = window.yskRun; if (!r) return ""; window.yskRun = null; const k = "yskBest:" + cur, v = Math.floor(r.t); let b = 0; try { b = +localStorage.getItem(k) || 0; if (!b || v < b) localStorage.setItem(k, v); } catch (e) {}
+      return "<br><b>とおしで クリア！　" + runFmt(v) + "</b><br>" + (!b ? "はじめての きろくだよ。" : v < b ? "じぶんの さいこう きろく！（まえは " + runFmt(b) + "）" : "さいこう きろくは " + runFmt(b) + "。"); };
     ticks.push((t, dt, mp) => { helpB.style.display = G3.page || G3.hid ? "none" : ""; if (!mp) return; const can = !G3.page && !G3.hid && !G3.leaving;
       if (!arr) arr = [mp.x, mp.z]; if (!armed && Math.hypot(mp.x - arr[0], mp.z - arr[1]) > 2) armed = true;
       for (const a of autoL) { const inside = !!a.test(mp.x, mp.z), lk = !!a.locked;   // かぎが かかって いる あいだは 中に いても「はいった」に しない（ひらいたら その ばで うごく）
@@ -494,7 +501,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         g.position.set(at[0], Y0, at[1]); S.add(g); window.__yskToro = { n, lit, x: at[0], z: at[1] };
         if (glow) ticks.push(t => { const k = .85 + .15 * Math.sin(t * 2.2); glow.material.opacity = k; fire.material.color.setRGB(1, .8 + .07 * k, .5 + .05 * k); }); } }
     const trig = F.hides.map(([act, tx, tz, r, hx, hz, ox, oz], i) => ({ key: "yhide" + (i + 1), act, test: (a, b) => Math.hypot(a - tx, b - tz) < r, run: hideAt(hx, hz, [ox, oz]) }));
-    return { G3, SND, page, tale, wrap, clearGo, reset, vanish, toDoor, record, trig, jels, blocked, dimOut: () => { dim = 1; } };
+    return { G3, SND, page, tale, wrap, clearGo, runEnd, reset, vanish, toDoor, record, trig, jels, blocked, dimOut: () => { dim = 1; } };
   }
 
   /* ==== 第2層「やしきの ちかぐら」（2026-12-19 つくりなおし。第1層の「身近な 怖さ」が 地下で きえた。せかいかんに あう ものを たくさん、マップは 四角で なくて いい）
@@ -1388,7 +1395,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         run: d => { done = true; horn(); whaleGo = true; G3.grace = 99; const w0 = whale.position.clone(); d();
           anim(3.4, u => { const k = u * u * (3 - 2 * u); whale.position.set(0, w0.y + (Y0 + 7 - w0.y) * k, w0.z + (CZ + 4 - w0.z) * k); rise = 1.2 * k; izumiK = k; }, () => page("ぼおおー……", "ほらがいの 音が ひろまに ひびいた。<br>上から、" + cB("わだつみの クジラ") + "が おりて きた。ダイオウイカの 目が まるく なる。<br>イカが ふわりと うきあがると、その 下で、なにかが あおく 光った……。", ["見る"], () => {
             tale("b4", "わだつみの いずみ", "イカが まもって いたのは、海の そこから わきでる <b>真水の いずみ</b>だった。<br>おやしきの いどの 真水も、ぜんぶ ここから きて いたんだ。<br><span style=\"color:#7a5ab0\">海の そこから 真水が わきだす「海底湧水（かいてい ゆうすい）」は 本当に ある。</span><span style=\"color:#7a5ab0\">日本でも、富山湾（とやまわん）や 鳥海山（ちょうかいさん）の ちかくの 海で 見つかって いる。</span><span style=\"color:#7a5ab0\">山に ふった 雨が、土の 中を とおって、海の そこから でて くるんだ。</span>", ["つづきを よむ"], () => {
-              const rec = C.record(5, "第5層"); page("第5層 クリア！", "ダイオウイカが、ながい うでを ゆらゆら ふった。「ありがとう」と いって いる みたい。<br>クジラが、せなかに のって いいよ、と いって いる。<br>真水の かぎの おはなしは、これで おしまい。" + rec, ["クジラと 海の 上へ（まちへ）", "もう いちど", "第4層へ もどる"],
+              const rec = C.record(5, "第5層"); page("第5層 クリア！", "ダイオウイカが、ながい うでを ゆらゆら ふった。「ありがとう」と いって いる みたい。<br>クジラが、せなかに のって いいよ、と いって いる。<br>真水の かぎの おはなしは、これで おしまい。" + rec + C.runEnd(), ["クジラと 海の 上へ（まちへ）", "もう いちど", "第4層へ もどる"],
                 i => { if (i === 0) { K.go("yout"); return; } if (i === 2) { K.go("eup"); return; } allReset(); }); }); })); } },
       look_("eup", "クジラを 見あげる", near(0, -1.2, .6)), look_("eika", "ダイオウイカを 見る", near(CX - 3, CZ + 3.4, .9)), look_("eeye", "大きな 目を 見る", near(CX + 3, CZ + 3.4, .9)),
       look_("etouro", "とうろうを 見る", (x, z) => lamps.some(l => Math.hypot(x - l.x, z - l.z) < 1.6)),
