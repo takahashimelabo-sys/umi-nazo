@@ -1067,7 +1067,7 @@ setInterval(() => { if (!pill) return; const busy = ["gift", "modal"].some(id =>
 /* 2026-12-16 ベーリング海の 港（試験版だけ・ためし）。港の 町は bering.js に わけて、船に のった ときだけ よみこむ（島の 町は 重く しない） */
 const SHIP_OK = typeof portGo === "function";   // 2026-12-18 ベーリング海の 船は 試験版だけ（港の しくみが index.html に ある ときだけ 船を 出す。家族版も おなじ town.js を つかう）
 let portNow = null;   // いま いる 港（null＝島の 町）
-function loadPort(k) { if (window.UmiPorts && window.UmiPorts[k]) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = (/^yashiki/.test(k) ? "yashiki" : k) + ".js?v=" + (/^yashiki/.test(k) ? "20261220b" : "20261216d"); sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
+function loadPort(k) { if (window.UmiPorts && window.UmiPorts[k]) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = (/^yashiki/.test(k) ? "yashiki" : k) + ".js?v=" + (/^yashiki/.test(k) ? "20261221a" : "20261216d"); sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
 function loadGlobe() { if (window.UmiGlobe) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = "globe.js?v=20261216b"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function sail(to, start) {   // 船の 旅：地球儀（globe.js）の 上を 船が すすみ、ついた 海が 光る。つぎの 町は、船が ついて 地球儀が 止まってから 作る（動きが かたまって 見えない ように）
@@ -1140,9 +1140,9 @@ function mainBgmBack() { if (running || houseGoing) return; window.yskRun = null
 window.umiTownOpen = openTown;
 const OVERLAY = '<canvas id="twn-cv"></canvas>\n<div class="top">\n  <div class="tl"><div class="ttl"><b>ふしぎな 島</b><small hidden></small></div><button id="twn-map" type="button" aria-label="町の 地図を 大きく ひらく"><canvas aria-hidden="true"></canvas><i class="mk"><s></s><u></u></i></button></div>\n  <div class="tools">\n    <button class="tb" id="twn-rotL" type="button" aria-label="カメラを 左に まわす">↺</button>\n    <button class="tb" id="twn-rotR" type="button" aria-label="カメラを 右に まわす">↻</button>\n    <button class="tb" id="twn-view" type="button"></button>\n    <button class="tb" id="twn-snd" type="button" aria-pressed="true">おと</button>\n    <button class="tb back" id="twn-back" type="button">もどる</button>\n  </div>\n</div>\n<div class="panel" id="twn-panel" hidden><div class="fps" id="twn-fps"></div><button type="button" id="twn-lightBtn" aria-pressed="false">かるく する</button><button id="twn-dbgBtn" hidden></button></div>\n<div class="joy" id="twn-joy" hidden><i></i></div>\n<div id="twn-says"></div>\n<div class="bot">\n  <div class="hint" id="twn-hint">ゆびで なぞると あるくよ。いきたい ところを タップしても いいよ<br>かいだんを のぼった 大通りに おみせが あるよ。うみべ や さんばしの さきにも いってみてね</div>\n  <button class="enter" id="twn-enter" type="button" hidden></button>\n  <div class="who" id="twn-who" hidden></div>\n</div>\n<div class="hall" id="twn-hall" hidden><div class="hin"><div class="hcur"></div><div class="hhd"><small>うみの おんがくかい</small><b>おんがくの いえ</b><p>ききたい 曲を タップしてね。もう いちど タップすると とまるよ</p></div><div class="hlist"></div><button type="button" class="hclose">そとに でる</button></div></div>\n<div class="tale" id="twn-tale" hidden><div class="tin"><div class="thd"><span class="tface"></span><div><small>むかしばなし</small><b class="tname"></b></div></div><h3 class="tt"></h3><p class="tb"></p><div class="tf"><small></small><p></p></div><div class="tdots"></div><div class="tact"><button type="button" class="tprev">まえ</button><button type="button" class="tnext">つぎの おはなし</button><button type="button" class="tclose">おわる</button></div></div></div>\n<div class="load" id="twn-load">まちを じゅんび中…</div>';
 function build(root, opts) {
-  let alive = true, raf = 0; const offs = [];
+  let alive = true, raf = 0; const offs = []; window.__umiTownPause = false;   // 12/21 まえの 階の「とめる」合図を のこさない
   const on = (t, ev, fn) => { t.addEventListener(ev, fn); offs.push(() => t.removeEventListener(ev, fn)); };
-  function stop() { if (!alive) return; alive = false; cancelAnimationFrame(raf); offs.forEach(f => f());
+  function stop() { if (!alive) return; alive = false; window.__umiTownPause = false; cancelAnimationFrame(raf); offs.forEach(f => f());
     try { portBgmOff(); } catch (e) {} try { if (AC) { const a = AC; tuneStop(); master.gain.setTargetAtTime(0, a.currentTime, .08); setTimeout(() => { try { a.close(); } catch (e) {} }, 500); } } catch (e) {}   // ぷつっと 切れない ように、しずかに して から とじる
     try { rtA && rtA.dispose(); rtB && rtB.dispose(); } catch (e) {}
     try { S.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } catch (e) {}
@@ -1741,7 +1741,7 @@ function ferry(x, z, ry) { const g = new THREE.Group(); g.position.set(x, 0, z);
   add(RB(.07, 1.5, .07, .03), WOODD, 0, 1.5, 2); bakeGroup(g); boats.push({ g, ph: 1 }); }
 let PB = null;
 if (PORT) { delete S.add; MUTE = false; boats.length = CHIM.length = 0; hallNotes = [];
-  PB = PORT.build({ THREE, S, root, put, withBase, M, RB, SPH, CYL, CONE, BOX, G, obB, obC, mk, tex, noiseTex, mGlass, mLamp, WOOD, WOODD, WHITE, DARK, slab, boats, CHIM, RAYT, rr, rq, clamp, lerp, V3, TAU, lamp, bench, ferry, bakeGroup, setSeed: n => { seed = n; }, at: opts.at, go: k => { stop(); if (opts.onShop) opts.onShop(k); }, snd: () => (AC && soundOn && master && noiseBuf ? { AC, out: master, noise: noiseBuf } : null) }); }
+  PB = PORT.build({ THREE, S, root, put, withBase, M, RB, SPH, CYL, CONE, BOX, G, obB, obC, mk, tex, noiseTex, mGlass, mLamp, WOOD, WOODD, WHITE, DARK, slab, boats, CHIM, RAYT, rr, rq, clamp, lerp, V3, TAU, lamp, bench, ferry, bakeGroup, setSeed: n => { seed = n; }, at: opts.at, go: k => { if (!alive) return; stop(); if (opts.onShop) opts.onShop(k); }, snd: () => (AC && soundOn && master && noiseBuf ? { AC, out: master, noise: noiseBuf } : null) }); }
 else if (SHIP_OK) ferry(10.55, 22.4, 0);
 
 /* ================= 空・海・光 ================= */

@@ -282,7 +282,8 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const G3 = { key: false, hid: null, grace: 2.5, page: false, me: null, help: false };
     { const tw = root.closest ? root.closest(".twn") || root : root; tw.classList.add("ysk"); }   // おやしきの 中だけ、階の なまえを うすく
     // ページ（絵本の 1まい。出て いる あいだは 3Dを 止める）
-    const page = (t, b, btns, onEnd) => { G3.page = true; window.__umiTownPause = true; if (G3.onPage) G3.onPage(); { const hb = root.querySelector("button[aria-label=\"せつめい\"]"); if (hb) hb.style.display = "none"; } /* 12/18 ページの あいだは 3Dが とまるので、親指の ボタンも ここで けす */ const box = document.createElement("div"); box.className = "tale"; box.id = "ysk-page";
+    const page = (t, b, btns, onEnd) => { if (!root.isConnected) return;   // 12/21 もう はなれた 階の おくれた ページが、ぜんたいを とめて いた（第4層から 第5層で かたまる）
+      G3.page = true; window.__umiTownPause = true; if (G3.onPage) G3.onPage(); { const hb = root.querySelector("button[aria-label=\"せつめい\"]"); if (hb) hb.style.display = "none"; } /* 12/18 ページの あいだは 3Dが とまるので、親指の ボタンも ここで けす */ const box = document.createElement("div"); box.className = "tale"; box.id = "ysk-page";
       // 12/19 1まいは みじかく（スクロール なし。5行でも おおいかも）。ながい ときは「つぎへ」で めくる
       const P = yskChunks(b), show = j => { const last = j === P.length - 1, bs = last ? btns : ["つぎへ"];
         box.innerHTML = '<div class="tin" role="dialog" aria-label="' + t + '"><p class="tt" style="margin-top:2px">' + t + '</p><div style="margin:0;font-size:16px;font-weight:700;line-height:1.8">' + P[j] + '</div>' + (P.length > 1 ? '<div style="display:flex;gap:6px;justify-content:center;margin-top:10px">' + P.map((_, q) => '<i style="width:7px;height:7px;border-radius:50%;background:' + (q === j ? "#e2503c" : "#e6d6b4") + '"></i>').join("") + "</div>" : "") + '<div class="tact" style="margin-top:10px">' + bs.map((x, i) => '<button type="button" data-i="' + i + '"' + (i ? ' class="tclose"' : "") + ">" + x + "</button>").join("") + "</div></div>";
@@ -1102,7 +1103,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     obC(WXX - 4.6, WZ + 4.6 * WXS, 1.3); obC(WXX + 4.6, WZ + 4.6 * WXS, 1.3);
     const whg = spr(WXX, Y0 + 2.6, WZ, 26, "#4a6aa8", .1); ticks.push(t => { whg.material.opacity = .07 + .04 * Math.sin(t * .45); });   // クジラの まわりの うすい 光（かげの ように 見える）
     rock(-10, -44, 1); rock(18.5, -46, 1); spike(-10.6, -58.4, 2.2); spike(18.4, -60.4, 2);
-    let awake = 0, waking = false;
+    let awake = 0, waking = false, cleared = K.at === "ddown";   // cleared：「クリア」の ページが 出たあと（それまでは クジラに のれない。12/21）
     ticks.push((t, dt) => { const br = Math.sin(t * .45); body.scale.y = 1.45 + br * .04; body.scale.x = 2.3 + br * .03;
       if (waking) awake = Math.min(1, awake + dt * .6);
       eyes.forEach(e => { e.scale.y = .12 + awake * .88; }); fins.forEach((f, i) => { f.rotation.z = (i ? -1 : 1) * (Math.sin(t * (waking ? 1.6 : .3)) * (waking ? .25 : .04)); });
@@ -1145,9 +1146,9 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         run: done => { horn();
           page("ぼおおー……", "ほらがいを ふくと、ひくい 音が どうくつ じゅうに ひびいた。<br>大きな クジラの まぶたが、ぴくっと うごいた……。", ["クジラを 見る"], () => {
             waking = true; G3.grace = 6; song();   // ページを とじてから 目を さます ところを 見せる（ページの あいだは 3Dが とまる）
-            setTimeout(() => { const rec = C.record(4, "第4層"); page("第4層 クリア！", "目を さました クジラが、うたで こたえた。<br>この クジラ……いつも あわで つつんで、いりぐちまで はこんで くれた <b>わだつみの クジラ</b>だ！<br>クジラが せなかを ひくく して、のって いいよ、と いって いる みたい。<br>クジラの せなかに のって、もっと ふかい 海へ……。<br>" + rec, ["クジラに のって 第5層へ", "もう いちど", "第3層へ もどる"],
-              i => { if (i === 0) { K.go("ddown"); return; } if (i === 2) { K.go("dup"); return; } waking = false; awake = 0; C.reset(); C.toDoor(); }); }, 3200); done(); }); } },
-      { key: "ddown", act: "クジラの せなかに のる（第5層へ）", start: [9.4, -35.6], test: (x, z) => waking && awake >= 1 && atHead(x, z), run: () => K.go("ddown") },
+            setTimeout(() => { if (!root.isConnected) return; cleared = true; const rec = C.record(4, "第4層"); page("第4層 クリア！", "目を さました クジラが、うたで こたえた。<br>この クジラ……いつも あわで つつんで、いりぐちまで はこんで くれた <b>わだつみの クジラ</b>だ！<br>クジラが せなかを ひくく して、のって いいよ、と いって いる みたい。<br>クジラの せなかに のって、もっと ふかい 海へ……。<br>" + rec, ["クジラに のって 第5層へ", "もう いちど", "第3層へ もどる"],
+              i => { if (i === 0) { K.go("ddown"); return; } if (i === 2) { K.go("dup"); return; } waking = cleared = false; awake = 0; C.reset(); C.toDoor(); }); }, 3200); done(); }); } },
+      { key: "ddown", act: "クジラの せなかに のる（第5層へ）", start: [9.4, -35.6], test: (x, z) => cleared && waking && awake >= 1 && atHead(x, z), run: () => K.go("ddown") },
       look("dup", "石段を 見あげる", near(0, -1.6, .5)), look("dsnow", "ふって くる つぶを 見る", near(0, -6, 1.6)), look("dlamp", "光る さかなを 見る", near(3, -12, 1.2)),
       look("dbone", "クジラの ほねを 見る", near(-19.4, -20, 1)), look("dosedax", "ほねの あかい 花を 見る", near(-24.6, -23, 1)),
       look("dice", "こおりを 見る", near(-20, -38.2, 1)), look("dtab1", "石の うたを よむ", near(-7, -25.6, 1)), look("dtab2", "石の うたを よむ", near(7, -25.6, 1)),
