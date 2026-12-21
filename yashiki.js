@@ -311,12 +311,12 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         else keep.push(t); } o.trig = keep.filter(t => /^yhide/.test(t.key)).concat(keep.filter(t => !/^yhide/.test(t.key))); return o; };   // かくれる ほうを さきに（しらべる ボタンと かさなっても かくれられる）
     // 12/20 とおしで ちょうせん（1〜5層を とおしで クリアする モードと タイマー）。まちの 入り口で えらぶと window.yskRun が できる。ページを よんで いる あいだと よみこみ中は とまる
     const runFmt = v => Math.floor(v / 60) + ":" + String(Math.floor(v % 60)).padStart(2, "0"), runB = document.createElement("div"); let runL = performance.now();
-    runB.id = "ysk-run"; runB.style.cssText = "position:absolute;left:14px;top:174px;z-index:25;pointer-events:none;display:none;background:rgba(30,26,50,.82);color:#ffd88a;border-radius:999px;padding:4px 14px;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums"; root.appendChild(runB);
+    runB.id = "ysk-run"; runB.style.cssText = "position:absolute;left:14px;top:174px;z-index:25;pointer-events:none;display:none;background:rgba(20,16,36,.88);color:#ffe600;border:2px solid #ffe600;border-radius:999px;padding:4px 16px;font-weight:900;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #000"; root.appendChild(runB);
     ticks.push(() => { const now = performance.now(), d = Math.min(1, (now - runL) / 1000), r = window.yskRun; runL = now; if (!r) { if (runB.style.display !== "none") runB.style.display = "none"; return; }
       if (!r.go && !G3.page && !G3.leaving) { taCount(); return; } if (!G3.page && !G3.leaving) r.t += d; const x = "⏱ " + fmt1(r.t); if (runB.textContent !== x) runB.textContent = x; if (runB.style.display) runB.style.display = ""; });
     // 12/21 タイムアタック（タイムだけで いい。死んで もどる のも 手の うち）。1コースずつ（クリアした 層）と とおし（5層 ぜんぶ クリアしたら）。
     //   window.yskRun = { t: びょう, mode: "one" | "all", lv, d: つかまった 回数, sp: [とおしの 層ごとの タイム] }。きろくは この 子の 端末に（yskBestL<層>:<子> と yskBest:<子>）
-    const taToast = t => { const e = document.createElement("div"); e.textContent = t; e.style.cssText = "position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:31;pointer-events:none;background:rgba(30,26,50,.85);color:#ffd88a;border-radius:14px;padding:6px 14px;font-weight:900;font-size:16px;transition:opacity .5s;max-width:80%;text-align:center"; root.appendChild(e); setTimeout(() => { e.style.opacity = "0"; setTimeout(() => e.remove(), 600); }, 1100); };
+    const taToast = t => { const e = document.createElement("div"); e.textContent = t; e.style.cssText = "position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:31;pointer-events:none;background:rgba(20,16,36,.9);color:#ffe600;border-radius:14px;padding:8px 16px;font-weight:900;font-size:20px;transition:opacity .5s;max-width:80%;text-align:center"; root.appendChild(e); setTimeout(() => { e.style.opacity = "0"; setTimeout(() => e.remove(), 600); }, 1100); };
     // 12/21 3・2・1 スタート（タイムアタックの はじめだけ）。かぞえて いる あいだは 3Dも タイマーも とまる
     const taCount = () => { const r = window.yskRun; if (!r || r.go) return; r.go = true; G3.cd = true; G3.page = true; window.__umiTownPause = true; const e = document.createElement("div");
       e.style.cssText = "position:absolute;inset:0;z-index:32;display:grid;place-items:center;pointer-events:none;color:#ffd88a;font-weight:900;font-size:96px;text-shadow:0 4px 0 #2a2048,0 0 24px rgba(0,0,0,.6)"; root.appendChild(e);
@@ -324,12 +324,12 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const fmt1 = v => Math.floor(v / 60) + ":" + (v % 60).toFixed(1).padStart(4, "0");
     const taLap = lv => { const r = window.yskRun; if (!r) return ""; const lap = r.t - (r.l0 || 0), dl = (r.d || 0) - (r.d0 || 0); r.l0 = r.t; r.d0 = r.d || 0;
       if (r.mode === "one" && r.lv === lv) { window.yskRun = null; const k = "yskBestL" + lv + ":" + cur; let b = 0; try { b = +localStorage.getItem(k) || 0; if (!b || lap < b) localStorage.setItem(k, lap.toFixed(1)); } catch (e) {}
-        G3.taDone = { key: "ta" + lv, t: "第" + lv + "層 ゴール！" }; return G3.taDone.h = '<div class="ta-res" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:#2a2048;color:#ffd88a;font-size:15px">⏱ タイムアタック 第' + lv + "層<br><b style=\"font-size:26px\">" + fmt1(lap) + "</b><br>" + (!b ? "はじめての きろく！" : lap < b ? "しんきろく！（まえは " + fmt1(b) + "）" : "じぶんの さいこう " + fmt1(b)) + '<br><span style="color:#f4ecff;font-size:13px">つかまった 回数 ' + dl + "回</span></div>"; }
-      if (r.mode === "all") { (r.sp = r.sp || []).push(lap); return lv === 5 ? "" : '<p style="margin:6px 0 0;color:#2a6a8a;font-weight:900">⏱ 第' + lv + "層 " + fmt1(lap) + "（ここまで " + fmt1(r.t) + "）</p>"; }
+        G3.taDone = { key: "ta" + lv, t: "第" + lv + "層 ゴール！" }; return G3.taDone.h = '<div class="ta-res" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:#2a2048;color:#ffe600;font-size:18px">⏱ タイムアタック 第' + lv + "層<br><b style=\"font-size:34px\">" + fmt1(lap) + "</b><br>" + (!b ? "はじめての きろく！" : lap < b ? "しんきろく！（まえは " + fmt1(b) + "）" : "じぶんの さいこう " + fmt1(b)) + '<br><span style="color:#f4ecff;font-size:16px">つかまった 回数 ' + dl + "回</span></div>"; }
+      if (r.mode === "all") { (r.sp = r.sp || []).push(lap); return lv === 5 ? "" : '<p style="margin:6px 0 0;color:#2a6a8a;font-weight:900;font-size:18px">⏱ 第' + lv + "層 " + fmt1(lap) + "（ここまで " + fmt1(r.t) + "）</p>"; }
       return ""; };
     const runEnd = () => { const r = window.yskRun; if (!r || r.mode !== "all") return ""; window.yskRun = null; const k = "yskBest:" + cur, v = r.t; let b = 0; try { b = +localStorage.getItem(k) || 0; if (!b || v < b) localStorage.setItem(k, v.toFixed(1)); } catch (e) {}
-      G3.taDone = { key: "taall", t: "5層 とおしで ゴール！" }; return G3.taDone.h = '<div class="ta-res" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:#2a2048;color:#ffd88a;font-size:15px">⏱ とおしで クリア！<br><b style="font-size:26px">' + fmt1(v) + "</b><br>" + (!b ? "はじめての きろく！" : v < b ? "しんきろく！（まえは " + fmt1(b) + "）" : "じぶんの さいこう " + fmt1(b)) +
-        '<br><span style="color:#f4ecff;font-size:13px">' + (r.sp || []).map((x, i) => "第" + (i + 1) + "層 " + fmt1(x)).join("　") + "<br>つかまった 回数 " + (r.d || 0) + "回</span></div>"; };
+      G3.taDone = { key: "taall", t: "5層 とおしで ゴール！" }; return G3.taDone.h = '<div class="ta-res" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:#2a2048;color:#ffe600;font-size:18px">⏱ とおしで クリア！<br><b style="font-size:34px">' + fmt1(v) + "</b><br>" + (!b ? "はじめての きろく！" : v < b ? "しんきろく！（まえは " + fmt1(b) + "）" : "じぶんの さいこう " + fmt1(b)) +
+        '<br><span style="color:#f4ecff;font-size:16px">' + (r.sp || []).map((x, i) => "第" + (i + 1) + "層 " + fmt1(x)).join("　") + "<br>つかまった 回数 " + (r.d || 0) + "回</span></div>"; };
     ticks.push((t, dt, mp) => { helpB.style.display = G3.page || G3.hid ? "none" : ""; if (!mp) return; const can = !G3.page && !G3.hid && !G3.leaving;
       if (!arr) arr = [mp.x, mp.z]; if (!armed && Math.hypot(mp.x - arr[0], mp.z - arr[1]) > 2) armed = true;
       for (const a of autoL) { const inside = !!a.test(mp.x, mp.z), lk = !!a.locked;   // かぎが かかって いる あいだは 中に いても「はいった」に しない（ひらいたら その ばで うごく）
@@ -529,15 +529,35 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         if (glow) ticks.push(t => { const k = .85 + .15 * Math.sin(t * 2.2); glow.material.opacity = k; fire.material.color.setRGB(1, .8 + .07 * k, .5 + .05 * k); }); } }
     const trig = F.hides.map(([act, tx, tz, r, hx, hz, ox, oz], i) => ({ key: "yhide" + (i + 1), act, test: (a, b) => Math.hypot(a - tx, b - tz) < r, run: hideAt(hx, hz, [ox, oz]) }));
     // 12/21 かくれられる ところの しるし（樽も ロッカーも、ひと目で「ここは かくれられる」と わかる ように。ぜんぶの 層で おなじ しるし）
-    //   ゆかに みどりの わ（立つ ところ）＋ かくれる ものの 口に ぼんやり 光。ちかづくと あかるく なる。第4層・第5層は これに 光る コケも ある
-    if (F.hideMk !== false) { const cv = document.createElement("canvas"); cv.width = cv.height = 64; { const c = cv.getContext("2d"), g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.4, "rgba(255,255,255,.45)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); }
-      const gt = new THREE.CanvasTexture(cv), RG = new THREE.RingGeometry(.48, .7, 28);
-      const hmk = F.hides.map(([, tx, tz, , hx, hz]) => { const ux = tx - hx, uz = tz - hz, ul = Math.hypot(ux, uz) || 1, k = Math.min(.9, ul * .5);
-        const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, color: "#5affb8", transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending })); g.position.set(hx + ux / ul * k, Y0 + .9, hz + uz / ul * k); g.scale.set(2.2, 2.2, 1); S.add(g);
-        const m = new THREE.Mesh(RG, new THREE.MeshBasicMaterial({ color: "#6affc0", transparent: true, opacity: .4, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.set(tx, Y0 + .04, tz); S.add(m);
-        return { g, m, x: tx, z: tz }; });
+    //   みどりの わは 世界観に あわない → ① 先人が のこした 目じるしの 貝がら（ゆかで ぼんやり 光る）
+    //   ② 小さな 魚が すきまから 顔を 出して いて、ちかづくと ひゅっと 中へ にげこむ（クラゲから かくれる 場所＝じぶんも かくれられる）。
+    //   かくれる ものの 口の ぼんやりした 光は のこす（第4層・第5層は 光る コケが あるので 出さない）。ちかづくと あかるく なる
+    { const cv = document.createElement("canvas"); cv.width = cv.height = 64; { const c = cv.getContext("2d"), g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.4, "rgba(255,255,255,.45)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); }
+      const sc = document.createElement("canvas"); sc.width = sc.height = 128; { const c = sc.getContext("2d"), N = 9, R = 54, cx = 64, cy = 112;   // ホタテの 貝がら（ねもとが 下、ふちが 波がた）
+        c.beginPath(); c.moveTo(cx, cy); for (let i = 0; i <= N; i++) { const a0 = Math.PI * (1.12 + .76 * i / N); const a1 = Math.PI * (1.12 + .76 * (i + .5) / N); if (i < N) { c.quadraticCurveTo(cx + Math.cos(a1) * R * 1.12, cy + Math.sin(a1) * R * 1.12, cx + Math.cos(Math.PI * (1.12 + .76 * (i + 1) / N)) * R, cy + Math.sin(Math.PI * (1.12 + .76 * (i + 1) / N)) * R); } else c.lineTo(cx, cy); if (i === 0) c.lineTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R); }
+        c.closePath(); const gr = c.createLinearGradient(0, 40, 0, 112); gr.addColorStop(0, "#fff4e4"); gr.addColorStop(1, "#ffc8b0"); c.fillStyle = gr; c.fill(); c.lineWidth = 6; c.strokeStyle = "#d8604e"; c.stroke();
+        c.lineWidth = 4; for (let i = 1; i < N; i++) { const a = Math.PI * (1.12 + .76 * i / N); c.beginPath(); c.moveTo(cx, cy - 6); c.lineTo(cx + Math.cos(a) * R * .95, cy + Math.sin(a) * R * .95); c.stroke(); }
+        c.fillStyle = "#ffc8b0"; c.fillRect(cx - 16, cy - 6, 32, 10); c.strokeRect(cx - 16, cy - 6, 32, 10); }
+      const gt = new THREE.CanvasTexture(cv), st = new THREE.CanvasTexture(sc), SG = new THREE.PlaneGeometry(.95, .95);
+      const FB = new THREE.SphereGeometry(1, 10, 8), FT = new THREE.ConeGeometry(1, 1, 8), FE = new THREE.SphereGeometry(1, 6, 4), EYE = new THREE.MeshBasicMaterial({ color: "#1a1420" });
+      const FC = ["#ff9a3a", "#ffd24a", "#5ab8ff", "#ff7a8a"];
+      const hmk = F.hides.map(([, tx, tz, , hx, hz], i) => { const ux = tx - hx, uz = tz - hz, ul = Math.hypot(ux, uz) || 1, nx = ux / ul, nz = uz / ul, k = Math.min(.9, ul * .5);
+        let g = null; if (F.hideMk !== false) { g = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, color: "#5affb8", transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending })); g.position.set(hx + nx * k, Y0 + .9, hz + nz * k); g.scale.set(2.2, 2.2, 1); S.add(g); }
+        const sh = new THREE.Mesh(SG, new THREE.MeshBasicMaterial({ map: st, transparent: true, depthWrite: false })); sh.rotation.set(-Math.PI / 2, 0, Math.atan2(-nx, -nz)); sh.position.set(tx + nx * .15, Y0 + .03, tz + nz * .15); S.add(sh);
+        const sg = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, color: "#ffe2b8", transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending })); sg.position.set(sh.position.x, Y0 + .15, sh.position.z); sg.scale.set(1.8, 1.8, 1); S.add(sg);
+        const col = FC[i % FC.length], FM = new THREE.MeshLambertMaterial({ color: col, emissive: new THREE.Color(col), emissiveIntensity: .35 }), fg = new THREE.Group(), fb = new THREE.Group(); fg.add(fb);
+        const bd = new THREE.Mesh(FB, FM); bd.scale.set(.09, .13, .2); fb.add(bd); const tl = new THREE.Mesh(FT, FM); tl.scale.set(.11, .14, .03); tl.rotation.set(-Math.PI / 2, 0, Math.PI / 2); tl.position.z = -.24; fb.add(tl);
+        [-1, 1].forEach(q => { const e = new THREE.Mesh(FE, EYE); e.scale.setScalar(.025); e.position.set(q * .07, .04, .1); fb.add(e); });
+        fg.rotation.y = Math.atan2(nx, nz); const out = Math.min(1, ul * .7); fg.position.set(hx, Y0 + .6, hz); fg.scale.setScalar(1.9); S.add(fg);
+        return { g, sh, sg, fg, fb, tl, hx, hz, nx, nz, out, x: tx, z: tz, f: 1, home: false, ph: i * 1.7 }; });
       ticks.push((t, dt, mp) => { for (const o of hmk) { const d = mp ? Math.hypot(mp.x - o.x, mp.z - o.z) : 99, k = Math.max(0, Math.min(1, (9 - d) / 6)), p = .5 + .5 * Math.sin(t * 1.6 + o.x);
-        o.g.material.opacity = .25 + .3 * k + .08 * p; o.m.material.opacity = (.4 + .5 * k) * (.7 + .3 * p); } }); }
+        if (o.g) o.g.material.opacity = .25 + .3 * k + .08 * p;
+        o.sg.material.opacity = (.25 + .45 * k) * (.75 + .25 * p); const b = .8 + .2 * k; o.sh.material.color.setRGB(b, b, b);
+        // 魚：ちかづくと（2.6m）にげこむ。はなれると（4.5m）、しばらく して また 顔を 出す
+        if (d < 2.6 || G3.hid) o.home = true; else if (d > 4.5 && o.home && Math.random() < dt * .6) o.home = false;
+        o.f += ((o.home ? 0 : 1) - o.f) * Math.min(1, dt * (o.home ? 9 : 1.5)); const f = o.f, w = Math.sin(t * 2 + o.ph) * .06;
+        o.fg.position.set(o.hx + o.nx * (o.out * f + w), Y0 + .6 + Math.sin(t * 1.3 + o.ph) * .05, o.hz + o.nz * (o.out * f + w)); o.fg.scale.setScalar(1.9 * Math.max(.001, Math.min(1, f * 1.6)));
+        o.tl.rotation.y = Math.sin(t * (o.home ? 20 : 7) + o.ph) * .5; o.fg.visible = f > .03; } }); }
     return { G3, SND, page, tale, wrap, clearGo, runEnd, reset, vanish, toDoor, record, trig, jels, blocked, dimOut: () => { dim = 1; } };
   }
 
@@ -1187,7 +1207,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const MOSS = M("#9affd8", { k: "ydhmoss", p: { map: null, emissive: new THREE.Color("#2affa8"), emissiveIntensity: 1.2 } });
     const hmk = H4.map(([, tx, tz, , hx, hz]) => { const ux = tx - hx, uz = tz - hz, ul = Math.hypot(ux, uz) || 1, fx = hx + ux / ul * 1.05, fz = hz + uz / ul * 1.05;   // 岩の 手前がわ（かくれる 口）
       const g = spr(fx, Y0 + .9, fz, 2.4, "#5affb8", .3), m = new THREE.Mesh(G("ydhring", () => new THREE.RingGeometry(.48, .7, 28)), RINGM.clone());
-      m.rotation.x = -Math.PI / 2; m.position.set(tx, Y0 + .04, tz); S.add(m);
+      m.rotation.x = -Math.PI / 2; m.position.set(tx, Y0 + .04, tz); m.visible = false; S.add(m);   /* 12/21 みどりの わは やめる（貝がらに） */
       for (let i = 0; i < 7; i++) { const a = rr(-.9, .9), c = Math.cos(a), sn = Math.sin(a); put(SPH(rr(.1, .16), 6, 4), MOSS, hx + (ux / ul * c - uz / ul * sn) * rr(.85, 1.1), Y0 + rr(.15, 1.3), hz + (uz / ul * c + ux / ul * sn) * rr(.85, 1.1)); }
       return { g, m, x: hx, z: hz }; });
     ticks.push((t, dt, mp) => { for (const o of hmk) { const d = mp ? Math.hypot(mp.x - o.x, mp.z - o.z) : 99, k = Math.max(0, Math.min(1, (9 - d) / 6)), p = .5 + .5 * Math.sin(t * 1.6 + o.x);
@@ -1213,7 +1233,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         [[[-18.6, -8], [-7.4, -8]], 1.2, [0]], [[[7.4, -8], [18.6, -8]], 1.2, [.5]], [[[0, -27.2], [0, -32.8]], 1, [0]]],   // ほそい みち
       reds: [["naka", [-6.4, -20]], ["naka", [6.4, -24.4]], ["hone", [-24.4, -12]], ["hone", [-15.6, -24.6]], ["yuri", [24.4, -24.6]], ["yuri", [15.6, -11.4]], ["nedoko", [-9, -36.2]], ["nedoko", [9.2, -48]], ["koori", [-21.6, -44.6]]],
       help: { id: "yskHelpB3b:", t: "クジラの ねどこの ひみつ", b: "いちばん おくで、大きな " + cB("クジラ") + "が ねむって いる。<br>クジラを おこす " + cY("ほらがい") + "は、" + cB("こおりの くぼみ") + "の こおりの 中。<br>" + cY("こもりうたの 石") + " 4まいの うたを きくと、こおりが ゆるむよ。" + cY("すきな じゅんばん") + "で だいじょうぶ。<br>石の うたを きくと、ちかくの " + cB("こおりの かべ") + "が とけて、まんなかへの ちかみちが ひらく。<br>うたは 石の " + cY("すぐ そば") + "に いないと きこえない。かくれて いる あいだは とまるけど、へらないよ。<br>光の はしらが、いちばん ちかい 石を おしえて くれる。<br>" + cB("みどりに 光る こけ") + "の ある 岩・ほね・こおりには、" + cY("かくれられる") + "よ。" },
-      hides: H4, hideMk: false,
+      hides: H4, hideMk: false,   /* 口の 光は 出さない（光る コケが ある）。貝がらと 魚は 出す */
       onReset: () => { sing = -1; prog = 0; shellG.visible = !got; if (got) C.G3.key = true; melt.forEach(o => { o.s.material.opacity = 0; }); },
       ambient: (t, dt) => { if (!shellG.visible) melt.forEach(o => { o.t += dt * o.v; const u = o.t % 1; o.s.position.set(HX + Math.sin(o.t * 7) * .6, Y0 + 1.4 - u * 1.3, HZ + 1 + Math.cos(o.t * 5) * .3); o.s.material.opacity = .6 * (1 - u); }); } });
     const { G3, SND, page } = C; if (fromBelow) { shellG.visible = false; G3.key = true; C.vanish(); waking = true; awake = 1; }
@@ -1403,7 +1423,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     { const RINGM = new THREE.MeshBasicMaterial({ color: "#6affc0", transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
       const MOSS = M("#9affd8", { k: "edhmoss", p: { map: null, emissive: new THREE.Color("#2affa8"), emissiveIntensity: 1.2 } });
       const hmk = H5.map(([, tx, tz, , hx, hz]) => { const ux = tx - hx, uz = tz - hz, ul = Math.hypot(ux, uz) || 1, fx = hx + ux / ul * 1.05, fz = hz + uz / ul * 1.05;
-        const g = spr(fx, Y0 + .9, fz, 2.4, "#5affb8", .3), m = new THREE.Mesh(G("edhring", () => new THREE.RingGeometry(.48, .7, 28)), RINGM.clone()); m.rotation.x = -Math.PI / 2; m.position.set(tx, Y0 + .04, tz); S.add(m);
+        const g = spr(fx, Y0 + .9, fz, 2.4, "#5affb8", .3), m = new THREE.Mesh(G("edhring", () => new THREE.RingGeometry(.48, .7, 28)), RINGM.clone()); m.rotation.x = -Math.PI / 2; m.position.set(tx, Y0 + .04, tz); m.visible = false; S.add(m);   /* 12/21 みどりの わは やめる（貝がらに） */
         for (let i = 0; i < 7; i++) { const a = rr(-.9, .9), c = Math.cos(a), sn = Math.sin(a); put(SPH(rr(.1, .16), 6, 4), MOSS, hx + (ux / ul * c - uz / ul * sn) * rr(1, 1.3), Y0 + rr(.2, 1.6), hz + (uz / ul * c + ux / ul * sn) * rr(1, 1.3)); }
         return { g, m, x: hx, z: hz }; });
       ticks.push((t, dt, mp) => { for (const o of hmk) { const d = mp ? Math.hypot(mp.x - o.x, mp.z - o.z) : 99, k = Math.max(0, Math.min(1, (9 - d) / 6)), p = .5 + .5 * Math.sin(t * 1.6 + o.x);
