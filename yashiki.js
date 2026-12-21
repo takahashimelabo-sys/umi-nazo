@@ -980,7 +980,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
   const B3J = [["kai", "iri", 0, -4.6], ["iri", "t1a", 9, -3], ["t1a", "t1b", 13, 9], ["t1b", "t1c", 39, 5], ["t1c", "t1d", 35, -19], ["t1d", "yuri", 29, -19], ["yuri", "t2a", 31, -27], ["t2a", "t2b", 39, -31], ["t2b", "t2c", 35, -45], ["t2c", "t2d", 27, -41], ["t2d", "t2e", 23, -34], ["t2e", "naka", 13, -34], ["naka", "t3", -14.6, -24.5], ["t3", "hone", -17, -24.5], ["hone", "t4a", -35, -13], ["t4a", "t4b", -43, -17], ["t4b", "t4c", -39, -46], ["t4c", "koori", -25, -46], ["koori", "t5a", -22, -51], ["t5a", "t5b", -18, -80], ["t5b", "t5c", 0, -76.6], ["t5c", "nedoko", 0, -74]];
   const B3N = B3J.map(j => j[0]).concat("nedoko");
   const B3 = {}; B3R.forEach(([k, r]) => { B3[k] = r; });
-  const room4 = (x, z) => { for (const [k, r] of B3R) if (inR(r, x, z)) return k; return null; };
+  const room4 = (x, z) => { for (const [k, r] of B3R) if (inR(r, x, z)) return k; for (const [k, r] of B3R) if (inR(r, x + .03, z + .03) || inR(r, x - .03, z - .03)) return k; return null; };   /* 12/21 へやの さかいめの 線の 上も あるける */
   Object.assign(LOOK, {
     dup: { t: "第3層への 石段", b: "上の ほうに、わだつみの もんの まるい あなが 見える。のぼれば、第3層に もどれるよ。" },
     dsnow: { t: "マリンスノー", b: "しろい つぶが、ゆきの ように ふって くる。これは「マリンスノー」。<br>海の 上の ほうで しんだ プランクトンや ちりが あつまって、ゆっくり しずんで くる ものなんだ。ふかい 海の いきものの たべものに なる。<br>……クジラの ねいきに あわせて、ゆらゆら ゆれて いる。" },
@@ -1126,7 +1126,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const fromBelow = K.at === "ddown", DOOR4 = fromBelow ? [9.4, -41.6] : [0, -2.6], SEC = 20, SECI = 30; if (fromBelow) { sung = 4; got = true; }   // 第5層から もどって きた ときは、クジラは おきた まま
     const C = core(K, { Y0, room: room4, ROOMS: B3, OBL, OCL, CANDS, CANDLE, ticks, door: DOOR4, dripMin: 2, dripMax: 5, flee: () => C.G3.key, get lostMsg() { return got ? "ほらがいは、ちゃんと もって いるよ。" : sung ? "きいた うた（" + sung + "／4）は、なくならないよ。" : "石の うたを さがそう。"; },
       goal: () => { if (waking || sing >= 0) return null; const g = got ? [WXX, HEADZ + 2.4] : sung < 4 ? [UTA[sung][0], UTA[sung][1] + 1.6] : [HX, HZ + 1.7], me = C.G3.me; if (!me) return g;   // とおい ときは、つぎの 口に 光を 出す
-        const a = B3N.indexOf(room4(me.pos.x, me.pos.z)), b = B3N.indexOf(room4(g[0], g[1])); if (a < 0 || a === b) return g; const j = B3J[b > a ? a : a - 1]; return [j[2], j[3]]; },
+        const rm = (x, z) => room4(x, z) || room4(x + .05, z + .05) || room4(x - .05, z - .05), a = B3N.indexOf(rm(me.pos.x, me.pos.z)), b = B3N.indexOf(rm(g[0], g[1]));   /* 12/21 へやの さかいめで 光が ちらつかない ように */ if (a < 0 || a === b) return g; const j = B3J[b > a ? a : a - 1]; return [j[2], j[3]]; },
       // むらさき 18・あか 8（12/20 ほらあなの 5ひきを たした。広さは およそ 倍）（第1層の ものさし：むらさき 12・あか 7 ＝ そうとう むずかしい）。どれも 島の まわりを ぐるりと
       paths: [[[[-11, -8], [11, -8], [11, -16], [-11, -16]], 1.4, [0, .5]],   // 入り口の ひろば
         [[[-27, -12.6], [-17, -12.6], [-17, -33], [-27, -33]], 1.4, [0, .5]],   // クジラの ほねの まわり
