@@ -1083,14 +1083,27 @@ function sail(to, start) {   // 船の 旅：地球儀（globe.js）の 上を �
     .catch(() => { portNow = null; try { if (spot === "bering") portGo(null); } catch (e) {} b.textContent = "船が 出せなかったよ"; small.textContent = "電波の いい ところで もう いちど ためしてね"; setTimeout(() => ov.remove(), 3200); }); }
 /* 2026-12-18 クラゲの おばけやしき：まちの おやしきの 戸を あけると、中の 第1層（yashiki.js）へ。中は 港と おなじ しくみで 作る（はいる ときだけ よみこむ） */
 // 12/19 試験版だけ（港の しくみ portGo が ある 版）：おばけやしきの 入り口で、どの 層から はじめるかを えらぶ
-function yskPick() { let b = 0; try { b = Math.min(4, ((players[cur] || {}).obk || {}).b || 0); } catch (e) {}
-  const test = typeof portGo === "function", top = test ? 4 : b; houseGoing = true; window.yskRun = null; let best = 0; try { best = +localStorage.getItem("yskBest:" + cur) || 0; } catch (e) {}   // えらぶ あいだも つりの 曲は とめた まま
+function yskPick() { let b = 0, cb = 0; try { cb = ((players[cur] || {}).obk || {}).b || 0; b = Math.min(4, cb); } catch (e) {}
+  const test = typeof portGo === "function", top = test ? 4 : b; houseGoing = true; window.yskRun = null;   // えらぶ あいだも つりの 曲は とめた まま
   const ov = document.createElement("div"); ov.id = "ysk-pick"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "どこから はじめる？");
-  ov.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-content:center;gap:10px;padding:20px;text-align:center;background:#1e1a32;color:#f4ecff;font-weight:900";
+  ov.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-content:center;gap:10px;padding:20px;text-align:center;background:#1e1a32;color:#f4ecff;font-weight:900;overflow:auto";
   const L = [["yashiki", "yout", "第1層・しずんだ おやしき"], ["yashikib", "bup", "第2層・やしきの ちかぐら"], ["yashikic", "cup", "第3層・わだつみの もん"], ["yashikid", "dup", "第4層・クジラの ねどこ"], ["yashikie", "eup", "第5層・ダイオウイカの ひろま"]];
   const bs = "font:inherit;font-weight:900;font-size:17px;padding:12px 18px;border:0;border-radius:999px;cursor:pointer;min-width:260px;";
-  ov.innerHTML = '<b style="font-size:22px">どこから はじめる？</b><small style="font-size:13px;opacity:.75;margin-bottom:6px">石灯籠に あかりが ついた 層から はじめられるよ' + (test ? "<br>（しけんばんは どの 層でも）" : "") + "</small>" + L.slice(0, top + 1).map((x, i) => '<button type="button" data-i="' + i + '" style="' + bs + (i === b ? "background:#ffd88a;color:#4a3460" : "background:#fff4e0;color:#4a3460") + '">' + x[2] + (i === b && b ? "（つづき）" : "") + "</button>").join("") + '<button type="button" data-i="9" style="' + bs + 'background:#8ad0c0;color:#1e3a40">とおしで ちょうせん ⏱<br><small style="font-size:12px">第1層から 第5層まで' + (best ? "・さいこう " + Math.floor(best / 60) + ":" + String(best % 60).padStart(2, "0") : "") + '</small></button><button type="button" data-i="-1" style="' + bs + 'background:none;color:#f4ecff;border:2px solid #f4ecff66">やめる</button>';
-  ov.querySelectorAll("button").forEach(bt => bt.onclick = () => { ov.remove(); const i = +bt.dataset.i; if (i === 9) { window.yskRun = { t: 0 }; goHouse("yashiki", "yout"); } else if (i >= 0) goHouse(L[i][0], L[i][1]); else openTown({ at: "obake" }).then(() => { houseGoing = false; mainBgmBack(); }); }); document.body.appendChild(ov); }
+  // 12/21 タイムアタック：クリアした 層は 1コースずつ、5層 ぜんぶ クリアしたら とおしで。タイムだけで きそう。しけんばんは ぜんぶ えらべる
+  const f1 = v => Math.floor(v / 60) + ":" + (v % 60).toFixed(1).padStart(4, "0"), best = k => { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } };
+  const menu = () => { ov.innerHTML = '<b style="font-size:22px">どこから はじめる？</b><small style="font-size:13px;opacity:.75;margin-bottom:6px">石灯籠に あかりが ついた 層から はじめられるよ' + (test ? "<br>（しけんばんは どの 層でも）" : "") + "</small>" + L.slice(0, top + 1).map((x, i) => '<button type="button" data-i="' + i + '" style="' + bs + (i === b ? "background:#ffd88a;color:#4a3460" : "background:#fff4e0;color:#4a3460") + '">' + x[2] + (i === b && b ? "（つづき）" : "") + "</button>").join("") +
+      '<button type="button" data-i="8" style="' + bs + 'background:#8ad0c0;color:#1e3a40">⏱ タイムアタック<br><small style="font-size:12px">クリアした 層の はやさを きそう</small></button><button type="button" data-i="-1" style="' + bs + 'background:none;color:#f4ecff;border:2px solid #f4ecff66">やめる</button>'; wire(); };
+  const ta = () => { const all = test || cb >= 5, tb = best("yskBest:" + cur);
+    ov.innerHTML = '<b style="font-size:22px">⏱ タイムアタック</b><small style="font-size:13px;opacity:.75;margin-bottom:6px">はじめから クリアまでの タイムだけで きそうよ。ページを よんで いる あいだは とまる' + (test ? "<br>（しけんばんは どの 層でも）" : "") + "</small>" +
+      L.map((x, i) => { const ok = test || cb >= i + 1, bv = best("yskBestL" + (i + 1) + ":" + cur); return '<button type="button" data-t="' + i + '" ' + (ok ? "" : "disabled ") + 'style="' + bs + (ok ? "background:#fff4e0;color:#4a3460" : "background:#3a3456;color:#8a84a0") + '">' + x[2] + '<br><small style="font-size:12px">' + (ok ? bv ? "さいこう " + f1(bv) : "まだ きろく なし" : "クリアすると ちょうせん できる") + "</small></button>"; }).join("") +
+      '<button type="button" data-t="9" ' + (all ? "" : "disabled ") + 'style="' + bs + (all ? "background:#ffd88a;color:#4a3460" : "background:#3a3456;color:#8a84a0") + '">とおしで ちょうせん（第1〜5層）<br><small style="font-size:12px">' + (all ? tb ? "さいこう " + f1(tb) : "まだ きろく なし" : "5層 ぜんぶ クリアすると ちょうせん できる") + '</small></button><button type="button" data-t="-1" style="' + bs + 'background:none;color:#f4ecff;border:2px solid #f4ecff66">もどる</button>'; wire(); };
+  const wire = () => ov.querySelectorAll("button").forEach(bt => bt.onclick = () => { if (bt.disabled) return;
+    if (bt.dataset.t !== undefined) { const t = +bt.dataset.t; if (t < 0) { menu(); return; } ov.remove(); yskTA(t); return; }
+    const i = +bt.dataset.i; if (i === 8) { ta(); return; } ov.remove(); if (i >= 0) goHouse(L[i][0], L[i][1]); else openTown({ at: "obake" }).then(() => { houseGoing = false; mainBgmBack(); }); });
+  menu(); document.body.appendChild(ov); }
+// 12/21 タイムアタックを はじめる（t = 0〜4：その 層だけ、9：とおし）。クリアの ページの「もう いちど」からも ここへ
+function yskTA(t) { const L = [["yashiki", "yout"], ["yashikib", "bup"], ["yashikic", "cup"], ["yashikid", "dup"], ["yashikie", "eup"]];
+  if (t === 9) { window.yskRun = { t: 0, mode: "all", d: 0, sp: [] }; goHouse("yashiki", "yout"); } else { window.yskRun = { t: 0, mode: "one", lv: t + 1, d: 0 }; goHouse(L[t][0], L[t][1]); } }
 function goHouse(to, at) { warmUp(); houseGoing = true; if (!to) window.yskRun = null;   // 12/19 タップの うちに 音を あたためて、つぎの 階で すぐ 曲が ながれる ように
   const ov = document.createElement("div"); ov.className = "twnhouse"; ov.setAttribute("role", "status");
   ov.style.cssText = "position:fixed;inset:0;z-index:60;display:grid;place-content:center;gap:6px;text-align:center;background:#1e1a32;color:#f4ecff;font-weight:900;transition:opacity .6s";
@@ -1118,6 +1131,7 @@ async function openTown(o = {}) {
       else if (k === "tsuri" || k === "ptsuri") { try { setTab("tsuri"); } catch (e) {} }
       else if (k === "ship") sail("bering", "pship");
       else if (k === "pship") { warmUp(); sail(null, "ship"); }
+      else if (/^ta[1-5]$/.test(k)) yskTA(+k[2] - 1); else if (k === "taall") yskTA(9);   // 12/21 タイムアタックの「もう いちど」
       else if (k === "obake") yskPick();   // 12/19 セーブ：たどりついた 層から「つづき」を えらべる（試験版は どの 層でも）
       else if (k === "yout") goHouse(null, "obake");
       else if (k === "ydown") goHouse("yashikib", "bup");   // 2026-12-18 おばけやしき 第1層 → 第2層
