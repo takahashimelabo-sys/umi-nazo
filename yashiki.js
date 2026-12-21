@@ -318,7 +318,9 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         if (can || first) a._in = inside && !lk; }
       first = false; });
     // 12/19 だいじな ものを みつけた ページに、絵本の さしえと ものがたりを 1つ（あかい クラゲが さるので、よむ 時間が ある）
-    const tale = (k, t, b, btns, onEnd) => { const P = PICS[k], nx = j => j < P.length - 1 ? page(P[j][0], (j ? "" : picImg(k, 1)) + P[j][1], ["つづきを よむ"], () => nx(j + 1)) : page(P[j][0], (j ? "" : picImg(k, 1)) + P[j][1], btns, onEnd); page(t, picImg(k, 0) + b, ["つづき"], () => nx(0)); };
+    // 12/21 古事記の むかしばなしの ページ（PICS）は 出さない。子どもは ほとんど タップで とばして いた。攻略に かかわらない ので、見つけた ページ 1まい だけに する。
+    //       （物語は むかしばなしを もとに 作る。むかしばなしを おまけで 聞かせる ことは しない。よしやすさん 12/21）
+    const tale = (k, t, b, btns, onEnd) => page(t, picImg(k, 0) + b, btns, onEnd);
     // クリアしたら、ちいさく おいわいを 出して、そのまま つぎの 階へ（ボタンは つかわない）
     const clearGo = (t, b, rec, key) => { G3.leaving = true; G3.grace = 99; const box = document.createElement("div");
       box.style.cssText = "position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:31;pointer-events:none;background:rgba(255,250,240,.95);color:#4a3460;border-radius:18px;padding:14px 20px;text-align:center;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.4);width:min(84%,360px)";
