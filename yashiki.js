@@ -319,7 +319,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       first = false; });
     // 12/19 だいじな ものを みつけた ページに、絵本の さしえと ものがたりを 1つ（あかい クラゲが さるので、よむ 時間が ある）
     // 12/21 古事記の むかしばなしの ページ（PICS）は 出さない。子どもは ほとんど タップで とばして いた。攻略に かかわらない ので、見つけた ページ 1まい だけに する。
-    //       （物語は むかしばなしを もとに 作る。むかしばなしを おまけで 聞かせる ことは しない。よしやすさん 12/21）
+    //       （物語は むかしばなしを もとに 作る。むかしばなしを おまけで 聞かせる ことは しない）
     const tale = (k, t, b, btns, onEnd) => page(t, picImg(k, 0) + b, btns, onEnd);
     // クリアしたら、ちいさく おいわいを 出して、そのまま つぎの 階へ（ボタンは つかわない）
     const clearGo = (t, b, rec, key) => { G3.leaving = true; G3.grace = 99; const box = document.createElement("div");
@@ -361,9 +361,12 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     (F.mami || []).forEach(([home, p]) => mkJel("m", { home, x: p[0], z: p[1], x0: p[0], z0: p[1], bc: 0 }));   // 12/19 マミズクラゲ（真水に つよい クラゲ。第3層・第4層）
     if (location.hostname === "localhost") window.__ysk = { jels, G3, blocked, F };
     const placeP = j => { const pa = j.pa; let d = (j.u % 1) * pa.L; for (let i = 0; i < pa.pts.length; i++) { if (d <= pa.seg[i] || i === pa.pts.length - 1) { const a = pa.pts[i], b = pa.pts[(i + 1) % pa.pts.length], k = Math.min(1, d / pa.seg[i]); j.x = a[0] + (b[0] - a[0]) * k; j.z = a[1] + (b[1] - a[1]) * k; return; } d -= pa.seg[i]; } };
-    const vanish = () => jels.forEach(j => { if (!j.pa && j.kind !== "m") { j.s.visible = false; j.x = j.z = 999; j.chase = 0; j.tgt = null; } });   // もう 真水が ある ときは、あかい クラゲは はじめから いない
-    const reset = () => { unhide(); G3.key = false; G3.grace = 2.5; if (F.onReset) F.onReset(); jels.forEach(j => { if (j.pa) j.u = j.u0; else { j.x = j.x0; j.z = j.z0; j.tgt = null; j.chase = 0; j.ct = 0; j.cool = 0; j.fl = 0; j.s.visible = true; j.s.material.opacity = .9; } }); if (F.flee && F.flee()) vanish(); };
-    const toDoor = () => { const me = G3.me; if (!me) return; me.pos.set(F.door[0], Y0, F.door[1]); if (me.t) me.t.g.position.copy(me.pos); };
+    // 12/21 真水に なると、あかい クラゲは 1ぴきずつ マミズクラゲに かわる（1対1。赤と おなじく おいかけて くるが、はやさは 半分）
+    const toMami = j => { if (j.mz) return; j.mz = true; j.s.material.dispose(); j.s.material = JMAT.m.clone(); j.s.visible = true; j.s.material.opacity = .85; j.chase = 0; j.wind = 0; j.tgt = null; j.ct = 0; j.cool = 1; j.fl = 0; j.seen = false; };
+    const unMami = j => { if (!j.mz) return; j.mz = false; j.s.material.dispose(); j.s.material = JMAT.w.clone(); };
+    const vanish = () => jels.forEach(j => { if (!j.pa && j.kind !== "m") toMami(j); });   // もう 真水が ある ときは、はじめから マミズクラゲ
+    const reset = () => { unhide(); G3.key = false; G3.grace = 2.5; if (F.onReset) F.onReset(); jels.forEach(j => { if (j.pa) j.u = j.u0; else { unMami(j); j.x = j.x0; j.z = j.z0; j.tgt = null; j.chase = 0; j.ct = 0; j.cool = 0; j.fl = 0; j.s.visible = true; j.s.material.opacity = .9; } }); if (F.flee && F.flee()) vanish(); };
+    const toDoor = () => { const me = G3.me; if (!me) return; const [dx, dz] = safeOut(F.door[0], F.door[1]); me.pos.set(dx, Y0, dz);   /* 12/21 もどる ばしょが ものに かさなって いたら、すきまに ずらす（第4層で うごけなく なった） */ if (me.t) me.t.g.position.copy(me.pos); };
     const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
     // 12/19 マミズクラゲ：真水の クラゲ なので 真水が でても にげない。ゆっくり ただよう だけで おいかけない。
     // さわると「ちくっ」と おされる（さす ちからが とても よわい ので、つかまらない）。はじめて さわった ときだけ 本物の はなし
@@ -382,7 +385,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const record = (lv, name) => { let rec = ""; try { const p = players[cur], o = p.obk || { b: 0, d: "", t: 0 }, first = !(o.b >= lv); p.obk = { b: Math.max(o.b || 0, lv), d: today(), t: Math.max(o.d === today() ? o.t || 0 : 0, lv) }; try { pushPlayer(cur, x => ({ obk: x.obk, at: x.at })); } catch (e) {}
         SND.clear(); rec = '<p style="margin:8px 0 0;color:#7a5ab0">とどいた ふかさ：' + name + " クリア" + (first ? "（はじめての きろく！）" : "") + "</p>" + (lv < 5 ? '<br><span style="color:#a87008">第' + (lv + 1) + "層の 石灯籠に あかりが ともったよ。</span><span style=\"color:#a87008\">つぎは まちの 入り口から、第" + (lv + 1) + "層から はじめられる。</span>" : ""); } catch (e) {} return rec; };
     // かくれる
-    const hideUI = document.createElement("div"); hideUI.hidden = true; hideUI.style.cssText = "position:absolute;inset:0;z-index:30;pointer-events:none;background:radial-gradient(ellipse at center,rgba(20,14,40,0) 30%,rgba(20,14,40,.88) 85%)";
+    const hideUI = document.createElement("div"); hideUI.hidden = true; hideUI.style.cssText = "position:absolute;inset:0;z-index:30;pointer-events:none;background:radial-gradient(ellipse at center,rgba(20,14,40,0) 45%,rgba(20,14,40,.55) 90%)";
     hideUI.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:96px;text-align:center;color:#f4ecff;font-weight:900;font-size:18px;text-shadow:0 2px 6px #000">かくれて いる……　じっと して いよう</div><button type="button" style="pointer-events:auto;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);padding:12px 30px;border-radius:999px;border:0;background:#fff4e0;color:#4a3460;font-weight:900;font-size:18px;box-shadow:0 4px 0 #b8a0c8">そっと でる</button>';
     root.appendChild(hideUI); let hideDone = null;
     const unhide = () => { if (!G3.hid) return; G3.hid = null; hideUI.hidden = true; if (G3.me && G3.me.t) G3.me.t.g.visible = true; const d = hideDone; hideDone = null; if (d) d(); };
@@ -426,11 +429,11 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       G3.grace -= dt; const fast = G3.key ? 1.2 : 1;
       for (const j of jels) {
         if (j.kind === "m") { mamiTick(j, t, dt, mp); continue; }
-        // 12/18 真水（どの 階も F.flee() が true の あいだ。第1層＝真水の かぎ、第2層＝しおひる たま、第3層＝しんじゅが 3つ そろったら（12/19。いずみの しんじゅ 1つでは はやすぎた））。もとは 真水の かぎ（つくった 人：むずかしすぎるけど、かんたんに しすぎるのも つまらない）：かぎを とると、あかい クラゲは 真水を いやがって、
+        // 12/18 真水（どの 階も F.flee() が true の あいだ。第1層＝真水の かぎ、第2層＝しおひる たま、第3層＝しんじゅが 3つ そろったら（12/19。いずみの しんじゅ 1つでは はやすぎた））。もとは 真水の かぎ（・むずかしすぎるけど、かんたんに しすぎるのも つまらない）：かぎを とると、あかい クラゲは 真水を いやがって、
         // プレイヤーから はなれながら 3びょうで ふわっと きえて かえって いく（もう さわらない）。むらさきは のこる。さわられて やりなおすと もどって くる
-        if (!j.pa && F.flee && F.flee()) { j.chase = 0; j.wind = 0; j.seen = false; if (j.s.visible) { j.fl = (j.fl || 0) + dt; const ax = j.x - mp.x, az = j.z - mp.z, al = Math.hypot(ax, az) || 1, nx = j.x + ax / al * 1.4 * dt, nz = j.z + az / al * 1.4 * dt;
+        if (!j.pa && !j.mz && F.flee && F.flee()) { j.chase = 0; j.wind = 0; j.seen = false; if (j.s.visible) { j.fl = (j.fl || 0) + dt; const ax = j.x - mp.x, az = j.z - mp.z, al = Math.hypot(ax, az) || 1, nx = j.x + ax / al * 1.4 * dt, nz = j.z + az / al * 1.4 * dt;
             if (!blocked(nx, nz)) { j.x = nx; j.z = nz; } const k = Math.min(1, j.fl / 3), C = j.s.material.color; C.r += (1 - C.r) * .1; C.g += (1 - C.g) * .1; C.b += (1 - C.b) * .1;
-            j.s.position.set(j.x, Y0 + 2.15 + k * k * 1.8, j.z); j.s.rotation.set(0, 0, 0); j.s.scale.set(1 - k * .3, 1 - k * .3, 1 - k * .3); j.s.material.opacity = .9 * (1 - k); if (k >= 1) { j.s.visible = false; j.x = j.z = 999; } } continue; }
+            j.s.position.set(j.x, Y0 + 2.15 + k * k * 1.8, j.z); j.s.rotation.set(0, 0, 0); j.s.scale.set(1 - k * .3, 1 - k * .3, 1 - k * .3); j.s.material.opacity = .9 * (1 - k); if (k >= 1) toMami(j); } continue; }
         // 見つかる：おなじ へやで、すすむ 向きの まえ（左右 55度・7m いない）に いると 見つかり、1.5ばいの はやさに なる
         const dP = Math.hypot(mp.x - j.x, mp.z - j.z), rm = room(j.x, j.z); if (j.cool > 0) j.cool -= dt; j.seen = !G3.hid && G3.grace <= 0 && !(j.cool > 0) && dP < 7 && !!rm && rm === room(mp.x, mp.z) && (mp.x - j.x) * j.hx + (mp.z - j.z) * j.hz > .57 * dP;
         const ox = j.x, oz = j.z, boost = j.seen || j.chase > 0 ? 1.5 : 1;
@@ -443,14 +446,14 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
           if (j.ct > 5) { j.ct = 0; j.chase = 0; j.wind = 0; j.seen = false; j.cool = 4; let best = null, bd = -1; for (let k = 0; k < 16; k++) { const x = R[0] + 1 + rr(0, R[1] - R[0] - 2), z = R[2] + 1 + rr(0, R[3] - R[2] - 2), dd = Math.hypot(x - mp.x, z - mp.z); if (!blocked(x, z) && dd > bd) { bd = dd; best = [x, z]; } }
             j.tgt = best; if (best) { j.tl = Math.hypot(best[0] - j.x, best[1] - j.z) / 1.6 + 2; j.pd = 1e9; j.pc = 0; } }
           if (!j.tgt) for (let k = 0; k < 12 && !j.tgt; k++) { const x = R[0] + 1 + rr(0, R[1] - R[0] - 2), z = R[2] + 1 + rr(0, R[3] - R[2] - 2); if (!blocked(x, z)) { j.tgt = [x, z]; j.tl = Math.hypot(x - j.x, z - j.z) / 1.6 + 1.5; j.pd = 1e9; j.pc = 0; } }   // 行き先には 時間の 上限（家具の まえで いったり きたり しない）
-          if (j.tgt) { const dx = j.tgt[0] - j.x, dz = j.tgt[1] - j.z, d = Math.hypot(dx, dz), sp = (j.chase > 0 ? (j.wind > 0 ? 0 : 5.4 * (.7 + .6 * Math.max(0, Math.sin(t * 9 + j.ph)))) : 1.6) * fast * dt; if (j.wind > 0) j.wind -= dt;   // おいかける はやさ：へいきん 1びょうに 4.8m（かさを ちぢめる たびに ぐんと すすむ）
+          if (j.tgt) { const dx = j.tgt[0] - j.x, dz = j.tgt[1] - j.z, d = Math.hypot(dx, dz), sp = (j.chase > 0 ? (j.wind > 0 ? 0 : 5.4 * (.7 + .6 * Math.max(0, Math.sin(t * 9 + j.ph)))) : 1.6) * (j.mz ? .5 : fast) * dt; if (j.wind > 0) j.wind -= dt;   // おいかける はやさ：へいきん 1びょうに 4.8m（かさを ちぢめる たびに ぐんと すすむ）
             if (!(j.chase > 0) && ((j.tl -= dt) <= 0 || ((j.pc += dt) > 1 && (j.pc = 0, j.pd - d < .5 || !(j.pd = d))))) j.tgt = null; else if (d < .2) j.tgt = null; else { const nx = j.x + dx / d * Math.min(sp, d), nz = j.z + dz / d * Math.min(sp, d);
               if (!blocked(nx, nz, .45)) { j.x = nx; j.z = nz; } else if (!blocked(nx, j.z, .45)) j.x = nx; else if (!blocked(j.x, nz, .45)) j.z = nz; else { j.tgt = null; j.chase = 0; }
               // 家具に ひっかかって すすめない ときは（0.6びょう）、べつの 行き先を えらびなおす（おなじ 向きの まま とまらない）
               if (sp > 1e-4 && Math.hypot(j.x - ox, j.z - oz) < sp * .3) { j.stk = (j.stk || 0) + dt; if (j.stk > .6) { j.stk = 0; j.tgt = null; } } else j.stk = 0; } } }
         { const mx = j.x - ox, mz = j.z - oz, ml = Math.hypot(mx, mz); if (ml > 1e-4) { j.hx = mx / ml; j.hz = mz / ml; } }
-        const att = !j.pa && j.chase > 0, wd = j.wind > 0 ? 1 : 0, pu = wd ? 1 : Math.max(0, Math.sin(t * (att ? 9 : 2.6) + j.ph)), y = Y0 + 1.85 + Math.sin(t * 1.3 + j.ph) * .12 + pu * .1; j.s.position.set(j.x, y + .3, j.z); j.s.scale.set(1 - pu * (att ? .16 : .1), 1 + pu * (att ? .1 : .05), 1 - pu * (att ? .16 : .1)); { const ln = att && !wd ? .35 : .1; j.s.rotation.x += (j.hz * ln - j.s.rotation.x) * Math.min(1, dt * 4); j.s.rotation.z += (-j.hx * ln - j.s.rotation.z) * Math.min(1, dt * 4); } // ↑ すすむ 向きへ かさから かたむく（とびかかる ときは つよく）
-        { const C = j.s.material.color, k = Math.min(1, dt * 6), rg = j.kind === "w" && j.chase > 0, hp = .5 + .5 * Math.sin(t * 9 + j.ph), b = j.seen || j.chase > 0 ? 1.45 : 1;   // あかは おそいかかる あいだ、暴王の ように いかりで 赤く 灼ける（どくん と あわせて ゆらぐ）
+        const att = !j.pa && j.chase > 0, wd = j.wind > 0 ? 1 : 0, pu = wd ? 1 : Math.max(0, Math.sin(t * (att ? 9 : 2.6) + j.ph)), y = Y0 + 1.85 + Math.sin(t * 1.3 + j.ph) * .12 + pu * .1; j.s.position.set(j.x, y + .3, j.z); j.s.scale.set(1 - pu * (att ? .16 : .1), 1 + pu * (att ? .1 : .05), 1 - pu * (att ? .16 : .1)); if (j.mz) { j.s.scale.multiplyScalar(.55); j.s.position.y -= .5; }   // マミズクラゲは 小さい { const ln = att && !wd ? .35 : .1; j.s.rotation.x += (j.hz * ln - j.s.rotation.x) * Math.min(1, dt * 4); j.s.rotation.z += (-j.hx * ln - j.s.rotation.z) * Math.min(1, dt * 4); } // ↑ すすむ 向きへ かさから かたむく（とびかかる ときは つよく）
+        { const C = j.s.material.color, k = Math.min(1, dt * 6), rg = j.kind === "w" && !j.mz && j.chase > 0, hp = .5 + .5 * Math.sin(t * 9 + j.ph), b = j.seen || j.chase > 0 ? 1.45 : 1;   // あかは おそいかかる あいだ、暴王の ように いかりで 赤く 灼ける（どくん と あわせて ゆらぐ）
           const tr = rg ? 1.5 + .4 * hp : b, tg = rg ? .28 + .14 * hp : b, tb = rg ? .2 + .1 * hp : b; C.r += (tr - C.r) * k; C.g += (tg - C.g) * k; C.b += (tb - C.b) * k; }
         if (!G3.hid && G3.grace <= 0 && dP < 1.0) { j.tc = (j.tc || 0) + dt; if (j.tc >= .15) { j.tc = 0; caught(); return; } } else j.tc = 0; } });   // 12/18 さわられるのは 1m いないに 0.15びょう いた とき（かくれる タップと おなじ しゅんかんなら、かくれた ほうが かつ）
     /* ---- 4の 段：おとと ひかり（音ファイルは つかわず その場で 合成。クラゲ そのものは 音を 出さない） ---- */
@@ -928,8 +931,8 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         [[[5, -11.4], [12.6, -11.4], [12.6, -15.8], [5, -15.8]], 1.3, [0, .5]],   // 宝物の 蔵
         [[[-10, -29], [10, -29], [10, -37.2], [-10, -37.2]], 1.6, [0, .33, .66]],   // 拝殿
         [[[15.8, -25.8], [21.6, -25.8], [21.6, -35.8], [15.8, -35.8]], 1.3, [0]]],   // 玉座の ま：ほらがいの かざりの まわり
-      reds: [["kagami", [-28.4, -18]], ["kagami", [-27, -21]], ["niwa", [-21, -37]], ["niwa", [-30.5, -31.6]], ["takara", [9, -17.4]], ["haiden", [-12, -33]], ["haiden", [12, -35]], ["gyokuza", [24, -37]]], mami: [["sando", [1, -15]], ["haiden", [-5, -29]], ["gyokuza", [19, -27]]],
-      help: { id: "yskHelpB2:", t: "わだつみの みやの ひみつ", b: "拝殿の いちばん おくの " + cB("わだつみの もん") + "に、" + cY("しんじゅを 3つ") + " はめると、もんが ひらく。<br>しんじゅは 大きな 貝の 中（" + cB("宮殿の 庭") + "・" + cB("宝物の 蔵") + "・" + cB("玉座の ま") + "）。貝が " + cY("ひらいて いる ときだけ") + " とれるよ。<br>もんに はめた しんじゅは、クラゲに さわられても なくならない。<br>しろくて ちいさな " + cB("マミズクラゲ") + "は 真水でも にげない。さわると ちくっと おされるよ。" },
+      reds: [["kagami", [-28.4, -18]], ["kagami", [-27, -21]], ["niwa", [-21, -37]], ["niwa", [-30.5, -31.6]], ["takara", [9, -17.4]], ["haiden", [-12, -33]], ["haiden", [12, -35]], ["gyokuza", [24, -37]], ["sando", [1, -15]], ["gyokuza", [19, -27]]],   // 12/21 マミズクラゲは さいしょから いない（真水で 赤が かわる）。赤は 基準の 10に
+      help: { id: "yskHelpB2:", t: "わだつみの みやの ひみつ", b: "拝殿の いちばん おくの " + cB("わだつみの もん") + "に、" + cY("しんじゅを 3つ") + " はめると、もんが ひらく。<br>しんじゅは 大きな 貝の 中（" + cB("宮殿の 庭") + "・" + cB("宝物の 蔵") + "・" + cB("玉座の ま") + "）。貝が " + cY("ひらいて いる ときだけ") + " とれるよ。<br>もんに はめた しんじゅは、クラゲに さわられても なくならない。<br>真水が でると、" + cR("あかい クラゲ") + "は しろくて ちいさな " + cB("マミズクラゲ") + "に かわる。ゆっくり おいかけて くるよ。" },
       hides: [["みすの うしろに かくれる", -26, -5.6, .9, -26, -4.5, -26, -5.6], ["かがみの だいの かげに かくれる", -25, -16.2, .8, -25, -14, -25, -16.3], ["サンゴの かげに かくれる", -28.8, -25.4, .9, -30.4, -25.6, -28.9, -25.2], ["チューブワームの しげみに かくれる", -20.8, -35, .9, -19.4, -35, -20.9, -35],
         ["大きな つぼに かくれる", 13.6, -10, .9, 14.9, -9.3, 13.6, -10.1], ["ながもちに かくれる", 4.6, -17.8, .9, 4.6, -19.2, 4.6, -17.7],
         ["さいだんの 下に かくれる", -8, -38.9, .9, -8, -40.6, -8, -38.8], ["たいこの うしろに かくれる", 12.4, -29.2, .9, 12.4, -27.6, 12.4, -29.3], ["まくの うしろに かくれる", 18, -23.8, .9, 18, -22.4, 18, -23.9]],
@@ -973,16 +976,21 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
      おいかけっこの セオリー（12/19 しらべた）：いきどまりの 1本みちを つくらない。ひろばには ぐるりと まわれる 島（ほね・石・こおり・クジラ）を おく。かくれる ところを ひろばごとに ちらす。
      めあて：こおりの くぼみの「こおりづけの ほらがい」を とって、クジラの あたまの まえで ふく → クジラが めを さます → 第4層 クリア。
      真水：海の 水が こおる とき、しおは こおりの そとへ おしだされる。ふるい 海の こおりが とけると、ほとんど 真水。ほらがいを とると こおりが とけて 真水が ながれ、あかい クラゲは かえって いく。 ==== */
-  // 12/20 つくりなおし（広い へやから こおりまで まっすぐで、30びょうで クリアできる → さいてい 5ふん かかる マップに）
-  // 広場を はなし、ながい ほらあな（t…）で 1本の くさりに つなぐ：入り口 → ウミユリの にわ → 石の ひろば → クジラの ほね → こおりの くぼみ → クジラの ねどこ。広場には いままで どおり まわれる 島
-  const B3R = [["kai", [-4, 4, -4, 4]], ["iri", [-14, 14, -18, -4]], ["t1a", [6, 12, -4, 12]], ["t1b", [12, 42, 6, 12]], ["t1c", [36, 42, -22, 6]], ["t1d", [30, 36, -22, -16]], ["yuri", [16, 30, -30, -8]],
-    ["t2a", [30, 42, -30, -24]], ["t2b", [36, 42, -48, -30]], ["t2c", [24, 36, -48, -42]], ["t2d", [24, 30, -42, -32]], ["t2e", [14, 24, -36, -32]], ["naka", [-14, 14, -36, -20]], ["t3", [-16, -14, -27, -22]], ["hone", [-34, -16, -34, -10]],
-    ["t4a", [-46, -34, -16, -10]], ["t4b", [-46, -40, -49, -16]], ["t4c", [-40, -26, -49, -43]], ["koori", [-26, -14, -50, -36]], ["t5a", [-25, -19, -83, -50]], ["t5b", [-19, 4, -83, -77]], ["t5c", [-3, 3, -77, -75]], ["nedoko", [-12, 22, -75, -38]]];
-  // となりの へやへの 口（くさりの じゅん）。つぎの めあての 光を、その 口に 出す
-  const B3J = [["kai", "iri", 0, -4.6], ["iri", "t1a", 9, -3], ["t1a", "t1b", 13, 9], ["t1b", "t1c", 39, 5], ["t1c", "t1d", 35, -19], ["t1d", "yuri", 29, -19], ["yuri", "t2a", 31, -27], ["t2a", "t2b", 39, -31], ["t2b", "t2c", 35, -45], ["t2c", "t2d", 27, -41], ["t2d", "t2e", 23, -34], ["t2e", "naka", 13, -34], ["naka", "t3", -14.6, -24.5], ["t3", "hone", -17, -24.5], ["hone", "t4a", -35, -13], ["t4a", "t4b", -43, -17], ["t4b", "t4c", -39, -46], ["t4c", "koori", -25, -46], ["koori", "t5a", -22, -51], ["t5a", "t5b", -18, -80], ["t5b", "t5c", 0, -76.6], ["t5c", "nedoko", 0, -74]];
-  const B3N = B3J.map(j => j[0]).concat("nedoko");
+  // 12/21 つくりなおし（うたの じゅんばんが わからない・まつ 時間が ながい・一方通行の 距離かせぎで 工夫の 余地が ない）。
+  //   配置の 基準（ルールブック）：基準の 面積 1,000〜1,500㎡、赤 150㎡に 1・紫 80㎡に 1・かくれる ところ 100㎡に 1・一周できる 島 70㎡に 1・置き物 10〜15%。
+  //   まんなかの ひろば（ハブ）から 4方向。こもりうたの 石は すきな じゅんばんで きける。石を きくと、その 近くの こおりの かべが とけて、ハブへの 近道が ひらく。
+  //   クジラは よこむきに ねる（ねどこを 小さく）。ほらがいを とると 真水が ながれ、赤い クラゲは マミズクラゲに かわる（ゆっくり おいかけて くる）。
+  const B3R = [["kai", [-3, 3, -4, 4]], ["iri", [-6, 6, -10, -4]], ["tw", [-20, -6, -10, -6]], ["te", [6, 20, -10, -6]], ["naka", [-9, 9, -26, -10]],
+    ["hone", [-26, -14, -26, -10]], ["yuri", [14, 26, -26, -10]], ["sw", [-14, -9, -22, -18]], ["se", [9, 14, -22, -18]], ["n", [-3, 3, -34, -26]],
+    ["nedoko", [-11, 11, -54, -34]], ["koori", [-23, -11, -46, -36]], ["kw", [-20, -16, -36, -26]]];
+  // こおりの かべで とじた ちかみち（石を きくと ひらく）
+  const B3SHUT = { sw: true, se: true, kw: true };
+  // となりの へやへの 口（みちしるべの 光を 出す ところ）
+  const B3J = [["kai", "iri", 0, -4], ["iri", "tw", -6, -8], ["iri", "te", 6, -8], ["iri", "naka", 0, -10], ["tw", "naka", -7.5, -10], ["te", "naka", 7.5, -10], ["tw", "hone", -17, -10], ["te", "yuri", 17, -10],
+    ["naka", "sw", -9, -20], ["sw", "hone", -14, -20], ["naka", "se", 9, -20], ["se", "yuri", 14, -20], ["naka", "n", 0, -26], ["n", "nedoko", 0, -34], ["nedoko", "koori", -11, -41], ["hone", "kw", -18, -26], ["kw", "koori", -18, -36]];
   const B3 = {}; B3R.forEach(([k, r]) => { B3[k] = r; });
-  const room4 = (x, z) => { for (const [k, r] of B3R) if (inR(r, x, z)) return k; for (const [k, r] of B3R) if (inR(r, x + .03, z + .03) || inR(r, x - .03, z - .03)) return k; return null; };   /* 12/21 へやの さかいめの 線の 上も あるける */
+  const room4all = (x, z) => { for (const [k, r] of B3R) if (inR(r, x, z)) return k; for (const [k, r] of B3R) if (inR(r, x + .03, z + .03) || inR(r, x - .03, z - .03)) return k; return null; };   /* 12/21 へやの さかいめの 線の 上も あるける */
+  const room4 = (x, z) => { const k = room4all(x, z); return k && B3SHUT[k] ? null : k; };
   Object.assign(LOOK, {
     dup: { t: "第3層への 石段", b: "上の ほうに、わだつみの もんの まるい あなが 見える。のぼれば、第3層に もどれるよ。" },
     dsnow: { t: "マリンスノー", b: "しろい つぶが、ゆきの ように ふって くる。これは「マリンスノー」。<br>海の 上の ほうで しんだ プランクトンや ちりが あつまって、ゆっくり しずんで くる ものなんだ。ふかい 海の いきものの たべものに なる。<br>……クジラの ねいきに あわせて、ゆらゆら ゆれて いる。" },
@@ -1018,25 +1026,23 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     put(BOX(240, .2, 240), DARKV, 0, Y0 - .45, -30, { cast: false, ground: true });
     const floorR = (x0, x1, z0, z1, m) => put(BOX(x1 - x0, .3, z1 - z0), m, (x0 + x1) / 2, Y0 - .15, (z0 + z1) / 2, { cast: false, ground: true });
     for (const [k, r] of B3R) floorR(r[0], r[1], r[2], r[3], k === "koori" ? FROST : SAND);
-    /* ---- かべ：ひろばの そとがわ だけ（ひろばの あいだは くぎらない） ---- */
-    const walk = (x, z) => !!room4(x, z);
+    /* ---- かべ：へやの そとがわ だけ。ちかみちの ところも かべは つくらず、こおりの かべで ふさぐ ---- */
+    const walk = (x, z) => !!room4all(x, z);
     const seg = (horiz, c, a0, a1) => { for (let a = a0; a < a1 - .01; a += 8) { const b = Math.min(a1, a + 8), L = b - a, m = (a + b) / 2;
         const P = (geo, mat, y, o) => horiz ? put(geo, mat, m, y, c, o) : put(geo, mat, c, y, m, o);   // 12/21 8mごと・ふちは かげ なし（マップが ひろく なっても 重く しない）
          const D = (w, h, t) => horiz ? BOX(w, h, t) : BOX(t, h, w);
         P(D(L, WH2, WT), ROCKW, Y0 + WH2 / 2); P(D(L + .02, .16, WT + .14), TRIM, Y0 + WH2 + .02, { cast: false });
         const bx = horiz ? [a, b, c - WT / 2, c + WT / 2] : [c - WT / 2, c + WT / 2, a, b]; obB(...bx); occ.push(bx); }
       [a0, a1].forEach(e => horiz ? put(BOX(WT + .1, WH2 + .04, WT + .1), ROCKW, e, Y0 + WH2 / 2, c) : put(BOX(WT + .1, WH2 + .04, WT + .1), ROCKW, c, Y0 + WH2 / 2, e)); };
-    for (let c = -46; c <= 42; c++) { let st = null, cm = false; for (let z = -83; z <= 12; z++) { const w = z < 12 && walk(c - .5, z + .5) !== walk(c + .5, z + .5); if (w !== cm) { if (cm) seg(false, c, st, z); st = z; cm = w; } } }
-    for (let c = -83; c <= 12; c++) { let st = null, cm = false; for (let x = -46; x <= 42; x++) { const w = x < 42 && walk(x + .5, c - .5) !== walk(x + .5, c + .5); if (w !== cm) { if (cm) seg(true, c, st, x); st = x; cm = w; } } }
+    for (let c = -27; c <= 27; c++) { let st = null, cm = false; for (let z = -55; z <= 5; z++) { const w = z < 5 && walk(c - .5, z + .5) !== walk(c + .5, z + .5); if (w !== cm) { if (cm) seg(false, c, st, z); st = z; cm = w; } } }
+    for (let c = -55; c <= 5; c++) { let st = null, cm = false; for (let x = -27; x <= 27; x++) { const w = x < 27 && walk(x + .5, c - .5) !== walk(x + .5, c + .5); if (w !== cm) { if (cm) seg(true, c, st, x); st = x; cm = w; } } }
     const moss = (x, z) => { put(SPH(.18, 8, 6), CANDLE, x, Y0 + 1.9, z, { cast: false }); CANDS.push(spr(x, Y0 + 1.95, z, 1.5, "#8ab0ff", .4)); };
-    [[-3.6, 3.6], [3.6, 3.6], [-13.6, -6], [13.6, -6], [-33.6, -20], [-25.6, -42], [29.6, -12], [-11.6, -62], [21.6, -62], [21.6, -44], [-11.6, -44], [11.6, 11.6], [26, 11.6], [41.6, 11.6], [41.6, -8], [41.6, -38], [24.4, -47.6], [-45.6, -10.4], [-45.6, -32], [-45.6, -48.6], [-24.6, -66], [-24.6, -82.6], [3.6, -82.6]].forEach(a => moss(...a));
+    [[-2.6, 3.6], [2.6, 3.6], [-5.6, -4.4], [5.6, -4.4], [-19.6, -6.4], [19.6, -6.4], [-25.6, -18], [25.6, -18], [-8.6, -25.6], [8.6, -25.6], [-10.6, -53.6], [10.6, -53.6], [10.6, -34.4], [-22.6, -45.6]].forEach(a => moss(...a));
     const rock = (x, z, s = 1, obs = true) => { put(G("ydrk", () => new THREE.DodecahedronGeometry(1, 0)), ROCK, x, Y0 + .5 * s, z, { s: [1.2 * s, .9 * s, 1.1 * s], r: [rr(0, 1), rr(0, 3), 0] }); if (obs) obC(x, z, 1.1 * s); };
     const spike = (x, z, h = 2.2) => { put(CONE(.6, h, 7), ROCK, x, Y0 + h / 2, z); obC(x, z, .65); };   // 石じゅん（下から のびた 石の はしら）
     /* ---- 石段（第3層へ もどる） ---- */
     for (let i = 0; i < 9; i++) put(BOX(4, .3 * (i + 1), .38), STONE, 0, Y0 + .15 * (i + 1), .6 + i * .38);
     obB(-2, 2, .4, 4); [-2.2, 2.2].forEach(x => put(BOX(.16, 1, 3.6), M("#363c54"), x, Y0 + 1.5, 2.2, { r: [Math.atan2(2.7, 3.4), 0, 0] }));
-    /* ---- 入り口の ひろば：石の 島・チョウチンアンコウ ---- */
-    rock(-7.6, -12, 1.2); rock(7.6, -12, 1.2); rock(-12.4, -5.6, .7); rock(12.4, -16.4, .7);
     const FISH = M("#3e3a4c"), LURE = emi("#fff4c8", "#ffd870", "lure", 1.1);
     const angler = (x, z, ry, ph) => { const g = new THREE.Group(); g.position.set(x, Y0 + 2.2, z); g.rotation.y = ry; S.add(g);
       live(G("ydafb", () => new THREE.SphereGeometry(.5, 14, 10)), FISH, 0, 0, 0, g).scale.set(1, .85, 1.15); live(G("ydaft", () => new THREE.ConeGeometry(.28, .5, 8)), FISH, 0, 0, -.72, g).rotation.x = -Math.PI / 2;
@@ -1044,23 +1050,33 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       const st = live(G("ydafs", () => new THREE.CylinderGeometry(.02, .02, .6, 5)), FISH, 0, .55, .3, g); st.rotation.x = .7; live(G("ydafl", () => new THREE.SphereGeometry(.08, 10, 8)), LURE, 0, .78, .55, g);
       const lg = spr(x, Y0 + 3, z, 1.8, "#ffe090", .5); CANDS.push(lg);
       ticks.push(t => { g.position.y = Y0 + 2.2 + Math.sin(t * .7 + ph) * .2; g.position.x = x + Math.sin(t * .2 + ph) * 1.5; g.rotation.y = ry + Math.sin(t * .3 + ph) * .4; lg.position.set(g.position.x + Math.sin(g.rotation.y) * .55, g.position.y + .78, g.position.z + Math.cos(g.rotation.y) * .55); }); };
-    angler(-3, -8, .6, 0); angler(5, -16, -2.4, 2); angler(-6, -50, .3, 4); angler(14, -54, -2, 1); angler(0, -30, 1.4, 3);
+    angler(-14, -8, .6, 0); angler(4, -14, -2.4, 2); angler(-6, -50, .3, 4); angler(8, -40, -2, 1); angler(21, -16, 1.4, 3);
     /* ---- マリンスノー（クジラの ねいきに あわせて ゆれる） ---- */
-    const snow = []; for (let i = 0; i < 90; i++) snow.push({ s: spr(0, 0, 0, rr(.12, .22), "#f4f8ff", .7), x: rr(-28, 28), z: rr(-72, 2), t: rr(0, 8), v: rr(.25, .45) });
+    const snow = []; for (let i = 0; i < 80; i++) snow.push({ s: spr(0, 0, 0, rr(.12, .22), "#f4f8ff", .7), x: rr(-24, 24), z: rr(-52, 2), t: rr(0, 8), v: rr(.25, .45) });
     ticks.push((t, dt) => { const br = Math.sin(t * .45); snow.forEach(o => { o.t += dt * o.v; const u = o.t % 8 / 8; o.s.position.set(o.x + Math.sin(o.t * 1.3) * .3 + br * .5, Y0 + 3.6 - u * 3.5, o.z + br * .3); o.s.material.opacity = .6 * Math.min(1, u * 5) * Math.min(1, (1 - u) * 5); }); });
+    /* ---- まんなか（ハブ）：こもりうたの 石 1まいと、まわれる 島 ---- */
+    const TABM = M("#ffffff", { k: "ydtab", p: { map: (() => { const [c, g] = mk(256, 160); g.fillStyle = "#6a7290"; g.fillRect(0, 0, 256, 160); g.strokeStyle = "rgba(200,220,255,.55)"; g.lineWidth = 4; g.lineCap = "round";
+      for (let r = 0; r < 4; r++) { let x = 24; while (x < 232) { const w = rr(8, 22); g.beginPath(); g.moveTo(x, 34 + r * 30); g.lineTo(x + w, 34 + r * 30 + rr(-3, 3)); g.stroke(); x += w + rr(6, 12); } }
+      g.strokeStyle = "rgba(200,220,255,.4)"; g.beginPath(); g.moveTo(30, 150); g.bezierCurveTo(80, 120, 170, 120, 226, 150); g.stroke(); return tex(c); })(), roughness: .9 } });
+    const tabG = [], UTA = [[-20, -25.4], [20, -25.4], [0, -18.6], [-6, -37.4]], UTN = ["クジラの ほね", "ウミユリの にわ", "まんなかの ひろば", "クジラの ねどこ"];
+    const heard = [false, false, false, false]; let sung = 0, sing = -1, prog = 0, got = false;
+    const tablet = (x, Z) => { put(BOX(3, .4, 1), STONE, x, Y0 + .2, Z); put(BOX(2.6, 1.8, .5), TABM, x, Y0 + 1.3, Z, { own: false }); put(BOX(2.7, .14, .6), TRIM, x, Y0 + 2.24, Z); obB(x - 1.5, x + 1.5, Z - .5, Z + .5);
+      const i = tabG.length, tg = spr(x, Y0 + 1.3, Z + .4, 3, "#8ab0ff", .18); tabG.push(tg); ticks.push(t => { const on = heard[i] || sing === i; tg.material.color.set(on ? "#ffe08a" : "#8ab0ff"); tg.material.opacity = (on ? .4 : .12) + (sing === i ? .2 : .06) * Math.sin(t * (sing === i ? 4 : .5) + x); }); };
+    UTA.forEach(u => tablet(...u));
+    rock(-4.6, -21.6, 1.6); rock(4.6, -21.6, 1.6); rock(-5.6, -13.4, 1.1); rock(5.6, -14.6, 1.1); spike(0, -23.4, 2.4); spike(-1.6, -14, 1.8);
     /* ---- 西：クジラの ほね（鯨骨生物群集。ぐるりと まわれる 島） ---- */
-    const HBX = -22;
-    for (let i = 0; i < 12; i++) { const z = -15 - i * 1.1; put(BOX(.9, .55, .7), BONE, HBX, Y0 + .28, z, { r: [0, rr(-.15, .15), 0] }); }
-    for (let i = 0; i < 6; i++) { const z = -16 - i * 2; [-1, 1].forEach(s => put(G("ydrib", () => new THREE.TorusGeometry(1.5, .11, 6, 14, Math.PI * .55)), BONE, HBX + s * .2, Y0 + .05, z, { r: [0, s > 0 ? 0 : Math.PI, Math.PI * .02], s: [1, 1.1 - i * .06, 1] })); }
-    put(SPH(1.3, 12, 8), BONE, HBX, Y0 + .5, -29.6, { s: [1.3, .5, 1.1] }); [-1, 1].forEach(s => put(CYL(.12, .16, 3.4, 6), BONE, HBX + s * .9, Y0 + .2, -31.4, { r: [Math.PI / 2, s * .25, 0] }));
-    obB(HBX - 2, HBX + 2, -28.2, -14.4); obB(HBX - 1.8, HBX + 1.8, -31.6, -28.2);
-    for (let i = 0; i < 26; i++) { const z = rr(-29, -15), x = HBX + rr(-.4, .4); put(CYL(.02, .02, .25, 4), OSE, x, Y0 + .6, z); put(SPH(.07, 6, 4), OSE, x, Y0 + .76, z); }
-    const og = spr(HBX, Y0 + .8, -22, 6, "#ff8a7a", .12); ticks.push(t => { og.material.opacity = .08 + .05 * Math.sin(t * .6); });
-    rock(-28.4, -11.6, .7);
-    /* ---- 西の おく：こおりの くぼみ（ほらがい） ---- */
+    const HBX = -20;
+    for (let i = 0; i < 9; i++) { const z = -12.4 - i * 1.1; put(BOX(.9, .55, .7), BONE, HBX, Y0 + .28, z, { r: [0, rr(-.15, .15), 0] }); }
+    for (let i = 0; i < 4; i++) { const z = -13 - i * 2; [-1, 1].forEach(s => put(G("ydrib", () => new THREE.TorusGeometry(1.5, .11, 6, 14, Math.PI * .55)), BONE, HBX + s * .2, Y0 + .05, z, { r: [0, s > 0 ? 0 : Math.PI, Math.PI * .02], s: [1, 1.1 - i * .06, 1] })); }
+    put(SPH(1.3, 12, 8), BONE, HBX, Y0 + .5, -22.2, { s: [1.3, .5, 1.1] });
+    obB(HBX - 2, HBX + 2, -21, -11.6); obB(HBX - 1.7, HBX + 1.7, -23.4, -21);
+    for (let i = 0; i < 20; i++) { const z = rr(-21, -12), x = HBX + rr(-.4, .4); put(CYL(.02, .02, .25, 4), OSE, x, Y0 + .6, z); put(SPH(.07, 6, 4), OSE, x, Y0 + .76, z); }
+    const og = spr(HBX, Y0 + .8, -17, 6, "#ff8a7a", .12); ticks.push(t => { og.material.opacity = .08 + .05 * Math.sin(t * .6); });
+    rock(-24.6, -21.2, 1.1); rock(-15.4, -13.4, 1); rock(-24.8, -15, 1);
+    /* ---- 北西：こおりの くぼみ（ほらがい） ---- */
     const iceB = (x, z, w, h, d, ry = 0) => { const o = live(BOX(w, h, d), ICE, x, Y0 + h / 2, z); o.rotation.y = ry; o.renderOrder = 1; obC(x, z, Math.max(w, d) * .55); return o; };
-    iceB(-20, -40, 2.6, 1.6, 2, .2); iceB(-24.9, -38.4, 1.2, 1.3, 1.2, .5); iceB(-15.6, -44.6, 1.3, 1.4, 1.3, -.3);
-    const HX = -20, HZ = -47; const shellG = new THREE.Group(); shellG.position.set(HX, Y0, HZ); S.add(shellG);
+    iceB(-20.6, -39.6, 2.2, 1.5, 1.8, .2); iceB(-14, -43.4, 1.6, 1.4, 1.6, -.3); iceB(-15, -38.6, 1.2, 1.2, 1.2, .5);
+    const HX = -18, HZ = -43.6; const shellG = new THREE.Group(); shellG.position.set(HX, Y0, HZ); S.add(shellG);
     const iceBig = live(BOX(2.2, 1.7, 1.6), ICE, 0, .85, 0, shellG); iceBig.renderOrder = 1; obB(HX - 1.1, HX + 1.1, HZ - .8, HZ + .8);
     const HORA = M("#f0d8b8", { k: "ydhora", p: { emissive: new THREE.Color("#a86a3a"), emissiveIntensity: .25 } }), HORA2 = M("#b8784a");
     const hora = new THREE.Group(); hora.position.set(0, .95, 0); hora.rotation.set(.2, .6, -.3); shellG.add(hora);
@@ -1069,39 +1085,36 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const hg = spr(HX, Y0 + 1.2, HZ, 2.4, "#bfe6ff", .45);
     ticks.push(t => { hg.material.opacity = shellG.visible ? .3 + .15 * Math.sin(t * 1.2) : 0; });
     const melt = []; for (let i = 0; i < 10; i++) melt.push({ s: spr(HX, Y0, HZ, .18, "#bfe6ff", 0), t: rr(0, 1), v: rr(.6, 1) });   // とけた 真水の しずく
-    /* ---- まんなか：こもりうたの 石（2まい。ぐるりと まわれる 島） ---- */
-    const TABM = M("#ffffff", { k: "ydtab", p: { map: (() => { const [c, g] = mk(256, 160); g.fillStyle = "#6a7290"; g.fillRect(0, 0, 256, 160); g.strokeStyle = "rgba(200,220,255,.55)"; g.lineWidth = 4; g.lineCap = "round";
-      for (let r = 0; r < 4; r++) { let x = 24; while (x < 232) { const w = rr(8, 22); g.beginPath(); g.moveTo(x, 34 + r * 30); g.lineTo(x + w, 34 + r * 30 + rr(-3, 3)); g.stroke(); x += w + rr(6, 12); } }
-      g.strokeStyle = "rgba(200,220,255,.4)"; g.beginPath(); g.moveTo(30, 150); g.bezierCurveTo(80, 120, 170, 120, 226, 150); g.stroke(); return tex(c); })(), roughness: .9 } });
-    const tablet = (x, Z) => { put(BOX(3, .4, 1), STONE, x, Y0 + .2, Z); put(BOX(2.6, 1.8, .5), TABM, x, Y0 + 1.3, Z, { own: false }); put(BOX(2.7, .14, .6), TRIM, x, Y0 + 2.24, Z); obB(x - 1.5, x + 1.5, Z - .5, Z + .5);
-      const i = tabG.length, tg = spr(x, Y0 + 1.3, Z + .4, 3, "#8ab0ff", .18); tabG.push(tg); ticks.push(t => { const on = i < sung || sing === i; tg.material.color.set(on ? "#ffe08a" : "#8ab0ff"); tg.material.opacity = (on ? .4 : .12) + (sing === i ? .2 : .06) * Math.sin(t * (sing === i ? 4 : .5) + x); }); };
-    // 12/20 こもりうたの 石 4まい（江戸の こもりうたの 4ぎょう）。じゅんばんに うたを さいごまで きくと、こおりが ゆるむ
-    const tabG = [], UTA = [[-31.4, -24], [24, -24], [16.6, -70], [7, -27]]; let sung = 0, sing = -1, prog = 0, got = false;
-    UTA.forEach(u => tablet(...u)); rock(-7, -27, 1.5); spike(0, -22.2, 2.4); spike(0, -31.4, 2); spike(-12.6, -35, 1.6);
+    /* ---- こおりの かべ（ちかみち）：石の うたを きくと とける ---- */
+    const SHUTW = { sw: [-11.5, -20, 5, 4], se: [11.5, -20, 5, 4], kw: [-18, -31, 4, 10] }, OPENBY = ["sw", "se", null, "kw"], shutG = {};
+    for (const k in SHUTW) { const [x, z, w, d] = SHUTW[k], g = new THREE.Group(); g.position.set(x, Y0, z); S.add(g); shutG[k] = g;
+      const b = live(BOX(w, 2.4, d), ICE, 0, 1.2, 0, g); b.renderOrder = 1; for (let i = 0; i < 5; i++) live(BOX(rr(.6, 1.1), rr(.5, 1), rr(.6, 1.1)), ICE, rr(-w / 2, w / 2), 2.4 + rr(0, .3), rr(-d / 2, d / 2), g).rotation.y = rr(0, 3); }
+    const openAnim = []; ticks.push((t, dt) => { for (const o of openAnim) { o.k = Math.min(1, o.k + dt * .6); o.g.scale.y = Math.max(.001, 1 - o.k); o.g.visible = o.k < 1; } });
+    const shut = () => { for (const k in SHUTW) { B3SHUT[k] = true; shutG[k].visible = true; shutG[k].scale.y = 1; } openAnim.length = 0; };
+    const openW = (k, anim) => { if (!k || !B3SHUT[k]) return; B3SHUT[k] = false; if (anim) openAnim.push({ g: shutG[k], k: 0 }); else shutG[k].visible = false; };
     /* ---- 東：ウミユリの にわ（メンダコ・グソクムシ） ---- */
     const WD = M("#2a3046");
-    rock(19, -14, 1.1);  rock(29, -29, .6, false);
     const MEN = M("#f8a888", { k: "ydmen" }), MEN2 = M("#ffc8b0");
     const menda = (x, z, ph) => { const g = new THREE.Group(); g.position.set(x, Y0, z); S.add(g);
       live(G("ydmb", () => new THREE.SphereGeometry(.7, 16, 8, 0, TAU, 0, Math.PI / 2)), MEN, 0, .05, 0, g).scale.set(1, .55, 1); live(G("ydmr", () => new THREE.CylinderGeometry(.78, .82, .08, 16)), MEN2, 0, .06, 0, g);
       [-1, 1].forEach(s => { const e = live(G("ydme", () => new THREE.SphereGeometry(.16, 10, 8)), MEN, s * .34, .44, 0, g); e.scale.set(.7, 1, .5); e.rotation.z = -s * .4; });
       [-1, 1].forEach(s => live(G("ydmy", () => new THREE.SphereGeometry(.05, 8, 6)), WD, s * .2, .3, .5, g));
       ticks.push(t => { g.position.y = Y0 + 1 + Math.max(0, Math.sin(t * .8 + ph)) * .8; g.children[2].rotation.z = -.4 + Math.sin(t * 5 + ph) * .3; g.children[3].rotation.z = .4 - Math.sin(t * 5 + ph) * .3; }); };
-    menda(17.6, -22.6, 0); menda(25.6, -9.6, 2.5);
     const GUS = M("#c8c0d8", { k: "ydgus" }), GUS2 = M("#a89cc0");
     const guso = (x, z, ry, ph) => { const g = new THREE.Group(); g.position.set(x, Y0, z); g.rotation.y = ry; S.add(g);
       for (let i = 0; i < 7; i++) live(G("ydgs", () => new THREE.SphereGeometry(.5, 12, 8, 0, TAU, 0, Math.PI / 2)), i % 2 ? GUS2 : GUS, 0, .02, (i - 3) * .26, g).scale.set(1 - Math.abs(i - 3) * .07, .7, .42);
       [-1, 1].forEach(s => live(G("ydgy", () => new THREE.SphereGeometry(.07, 8, 6)), WD, s * .26, .2, .9, g)); obC(x, z, .9);
       ticks.push(t => { g.position.x = x + Math.sin(t * .15 + ph) * .3; }); };
-    guso(17.6, -27.4, .4, 0);
     const YU = M("#e8d8b8", { k: "ydyu" }), YU2 = M("#b88ab8");
     const umiyuri = (x, z, h, ph) => { const g = new THREE.Group(); g.position.set(x, Y0, z); S.add(g); live(CYL(.05, .07, h, 6), YU, 0, h / 2, 0, g);
       const top = new THREE.Group(); top.position.y = h; g.add(top); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, arm = live(G("ydya", () => new THREE.CylinderGeometry(.02, .04, .8, 5)), YU2, Math.cos(a) * .3, .2, Math.sin(a) * .3, top); arm.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); }
       ticks.push(t => { top.rotation.y = t * .2 + ph; g.rotation.z = Math.sin(t * .5 + ph) * .06; }); };
-    [[27.6, -12, 1.8], [28.4, -13.2, 1.4], [27, -10.8, 1.2], [28.6, -11, 1.6]].forEach(([x, z, h], i) => umiyuri(x, z, h, i)); obC(27.8, -12, 1);
-    /* ---- おく：クジラの ねどこ（わだつみの クジラ。とても 大きい。ぐるりと まわれる 島） ---- */
-    const WB = M("#56688e", { k: "ydwb2" }), WW = M("#b8c0d4", { k: "ydww2" }), WXS = 1.35, WXX = 4, WZ = -56.6;
-    const whale = new THREE.Group(); whale.position.set(WXX, Y0, WZ); whale.rotation.y = Math.PI; whale.scale.setScalar(WXS); S.add(whale);
+    rock(24.2, -21.6, 1.1); rock(15.4, -13.4, 1); rock(19.4, -17.6, 1.2); rock(19.6, -22.6, 1);
+    menda(20, -21.4, 0); menda(18.6, -14, 2.5); guso(24.4, -12.2, .4, 0);
+    [[24.2, -15.4, 1.8], [25, -16.6, 1.4], [23.6, -14.2, 1.2], [25.2, -14.4, 1.6]].forEach(([x, z, h], i) => umiyuri(x, z, h, i)); obC(24.4, -15.4, 1);
+    /* ---- おく：クジラの ねどこ（わだつみの クジラ。よこむきに ねて いる。あたまは 東） ---- */
+    const WB = M("#56688e", { k: "ydwb2" }), WW = M("#b8c0d4", { k: "ydww2" }), WXS = 1, WX = -2.4, WZ = -46;
+    const whale = new THREE.Group(); whale.position.set(WX, Y0, WZ); whale.rotation.y = -Math.PI / 2; whale.scale.setScalar(WXS); S.add(whale);
     const body = live(G("ydwbody", () => new THREE.SphereGeometry(1, 24, 16)), WB, 0, 1.55, 0, whale); body.scale.set(2.3, 1.45, 8.2);
     live(G("ydwbel", () => new THREE.SphereGeometry(1, 24, 12, 0, TAU, Math.PI * .55, Math.PI * .45)), WW, 0, 1.6, -.4, whale).scale.set(2.15, 1.4, 7.4);
     const fins = [-1, 1].map(s => { const f = new THREE.Group(); f.position.set(s * 2, 1.1, -4.6); whale.add(f); const m = live(G("ydwfin", () => new THREE.SphereGeometry(1, 14, 8)), WW, s * 1.5, 0, 1.2, f); m.scale.set(1.7, .16, .55); m.rotation.y = s * .55; return f; });
@@ -1110,40 +1123,59 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     live(G("ydwdor", () => new THREE.ConeGeometry(.35, .7, 8)), WB, 0, 3, 4.2, whale).rotation.x = .5;
     const eyes = [-1, 1].map(s => { const e = live(G("ydweye", () => new THREE.SphereGeometry(.2, 12, 8)), M("#d8e0f4"), s * 1.75, 1.85, -5.8, whale); e.scale.set(1.2, .12, 1); return e; });   // ねて いる ときは ほそい 目（くらい からだでも 見える 色）
     const blow = []; for (let i = 0; i < 6; i++) blow.push({ s: spr(0, 0, 0, .4, "#cfe8ff", 0), t: i * .8 });   // ねいきの あわ
-    const HEADZ = WZ + 8.2 * WXS;   // あたまの 先（-45.5）
-    for (let z = WZ - 8 * WXS; z <= HEADZ - .6; z += 1.4) { const k = 1 - Math.abs(z - WZ) / (8.2 * WXS); obC(WXX, z, (.9 + 1.6 * Math.sqrt(Math.max(0, k))) * WXS); }
-    obC(WXX - 4.6, WZ + 4.6 * WXS, 1.3); obC(WXX + 4.6, WZ + 4.6 * WXS, 1.3);
-    const whg = spr(WXX, Y0 + 2.6, WZ, 26, "#4a6aa8", .1); ticks.push(t => { whg.material.opacity = .07 + .04 * Math.sin(t * .45); });   // クジラの まわりの うすい 光（かげの ように 見える）
-    rock(-8.4, -50, 1); rock(18.5, -52, 1); spike(-9.6, -64.4, 2.2); spike(19.6, -62.4, 2);
+    const HEADX = WX + 8.2 * WXS;   // あたまの 先（x）
+    for (let x = WX - 8 * WXS; x <= HEADX - .6; x += 1.4) { const k = 1 - Math.abs(x - WX) / (8.2 * WXS); obC(x, WZ, (.9 + 1.6 * Math.sqrt(Math.max(0, k))) * WXS); }
+    obC(WX + 4.6 * WXS, WZ - 4.6, 1.3); obC(WX + 4.6 * WXS, WZ + 4.6, 1.3);
+    const whg = spr(WX, Y0 + 2.6, WZ, 20, "#4a6aa8", .1); ticks.push(t => { whg.material.opacity = .07 + .04 * Math.sin(t * .45); });
+    rock(-9.6, -40.4, 1.4); rock(8.6, -52, 1.4); rock(8.4, -37.4, 1.1); rock(5, -40.2, 1.3); spike(-9, -52.2, 2.2); spike(3.4, -36.4, 1.8);
     let awake = 0, waking = false, cleared = K.at === "ddown";   // cleared：「クリア」の ページが 出たあと（それまでは クジラに のれない。12/21）
     ticks.push((t, dt) => { const br = Math.sin(t * .45); body.scale.y = 1.45 + br * .04; body.scale.x = 2.3 + br * .03;
       if (waking) awake = Math.min(1, awake + dt * .6);
       eyes.forEach(e => { e.scale.y = .12 + awake * .88; }); fins.forEach((f, i) => { f.rotation.z = (i ? -1 : 1) * (Math.sin(t * (waking ? 1.6 : .3)) * (waking ? .25 : .04)); });
       fluke.rotation.x = Math.sin(t * (waking ? 1.2 : .25)) * (waking ? .25 : .05); whale.position.y = Y0 + awake * .6 + (waking ? Math.sin(t * 1.4) * .1 : 0);
-      blow.forEach(o => { o.t += dt * .5; const u = o.t % 5 / 5; o.s.position.set(WXX + Math.sin(o.t) * .2, Y0 + 4.4 + u * 2.6, WZ + 4.6 * WXS); o.s.material.opacity = .45 * Math.min(1, u * 5) * (1 - u); }); });
+      blow.forEach(o => { o.t += dt * .5; const u = o.t % 5 / 5; o.s.position.set(WX + 4.6 * WXS + Math.sin(o.t) * .2, Y0 + 4.4 + u * 2.6, WZ); o.s.material.opacity = .45 * Math.min(1, u * 5) * (1 - u); }); });
     /* ---- あわ ---- */
-    const bub = []; for (let i = 0; i < 16; i++) bub.push({ s: spr(0, 0, 0, .22, "#cfe8ff", .6), x: rr(-26, 26), z: rr(-60, 2), t: rr(0, 6), v: rr(.4, .8) });
+    const bub = []; for (let i = 0; i < 14; i++) bub.push({ s: spr(0, 0, 0, .22, "#cfe8ff", .6), x: rr(-24, 24), z: rr(-52, 2), t: rr(0, 6), v: rr(.4, .8) });
     ticks.push((t, dt) => bub.forEach(b => { b.t += dt * b.v; const u = b.t % 6 / 6; b.s.position.set(b.x + Math.sin(b.t * 2) * .15, Y0 + .3 + u * 3, b.z); b.s.material.opacity = .5 * Math.min(1, u * 6) * (1 - u); }));
     /* ==== しくみ（第1層と おなじ core） ==== */
-    const fromBelow = K.at === "ddown", DOOR4 = fromBelow ? [9.4, -41.6] : [0, -2.6], SEC = 20, SECI = 30; if (fromBelow) { sung = 4; got = true; }   // 第5層から もどって きた ときは、クジラは おきた まま
-    const C = core(K, { Y0, room: room4, ROOMS: B3, OBL, OCL, CANDS, CANDLE, ticks, door: DOOR4, dripMin: 2, dripMax: 5, flee: () => C.G3.key, get lostMsg() { return got ? "ほらがいは、ちゃんと もって いるよ。" : sung ? "きいた うた（" + sung + "／4）は、なくならないよ。" : "石の うたを さがそう。"; },
-      goal: () => { if (waking || sing >= 0) return null; const g = got ? [WXX, HEADZ + 2.4] : sung < 4 ? [UTA[sung][0], UTA[sung][1] + 1.6] : [HX, HZ + 1.7], me = C.G3.me; if (!me) return g;   // とおい ときは、つぎの 口に 光を 出す
-        const rm = (x, z) => room4(x, z) || room4(x + .05, z + .05) || room4(x - .05, z - .05), a = B3N.indexOf(rm(me.pos.x, me.pos.z)), b = B3N.indexOf(rm(g[0], g[1]));   /* 12/21 へやの さかいめで 光が ちらつかない ように */ if (a < 0 || a === b) return g; const j = B3J[b > a ? a : a - 1]; return [j[2], j[3]]; },
-      // むらさき 18・あか 8（12/20 ほらあなの 5ひきを たした。広さは およそ 倍）（第1層の ものさし：むらさき 12・あか 7 ＝ そうとう むずかしい）。どれも 島の まわりを ぐるりと
-      paths: [[[[-11, -8], [11, -8], [11, -16], [-11, -16]], 1.4, [0, .5]],   // 入り口の ひろば
-        [[[-27, -12.6], [-17, -12.6], [-17, -33], [-27, -33]], 1.4, [0, .5]],   // クジラの ほねの まわり
-        [[[-23.8, -37.4], [-16.2, -37.4], [-16.2, -43.6], [-23.8, -43.6]], 1.3, [0, .5]],   // こおりの まわり
-        [[[-11, -23.2], [-3, -23.2], [-3, -30.8], [-11, -30.8]], 1.3, [0]], [[[3, -23.2], [11, -23.2], [11, -30.8], [3, -30.8]], 1.3, [.5]], [[[-12, -34], [12, -34]], 1.5, [0]],   // まんなか：こもりうたの 石の まわり
-        [[[17.4, -10.6], [22.4, -10.6], [22.4, -17.4], [17.4, -17.4]], 1.3, [0]], [[[20.4, -20.2], [27.6, -20.2], [27.6, -27.8], [20.4, -27.8]], 1.3, [.5]],   // ウミユリの にわ
-        [[[-5, -41.6], [13, -41.6], [13, -72], [-5, -72]], 1.6, [0, .5]],
-        // ほらあな（はば 6m。わきを すりぬけられる）
-        [[[14, 8.4], [34, 8.4], [34, 9.6], [14, 9.6]], 1.4, [.3]], [[[38.4, 3], [39.6, 3], [39.6, -14], [38.4, -14]], 1.3, [.6]], [[[38.4, -32], [39.6, -32], [39.6, -44], [38.4, -44]], 1.3, [.2]],
-        [[[-43.6, -18], [-42.4, -18], [-42.4, -42], [-43.6, -42]], 1.4, [.4]], [[[-22.6, -54], [-21.4, -54], [-21.4, -78], [-22.6, -78]], 1.4, [.5]]],   // クジラの まわり（あたまの まえも とおる）
-      reds: [["hone", [-28.4, -30]], ["koori", [-17, -49.2]], ["naka", [-12, -21]], ["naka", [11.5, -33]], ["yuri", [20.4, -28.8]], ["yuri", [28, -9.4]], ["nedoko", [-8, -60]], ["nedoko", [18, -57]]], mami: [["iri", [6, -10]], ["naka", [1, -27]], ["yuri", [22, -17]]],
-      help: { id: "yskHelpB3:", t: "クジラの ねどこの ひみつ", b: "いちばん おくで、大きな " + cB("クジラ") + "が ねむって いる。<br>クジラを おこす " + cY("ほらがい") + "は、" + cB("こおりの くぼみ") + "の こおりの 中。<br>" + cY("こもりうたの 石") + " 4まいを、うたの じゅんばんに きくと、こおりが ゆるむよ。<br>うたって いる あいだは、" + cY("石の ちかく") + "に いよう。石の うらに かくれても だいじょうぶ。<br>光の はしらが、つぎに いく ほうを おしえて くれる。<br>しろくて ちいさな " + cB("マミズクラゲ") + "は 真水でも にげない。さわると ちくっと おされるよ。" },
-      hides: [["ほねの かげに かくれる", -25.2, -18, .9, -23.6, -18, -25.2, -18.1], ["ほねの かげに かくれる", -18.8, -25, .9, -20.4, -25, -18.8, -25.1], ["こおりの かげに かくれる", -17.2, -44.6, .9, -15.6, -44.6, -17.3, -44.6], ["石の うらに かくれる", 24, -25.7, .9, 24, -24, 24, -25.8], ["石の うらに かくれる", -31.4, -25.7, .9, -31.4, -24, -31.4, -25.8], ["石の うらに かくれる", 16.6, -71.7, .9, 16.6, -70, 16.6, -71.8],
-        ["いわかげに かくれる", -7, -29.4, .9, -7, -27, -7, -29.5], ["石の うらに かくれる", 7, -28.7, .9, 7, -27, 7, -28.8], ["ウミユリの かげに かくれる", 26.2, -12.2, .9, 27.6, -12, 26.1, -12.2], 
-        ["いわかげに かくれる", -6.8, -50, .9, -8.4, -50, -6.7, -50], ["いわかげに かくれる", 16.9, -52, .9, 18.5, -52, 16.8, -52]],
+    // 12/21 さわられた ときに もどる ところ：石の 前では なく、その 石で ひらいた ちかみちの 中（見まわりの 道と 赤の もちばから はなれた ところ）
+    // 12/21 かくれる ところ（ぱっと 見て わからない）。かくれられる 岩・ほね・こおりには、ほのかに 光る みどりの こけと、足もとの 光の わ。近づくと 明るく なる
+    const H4 = [["いわかげに かくれる", -4.6, -19.6, .9, -4.6, -21.6, -4.6, -19.5], ["いわかげに かくれる", 4.6, -19.6, .9, 4.6, -21.6, 4.6, -19.5], ["いわかげに かくれる", -5.6, -11.6, .9, -5.6, -13.4, -5.6, -11.5],
+        ["ほねの かげに かくれる", -22.6, -15, .9, -21, -15, -22.7, -15], ["ほねの かげに かくれる", -17.4, -18.4, .9, -19, -18.4, -17.3, -18.4], ["いわかげに かくれる", -22.8, -21.2, .9, -24.6, -21.2, -22.7, -21.2],
+        ["ウミユリの かげに かくれる", 22.6, -15.4, .9, 24.4, -15.4, 22.5, -15.4], ["いわかげに かくれる", 22.4, -21.6, .9, 24.2, -21.6, 22.3, -21.6], ["いわかげに かくれる", 15.4, -15.4, .9, 15.4, -13.4, 15.4, -15.5],
+        ["いわかげに かくれる", -9.6, -38.6, .9, -9.6, -40.4, -9.6, -38.5], ["いわかげに かくれる", 8.4, -39.4, .9, 8.4, -37.4, 8.4, -39.5], ["いわかげに かくれる", 8.6, -50, .9, 8.6, -52, 8.6, -49.9],
+        ["こおりの かげに かくれる", -20.6, -41.6, .9, -20.6, -39.6, -20.6, -41.7], ["こおりの かげに かくれる", -14, -41.4, .9, -14, -43.4, -14, -41.3]];
+    const RINGM = new THREE.MeshBasicMaterial({ color: "#6affc0", transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    const MOSS = M("#9affd8", { k: "ydhmoss", p: { map: null, emissive: new THREE.Color("#2affa8"), emissiveIntensity: 1.2 } });
+    const hmk = H4.map(([, tx, tz, , hx, hz]) => { const ux = tx - hx, uz = tz - hz, ul = Math.hypot(ux, uz) || 1, fx = hx + ux / ul * 1.05, fz = hz + uz / ul * 1.05;   // 岩の 手前がわ（かくれる 口）
+      const g = spr(fx, Y0 + .9, fz, 2.4, "#5affb8", .3), m = new THREE.Mesh(G("ydhring", () => new THREE.RingGeometry(.48, .7, 28)), RINGM.clone());
+      m.rotation.x = -Math.PI / 2; m.position.set(tx, Y0 + .04, tz); S.add(m);
+      for (let i = 0; i < 7; i++) { const a = rr(-.9, .9), c = Math.cos(a), sn = Math.sin(a); put(SPH(rr(.1, .16), 6, 4), MOSS, hx + (ux / ul * c - uz / ul * sn) * rr(.85, 1.1), Y0 + rr(.15, 1.3), hz + (uz / ul * c + ux / ul * sn) * rr(.85, 1.1)); }
+      return { g, m, x: hx, z: hz }; });
+    ticks.push((t, dt, mp) => { for (const o of hmk) { const d = mp ? Math.hypot(mp.x - o.x, mp.z - o.z) : 99, k = Math.max(0, Math.min(1, (9 - d) / 6)), p = .5 + .5 * Math.sin(t * 1.6 + o.x);
+      o.g.material.opacity = .22 + .3 * k + .08 * p; o.m.material.opacity = (.3 + .55 * k) * (.7 + .3 * p); } });
+    const CHK4 = [[-11.5, -20], [11.5, -20], [0, -15.6], [-18, -31]];
+    const fromBelow = K.at === "ddown", DOOR4 = fromBelow ? [HEADX + 2.4, WZ] : [0, -2.6], SEC = 8, SECI = 12;   // 12/21 まつ 時間を みじかく（石 20→8びょう、こおり 30→12びょう）
+    shut(); if (fromBelow) { heard.fill(true); sung = 4; got = true; for (const k in SHUTW) openW(k, false); }   // 第5層から もどって きた ときは、クジラは おきた まま
+    // みちしるべ：へやの つながり（とじた ちかみちは とおらない）で、つぎの 口に 光を 出す
+    const hops = (a, b) => { if (a === b) return [0, null]; const prev = { [a]: null }, q = [a]; while (q.length) { const r = q.shift(); if (r === b) break; for (const j of B3J) for (const [u, v] of [[j[0], j[1]], [j[1], j[0]]]) if (u === r && !B3SHUT[v] && !(v in prev)) { prev[v] = [u, j]; q.push(v); } }
+      if (!(b in prev)) return [99, null]; let n = 0, c = b, first = null; while (prev[c]) { first = prev[c][1]; c = prev[c][0]; n++; } return [n, first]; };
+    const nextGoal = () => { if (got) return [HEADX + 2.4, WZ]; if (sung >= 4) return [HX, HZ + 1.7]; const me = C.G3.me, rm = me ? room4(me.pos.x, me.pos.z) : null; let best = null, bn = 1e9;
+      UTA.forEach((u, i) => { if (heard[i]) return; const n = rm ? hops(rm, room4(u[0], u[1] + 1.6))[0] : 0, d = me ? Math.hypot(me.pos.x - u[0], me.pos.z - u[1]) / 100 : 0; if (n + d < bn) { bn = n + d; best = [u[0], u[1] + 1.6]; } }); return best; };
+    const C = core(K, { Y0, room: room4, ROOMS: B3, OBL, OCL, CANDS, CANDLE, ticks, door: DOOR4, dripMin: 2, dripMax: 5, flee: () => C.G3.key, get lostMsg() { return got ? "ほらがいは、ちゃんと もって いるよ。" : sung ? "きいた うた（" + sung + "／4）と ひらいた ちかみちは、なくならないよ。" : "石の うたを さがそう。"; },
+      goal: () => { if (waking || sing >= 0) return null; const g = nextGoal(), me = C.G3.me; if (!g || !me) return g;
+        const a = room4(me.pos.x, me.pos.z) || room4all(me.pos.x, me.pos.z), b = room4(g[0], g[1]); if (!a || a === b) return g; const h = hops(a, b); return h[1] ? [h[1][2], h[1][3]] : g; },
+      // 12/21 配置の 基準どおり（基準の 面積 1,400㎡）：赤 9・紫 18・かくれる ところ 14・島 20いじょう・置き物 10〜15%（第1層の ものさし）。どれも 島の まわりを ぐるりと
+      paths: [[[[-4.6, -5.4], [4.6, -5.4], [4.6, -8.6], [-4.6, -8.6]], 1.3, [0]],   // 入り口
+        [[[-7.6, -11.4], [7.6, -11.4], [7.6, -24.6], [-7.6, -24.6]], 1.4, [0, .34, .67]],   // まんなか（ハブ）
+        [[[-23.2, -11.2], [-17, -11.2], [-17, -24.4], [-23.2, -24.4]], 1.35, [0, .5]],   // クジラの ほね
+        [[[17, -11.2], [22.6, -11.2], [22.6, -24.4], [17, -24.4]], 1.35, [0, .34, .67]],   // ウミユリの にわ
+        [[[-9.6, -36.6], [9.6, -36.6]], 1.4, [0, .5]], [[[-9.6, -52.8], [9.6, -52.8]], 1.4, [.25, .75]],   // クジラの ねどこ（まえと うしろ）
+        [[[-22.2, -37.2], [-12.2, -37.2], [-12.2, -45.2], [-22.2, -45.2]], 1.3, [0, .5]],   // こおりの くぼみ
+        [[[-18.6, -8], [-7.4, -8]], 1.2, [0]], [[[7.4, -8], [18.6, -8]], 1.2, [.5]], [[[0, -27.2], [0, -32.8]], 1, [0]]],   // ほそい みち
+      reds: [["naka", [-6.4, -20]], ["naka", [6.4, -24.4]], ["hone", [-24.4, -12]], ["hone", [-15.6, -24.6]], ["yuri", [24.4, -24.6]], ["yuri", [15.6, -11.4]], ["nedoko", [-9, -36.2]], ["nedoko", [9.2, -48]], ["koori", [-21.6, -44.6]]],
+      help: { id: "yskHelpB3b:", t: "クジラの ねどこの ひみつ", b: "いちばん おくで、大きな " + cB("クジラ") + "が ねむって いる。<br>クジラを おこす " + cY("ほらがい") + "は、" + cB("こおりの くぼみ") + "の こおりの 中。<br>" + cY("こもりうたの 石") + " 4まいの うたを きくと、こおりが ゆるむよ。" + cY("すきな じゅんばん") + "で だいじょうぶ。<br>石の うたを きくと、ちかくの " + cB("こおりの かべ") + "が とけて、まんなかへの ちかみちが ひらく。<br>うたは 石の " + cY("すぐ そば") + "に いないと きこえない。かくれて いる あいだは とまるけど、へらないよ。<br>光の はしらが、いちばん ちかい 石を おしえて くれる。<br>" + cB("みどりに 光る こけ") + "の ある 岩・ほね・こおりには、" + cY("かくれられる") + "よ。" },
+      hides: H4,
       onReset: () => { sing = -1; prog = 0; shellG.visible = !got; if (got) C.G3.key = true; melt.forEach(o => { o.s.material.opacity = 0; }); },
       ambient: (t, dt) => { if (!shellG.visible) melt.forEach(o => { o.t += dt * o.v; const u = o.t % 1; o.s.position.set(HX + Math.sin(o.t * 7) * .6, Y0 + 1.4 - u * 1.3, HZ + 1 + Math.cos(o.t * 5) * .3); o.s.material.opacity = .6 * (1 - u); }); } });
     const { G3, SND, page } = C; if (fromBelow) { shellG.visible = false; G3.key = true; C.vanish(); waking = true; awake = 1; }
@@ -1157,44 +1189,44 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const bar = document.createElement("div"); bar.style.cssText = "position:absolute;left:50%;top:27%;transform:translateX(-50%);z-index:26;pointer-events:none;display:none;width:min(62%,250px);background:rgba(30,26,50,.85);color:#ffe9b0;border-radius:14px;padding:7px 12px;text-align:center;font-weight:900;font-size:14px";
     bar.innerHTML = '<span></span><div style="height:8px;border-radius:9px;background:#4a4468;margin-top:5px;overflow:hidden"><i style="display:block;height:100%;width:0;background:#ffd88a"></i></div>'; root.appendChild(bar); const barT = bar.children[0], barI = bar.querySelector("i"); let noteT = 0;
     const NOTE = [330, 349, 440, 494, 523, 494, 440, 349], note = k => { const A = K.snd && K.snd(); if (!A) return; const o = A.AC.createOscillator(), g = A.AC.createGain(), at = A.AC.currentTime; o.type = "sine"; o.frequency.value = NOTE[k % 8]; g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(.07, at + .08); g.gain.exponentialRampToValueAtTime(.0008, at + 1.3); o.connect(g).connect(A.out); o.start(at); o.stop(at + 1.35); };
-    const LINE = ["ねんねん ころりよ おころりよ", "ぼうやは よい子だ ねんねしな", "ぼうやの おもりは どこへ いった", "あの 山 こえて 里へ いった"], NEXT = ["ウミユリの にわ", "クジラの ねどこの いちばん おく", "石の ひろば"];
-    const takeHora = () => { got = true; G3.key = true; shellG.visible = false; SND.key(); C.dimOut(); DOOR4[0] = HX; DOOR4[1] = HZ + 2;
-      C.tale("b3", "こおりづけの ほらがいを みつけた！", "ほらがいに さわると、まわりの こおりが すうっと とけて、つめたい <b>真水</b>が ながれだした。<br><span style=\"color:#7a5ab0\">海の 水が こおる とき、しおは こおりの そとへ おしだされる。</span><span style=\"color:#7a5ab0\">だから ふるい 海の こおりが とけると、ほとんど 真水に なるんだ。</span><br>……" + cR("あかい クラゲ") + "たちが、真水の においを いやがって、すうっと かえって いく。でも " + cP("むらさきの クラゲ") + "は まだ いるよ。<br>おくの " + cB("クジラの あたまの まえ") + "で、ふいて みよう。", ["クジラの ところへ"], () => { G3.grace = 2; }); };
+    const LINE = ["ねんねん ころりよ おころりよ", "ぼうやは よい子だ ねんねしな", "ぼうやの おもりは どこへ いった", "あの 山 こえて 里へ いった"];
+    const takeHora = () => { got = true; G3.key = true; shellG.visible = false; SND.key(); C.dimOut(); DOOR4[0] = CHK4[3][0]; DOOR4[1] = CHK4[3][1];
+      C.tale("b3", "こおりづけの ほらがいを みつけた！", "ほらがいに さわると、まわりの こおりが すうっと とけて、つめたい <b>真水</b>が ながれだした。<br><span style=\"color:#7a5ab0\">海の 水が こおる とき、しおは こおりの そとへ おしだされる。</span><span style=\"color:#7a5ab0\">だから ふるい 海の こおりが とけると、ほとんど 真水に なるんだ。</span><br>……" + cR("あかい クラゲ") + "たちは 真水の においを いやがって かえって いき、かわりに 真水の すきな " + cB("マミズクラゲ") + "が あらわれた。ゆっくり おいかけて くるよ。" + cP("むらさきの クラゲ") + "も まだ いるよ。<br>おくの " + cB("クジラの あたまの まえ") + "で、ふいて みよう。", ["クジラの ところへ"], () => { G3.grace = 2; }); };
     // 12/21 とおくて 見えない かべ・あかりは かかない（きりで ほとんど 見えない 36mから さき）
     let FAR = null, farT = 0; ticks.push((t, dt, mp) => { if (!mp || (farT -= dt) > 0) return; farT = .3;
       if (!FAR) { FAR = []; for (const o of S.children) { if (o.isMesh && !o.matrixAutoUpdate && o.geometry.boundingSphere && o.geometry.boundingSphere.radius < 9) { o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox; FAR.push([o, o.geometry.boundingSphere.center, o.castShadow && bb.max.y - bb.min.y > .4 ? 1 : 0]); } } for (const o of CANDS.concat(tabG)) FAR.push([o, o.position, -1]); }
       for (const [o, c, k] of FAR) { const d = (c.x - mp.x) ** 2 + (c.z - mp.z) ** 2; o.visible = d < 1296; if (k >= 0) o.castShadow = !!k && d < 484; } });   // かげは ちかくの かべ だけ（うすい ふちは なし）
-    if (window.__ysk) window.__ysk.f4 = { UTA, give: () => { sung = 4; takeHora(); }, set: n => { sung = n; DOOR4[0] = UTA[Math.max(0, n - 1)][0]; DOOR4[1] = UTA[Math.max(0, n - 1)][1] + 1.8; }, get s() { return [sung, sing, +prog.toFixed(1), got]; } };
+    if (window.__ysk) window.__ysk.f4 = { UTA, heard, B3SHUT, give: () => { heard.fill(true); sung = 4; takeHora(); }, hear: i => { heard[i] = true; sung = heard.filter(Boolean).length; openW(OPENBY[i], false); }, get s() { return [sung, sing, +prog.toFixed(1), got, heard.join()]; } };
+    // うたを きく／こおりを とかす：そばに いる あいだだけ すすむ（はなれたり かくれたり すると とまる。へらない）
     ticks.push((t, dt, mp) => { const on = sing >= 0 && !G3.page && !!mp; bar.style.display = on ? "" : "none"; if (!on) return;
-      const ice = sing === 4, p = ice ? [HX, HZ] : UTA[sing], near2 = Math.hypot(mp.x - p[0], mp.z - p[1]) < (ice ? 6.5 : 5.5), T = ice ? SECI : SEC;
+      const ice = sing === 4, p = ice ? [HX, HZ] : UTA[sing], near2 = !G3.hid && Math.hypot(mp.x - p[0], mp.z - p[1]) < 3.3, T = ice ? SECI : SEC;   // 12/21 かくれながら きけて しまう → 石の そば 3.3m だけ。かくれて いる あいだは とまる（へらない）
       if (near2) { prog = Math.min(T, prog + dt); if ((noteT -= dt) <= 0) { noteT = 1.1; note(Math.floor(prog / 1.1)); } }
-      const tx = !near2 ? (ice ? "こおりの" : "石の") + " ちかくへ もどろう" : prog >= T ? "かくれて いる ところから でよう" : ice ? "こおりが とけて いく……" : "うたを きいて いる……"; if (barT.textContent !== tx) barT.textContent = tx; barI.style.width = (prog / T * 100).toFixed(1) + "%";
+      const tx = G3.hid ? "かくれて いると、うたが きこえない……" : !near2 ? (ice ? "こおりの" : "石の") + " そばへ もどろう" : ice ? "こおりが とけて いく……" : "うたを きいて いる……"; if (barT.textContent !== tx) barT.textContent = tx; barI.style.width = (prog / T * 100).toFixed(1) + "%";
       if (ice) iceBig.scale.y = 1 - .6 * prog / T;
-      if (prog < T || G3.hid) return; const i = sing; sing = -1; prog = 0; iceBig.scale.y = 1;
+      if (prog < T) return; const i = sing; sing = -1; prog = 0; iceBig.scale.y = 1;
       if (ice) { takeHora(); return; }
-      sung = i + 1; SND.key(); DOOR4[0] = p[0]; DOOR4[1] = p[1] + 1.8;
-      page("うたを きいた（" + sung + "／4）", "「" + LINE[i] + "」<br>石が、あたたかい 色に 光った。<br>" + (sung < 4 ? "つぎの 石は、" + cB(NEXT[i]) + "に あるよ。" : "4つの うたが そろった！　" + cB("こおりの くぼみ") + "で、ぴしっと 音が した……。"), ["すすむ"], () => { G3.grace = 2; }); });
-    const atHead = (x, z) => Math.abs(x - WXX) < 2.8 && z > HEADZ + .9 && z < HEADZ + 3.6;
+      heard[i] = true; sung = heard.filter(Boolean).length; SND.key(); DOOR4[0] = CHK4[i][0]; DOOR4[1] = CHK4[i][1]; const w = OPENBY[i]; openW(w, true);
+      page("うたを きいた（" + sung + "／4）", "「" + LINE[sung - 1] + "」<br>石が、あたたかい 色に 光った。<br>" + (w ? cB("こおりの かべ") + "が とけて、" + cY("まんなかへの ちかみち") + "が ひらいた！<br>" : "") + (sung < 4 ? "のこりの 石は あと " + (4 - sung) + "まい。光の はしらが、いちばん ちかい 石を さして いるよ。" : "4つの うたが そろった！　" + cB("こおりの くぼみ") + "で、ぴしっと 音が した……。"), ["すすむ"], () => { G3.grace = 2; }); });
+    const atHead = (x, z) => Math.abs(z - WZ) < 2.8 && x > HEADX + .9 && x < HEADX + 3.6;
     const trig = [
       { key: "dup", act: "石段を のぼる（第3層へ）", start: [0, -2.6], test: (x, z) => x > -2.6 && x < 2.6 && z > -1.8 && z < .6, run: () => K.go("dup") },
-      ...UTA.map((u, i) => ({ key: "duta" + i, act: "石の うたを きく", test: (x, z) => !got && sing < 0 && i >= sung && Math.abs(x - u[0]) < 1.9 && z > u[1] + .5 && z < u[1] + 2.6,
-        run: done => { if (i !== sung) { page("まだ しずかな 石", "この 石は、まだ うたわない。<br>うたには じゅんばんが ある みたい。<br>いまは " + cY((sung + 1) + "ばんめの 石") + "を さがそう。光の はしらが めじるし。", ["わかった"], () => done()); return; }
-          sing = i; prog = 0; noteT = 0; done(); } })),
+      ...UTA.map((u, i) => ({ key: "duta" + i, act: "石の うたを きく", test: (x, z) => !got && sing < 0 && !heard[i] && Math.abs(x - u[0]) < 1.9 && z > u[1] + .5 && z < u[1] + 2.6,
+        run: done => { sing = i; prog = 0; noteT = 0; done(); } })),
       { key: "dhora", act: "こおりを しらべる", test: (x, z) => !got && sing < 0 && x > HX - 1.8 && x < HX + 1.8 && z > HZ + .8 && z < HZ + 2.4,
-        run: done => { if (sung < 4) { page("かたい こおり", "大きな まき貝が、こおりの 中に とじこめられて いる。<br>こおりは かたくて、びくとも しない。<br>" + cY("こもりうたの 石") + "の うた 4つを、じゅんばんに きこう（いま " + sung + "／4）。", ["わかった"], () => done()); return; }
+        run: done => { if (sung < 4) { page("かたい こおり", "大きな まき貝が、こおりの 中に とじこめられて いる。<br>こおりは かたくて、びくとも しない。<br>" + cY("こもりうたの 石") + "の うたを 4つ ぜんぶ きこう（いま " + sung + "／4）。じゅんばんは すきで いいよ。", ["わかった"], () => done()); return; }
           sing = 4; prog = 0; noteT = 0; done(); } },
       { key: "dwake", act: "ほらがいを ふく", test: (x, z) => G3.key && !waking && atHead(x, z),
         run: done => { horn();
           page("ぼおおー……", "ほらがいを ふくと、ひくい 音が どうくつ じゅうに ひびいた。<br>大きな クジラの まぶたが、ぴくっと うごいた……。", ["クジラを 見る"], () => {
             waking = true; G3.grace = 6; song();   // ページを とじてから 目を さます ところを 見せる（ページの あいだは 3Dが とまる）
             setTimeout(() => { if (!root.isConnected) return; cleared = true; const rec = C.record(4, "第4層"); page("第4層 クリア！", "目を さました クジラが、うたで こたえた。<br>この クジラ……いつも あわで つつんで、いりぐちまで はこんで くれた <b>わだつみの クジラ</b>だ！<br>クジラが せなかを ひくく して、のって いいよ、と いって いる みたい。<br>クジラの せなかに のって、もっと ふかい 海へ……。<br>" + rec, ["クジラに のって 第5層へ", "もう いちど", "第3層へ もどる"],
-              i => { if (i === 0) { K.go("ddown"); return; } if (i === 2) { K.go("dup"); return; } waking = cleared = false; awake = 0; sung = 0; got = false; DOOR4[0] = 0; DOOR4[1] = -2.6; C.reset(); C.toDoor(); }); }, 3200); done(); }); } },
-      { key: "ddown", act: "クジラの せなかに のる（第5層へ）", start: [9.4, -41.6], test: (x, z) => cleared && waking && awake >= 1 && atHead(x, z), run: () => K.go("ddown") },
-      look("dup", "石段を 見あげる", near(0, -1.6, .5)), look("dsnow", "ふって くる つぶを 見る", near(0, -6, 1.6)), look("dlamp", "光る さかなを 見る", near(3, -12, 1.2)),
-      look("dbone", "クジラの ほねを 見る", near(-19.4, -20, 1)), look("dosedax", "ほねの あかい 花を 見る", near(-24.6, -23, 1)),
-      look("dice", "こおりを 見る", near(-20, -38.2, 1)), look("dtab1", "石の うたを よむ", near(-31.4, -22.4, 1)), look("dtab2", "石の うたを よむ", near(16.6, -68.4, 1)),
-      look("dmenda", "メンダコを 見る", near(18.2, -21.4, 1)), look("dguso", "グソクムシを 見る", near(18.8, -27, 1)), look("dyuri", "ウミユリを 見る", near(26, -14, 1)),
-      look("dwhale", "クジラを 見あげる", (x, z) => Math.abs(x - WXX) < 2.8 && z > HEADZ + 3.6 && z < HEADZ + 5),
+              i => { if (i === 0) { K.go("ddown"); return; } if (i === 2) { K.go("dup"); return; } waking = cleared = false; awake = 0; heard.fill(false); sung = 0; got = false; shut(); DOOR4[0] = 0; DOOR4[1] = -2.6; C.reset(); C.toDoor(); }); }, 3200); done(); }); } },
+      { key: "ddown", act: "クジラの せなかに のる（第5層へ）", start: [HEADX + 2.4, WZ], test: (x, z) => cleared && waking && awake >= 1 && atHead(x, z), run: () => K.go("ddown") },
+      look("dup", "石段を 見あげる", near(0, -1.6, .5)), look("dsnow", "ふって くる つぶを 見る", near(0, -6.4, 1.4)), look("dlamp", "光る さかなを 見る", near(4, -13, 1.2)),
+      look("dbone", "クジラの ほねを 見る", near(-17.6, -16, 1)), look("dosedax", "ほねの あかい 花を 見る", near(-22.4, -18.6, 1)),
+      look("dice", "こおりを 見る", near(-18, -40.8, 1)), look("dtab1", "石の うたを よむ", near(-20, -23.6, .8)), look("dtab2", "石の うたを よむ", near(20, -23.6, .8)),
+      look("dmenda", "メンダコを 見る", near(21, -18, 1)), look("dguso", "グソクムシを 見る", near(21.6, -12.6, 1)), look("dyuri", "ウミユリを 見る", near(22.6, -13.6, .8)),
+      look("dwhale", "クジラを 見あげる", (x, z) => Math.abs(z - WZ) < 2.8 && x > HEADX + 3.6 && x < HEADX + 5),
       ...C.trig];
     return C.wrap({ trig, occ, tick: (t, dt, mp, me) => { for (const f of ticks) f(t, dt, mp, me); } });
   }
@@ -1283,7 +1315,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const RED = M("#c8644c", { k: "edika", p: { map: null, roughness: .7, emissive: new THREE.Color("#3a1008"), emissiveIntensity: .4 } }), RED2 = M("#e89078", { k: "edika2", p: { map: null, roughness: .8 } });
     const EYEW = M("#f4f0e8", { k: "edeyew", p: { map: null, emissive: new THREE.Color("#8a8070"), emissiveIntensity: .3 } });
     const EYEM = new THREE.MeshStandardMaterial({ color: "#1a1020", emissive: new THREE.Color("#ffb060"), emissiveIntensity: .25, roughness: .3 });
-    // 12/19 つくった 人「実物と くらべて 足が 小さい」：実物の ひりつに なおす。胴（外套膜）を 1と すると、8本の うでは 1.2ばい、2本の 触腕は 4ばい いじょう（全長 10〜13メートルの ほとんどは 触腕）。目は 大きい まま（本物も 約27センチ）
+    // 12/19 「実物と くらべて 足が 小さい」：実物の ひりつに なおす。胴（外套膜）を 1と すると、8本の うでは 1.2ばい、2本の 触腕は 4ばい いじょう（全長 10〜13メートルの ほとんどは 触腕）。目は 大きい まま（本物も 約27センチ）
     const sq = new THREE.Group(); sq.position.set(CX, Y0, CZ); S.add(sq);
     const bodyG = new THREE.Group(); sq.add(bodyG);
     { const m = live(SPH(1, 22, 16), RED, 0, 5.3, -.6, bodyG); m.scale.set(1.1, 1.75, 1.05); m.rotation.x = -.28;   // 胴：3.5メートル
@@ -1512,16 +1544,16 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     build: build3 };
   // 第4層（2026-12-18。おなじ ファイルに いれて、第3層から すぐ おりられる ように する）
   window.UmiPorts.yashikid = {
-    title: "クラゲの おばけやしき", sub: "第4層・クジラの ねどこ", hint: "こもりうたの 石 4まいの うたを きいて、こおりの ほらがいを とりだそう<br>うたの あいだは 石の ちかくに。光の はしらが めじるし",
+    title: "クラゲの おばけやしき", sub: "第4層・クジラの ねどこ", hint: "こもりうたの 石 4まいの うたを すきな じゅんばんで きいて、こおりの ほらがいを とりだそう<br>石を きくと ちかみちが ひらく。光の はしらが めじるし",
     indoor: true, bgm: "fushigi", light: { hemi: ["#a4bce8", "#3c4660", 1.12], sun: ["#a4c0ff", 1.5], exp: 1.08 },
-    map: { x0: -48, x1: 44, z0: -85, z1: 14, b: [],
-      p: [["house", 0, 2.6, "第3層へ", "#c8543a", 0, -2.2], ["fish", -22, -22, "クジラの ほね", "#c8c0a8", 0, -2.4], ["wave", -20, -44, "こおりの くぼみ", "#3a8ab0", 0, -2.4],
-        ["book", 7, -27, "石の ひろば", "#8a94b0", 0, -2.4], ["tree", 23, -18, "ウミユリの にわ", "#b88ab8", 0, -2.4], ["jelly", 4, -58, "クジラの ねどこ", "#5c6e9e", 0, -2.4]] },
+    map: { x0: -28, x1: 28, z0: -56, z1: 6, b: [],
+      p: [["house", 0, 2.6, "第3層へ", "#c8543a", 0, -2.2], ["fish", -20, -18, "クジラの ほね", "#c8c0a8", 0, -2.4], ["wave", -17, -41, "こおりの くぼみ", "#3a8ab0", 0, -2.4],
+        ["book", 0, -17, "まんなかの ひろば", "#8a94b0", 0, -2.4], ["tree", 20, -18, "ウミユリの にわ", "#b88ab8", 0, -2.4], ["jelly", 0, -44, "クジラの ねどこ", "#5c6e9e", 0, -2.4]] },
     mapCol: (x, z, y) => y === null ? [18, 20, 34] : room4(x, z) === "koori" ? [150, 184, 214] : room4(x, z) === "nedoko" ? [74, 82, 108] : [92, 98, 118],
     zoneY: (x, z) => room4(x, z) ? .5 : null, surface: () => "stone", isPath: () => false, grassOk: () => false,
     sky: ["#04070f", "#0a1020", "#0e162a"], fog: [18, 58], sea: "#0e1e34", foamX: 0, sun: "#94b4ff", blur: .6, grassCol: "#3f7a5e",
     flowers: ["#ffffff", "#9adcff", "#c8b4ff"], gulls: [], away: ["lion", "shirokuma", "iruka"], folkMax: 3,
-    spots: [[-3, -5], [3, -14], [-25, -15], [-19, -38], [-2, -26], [18, -20], [-6, -40], [15, -42]],
+    spots: [[-3, -6], [3, -12], [-17, -24], [-19, -41], [0, -30], [17, -24], [-6, -40], [8, -44]],
     lines: {
       kuma: ["あの クジラ、ねむってるね", "しろい つぶが ふって くるよ"],
       usagi: ["メンダコ、かわいい！", "ほらがいって、どんな 音かな"],
