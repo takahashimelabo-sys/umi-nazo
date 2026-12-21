@@ -1220,7 +1220,7 @@ let BASE = new THREE.Matrix4();
 const _o = new THREE.Object3D();
 let MUTE = false;   // 港の ときは、島の 町の 部品を おかない
 function put(geo, m, x, y, z, o = {}) { if (MUTE) return; _o.position.set(x, y, z); _o.rotation.set(...(o.r || [0, 0, 0])); _o.scale.set(...(o.s || [1, 1, 1])); _o.updateMatrix();
-  STAT.push({ geo, m, mx: new THREE.Matrix4().multiplyMatrices(BASE, _o.matrix), own: o.own, cast: o.cast !== false, ground: o.ground }); }
+  STAT.push({ geo, m, mx: new THREE.Matrix4().multiplyMatrices(BASE, _o.matrix), own: o.own, cast: o.cast !== false, ground: o.ground, nr: o.nr }); }
 function withBase(x, y, z, ry, fn) { const prev = BASE; _o.position.set(x, y, z); _o.rotation.set(0, ry, 0); _o.scale.set(1, 1, 1); _o.updateMatrix(); BASE = prev.clone().multiply(_o.matrix); fn(); BASE = prev; }
 /* 手前の たてもの（2026-12-16）：キャラと カメラの あいだに 来た 家・塔・灯台だけ、うすく すける。カメラは うごかさない。
    1けんずつ まとめる（木目の 部品は、色を 頂点に うつして 1つに する。描く 回数を ふやさない ため） */
@@ -1240,7 +1240,7 @@ function seeThrough(dt) { const A = cam.position, Bx = me.pos.x, By = me.pos.y +
     for (const m of o.ms) { if (o.k === 1) { m.material = m.userData.solid; continue; } if (!m.userData.thin) { const c = m.userData.thin = m.userData.solid.clone(); c.transparent = true; c.depthWrite = false; } m.material = m.userData.thin; m.material.opacity = o.k; } } }
 function mergeAll() {
   const groups = new Map(); findOcc();
-  const pushPiece = (m, pos, nor, uv, it) => { const oc = it.occ, vc = oc && m.isMeshStandardMaterial && (m.map === GRAIN || !m.map) && !m.transparent && !m.alphaTest && !m.emissive.getHex() && m.side === THREE.FrontSide, vm = vc && (m.map ? mOcc : mOccP); const key = (vc ? (m.map ? "vc" : "vp") : m.uuid + (it.cast ? "c" : "n")) + (it.ground ? "g" : "") + (oc ? "o" + OCC.indexOf(oc) : ""); if (!groups.has(key)) groups.set(key, { m: vm || m, oc, cast: vc ? true : it.cast, ground: it.ground, p: [], n: [], u: [], c: vc ? [] : null }); const gr = groups.get(key); gr.p.push(pos); gr.n.push(nor); gr.u.push(uv);
+  const pushPiece = (m, pos, nor, uv, it) => { const oc = it.occ, vc = oc && m.isMeshStandardMaterial && (m.map === GRAIN || !m.map) && !m.transparent && !m.alphaTest && !m.emissive.getHex() && m.side === THREE.FrontSide, vm = vc && (m.map ? mOcc : mOccP); const key = (vc ? (m.map ? "vc" : "vp") : m.uuid + (it.cast ? "c" : "n") + (it.nr ? "r" : "")) + (it.ground ? "g" : "") + (oc ? "o" + OCC.indexOf(oc) : ""); if (!groups.has(key)) groups.set(key, { m: vm || m, oc, cast: vc ? true : it.cast, ground: it.ground, nr: !vc && it.nr, p: [], n: [], u: [], c: vc ? [] : null }); const gr = groups.get(key); gr.p.push(pos); gr.n.push(nor); gr.u.push(uv);
     if (vc) { const c = new Float32Array(pos.length); for (let i = 0; i < c.length; i += 3) { c[i] = m.color.r; c[i + 1] = m.color.g; c[i + 2] = m.color.b; } gr.c.push(c); } };
   for (const it of STAT) { it.occ = occOf(it);
     const g = (it.geo.index ? it.geo.toNonIndexed() : it.geo.clone()); g.applyMatrix4(it.mx);
@@ -1255,7 +1255,7 @@ function mergeAll() {
   }
   const cat = arr => { let n = 0; arr.forEach(a => n += a.length); const o = new Float32Array(n); let i = 0; arr.forEach(a => { o.set(a, i); i += a.length; }); return o; };
   for (const gr of groups.values()) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(cat(gr.p), 3)); g.setAttribute("normal", new THREE.BufferAttribute(cat(gr.n), 3)); g.setAttribute("uv", new THREE.BufferAttribute(cat(gr.u), 2)); if (gr.c) g.setAttribute("color", new THREE.BufferAttribute(cat(gr.c), 3)); g.computeBoundingSphere();
-    const mesh = new THREE.Mesh(g, gr.m); mesh.castShadow = gr.cast; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; S.add(mesh); if (gr.ground) RAYT.push(mesh); if (gr.oc) { mesh.userData.solid = gr.m; gr.oc.ms.push(mesh); } }
+    const mesh = new THREE.Mesh(g, gr.m); mesh.castShadow = gr.cast; mesh.receiveShadow = !gr.nr; mesh.matrixAutoUpdate = false; S.add(mesh); if (gr.ground) RAYT.push(mesh); if (gr.oc) { mesh.userData.solid = gr.m; gr.oc.ms.push(mesh); } }
 }
 
 /* ================= 地形：浜 → 広場 → 上の町 → 丘 ================= */
@@ -1435,7 +1435,7 @@ function hall(x, z) { const w = 4.6, d = 4.8, bz = -.6, fz = bz + d / 2; MAPB.pu
     put(RB(1.1, 1.9, .1, .05), M("#9a3e2e"), 0, .62 + .95, fz + .02); put(RB(.05, 1.8, .05, .02), M("#6a2a1e"), 0, .62 + .95, fz + .09);
     [-.16, .16].forEach(dx => put(SPH(.05, 8, 6), GOLD, dx, 1.5, fz + .11));
     [-1.1, 1.1].forEach(dx => put(RB(.62, 1.4, .1, .05), M("#9a3e2e"), dx, .62 + .7, fz + .02));
-    put(G("harch", () => new THREE.CylinderGeometry(.55, .55, .1, 20, 1, false, -Math.PI / 2, Math.PI)), M("#ffe7a8", { p: { emissive: "#ffcf70", emissiveIntensity: .35 } }), 0, 2.52, fz + .02, { r: [Math.PI / 2, 0, 0], cast: false });
+    put(G("harch", () => new THREE.CylinderGeometry(.55, .55, .1, 20, 1, false, -Math.PI / 2, Math.PI)), M("#ffe7a8", { p: { emissive: "#ffcf70", emissiveIntensity: .35 } }), 0, 2.53, fz + .07, { r: [Math.PI / 2, 0, 0], cast: false, nr: true });   // 12/21 「チカチカ」：げんかんの かげの 中で 影の しま（シャドウアクネ）が ちらついて いた → 影を うけない。かべに めりこまない よう 手前へ
     // たてながの アーチまど（よこに 3つずつ、まえの 2かいに 3つ）
     const aw = (wx, wy, wz, ry) => withBase(wx, wy, wz, ry, () => { put(RB(.56, 1.1, .06, .02), CREAM, 0, 0, 0); put(CYL(.28, .28, .06, 18), CREAM, 0, .55, 0, { r: [Math.PI / 2, 0, 0] });
       put(RB(.4, .98, .07, .02), mGlass, 0, 0, .01, { cast: false }); put(CYL(.2, .2, .07, 18), mGlass, 0, .55, .01, { r: [Math.PI / 2, 0, 0], cast: false }); });
