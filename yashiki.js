@@ -234,7 +234,7 @@
       look("fire", "あおい だんろを 見る", near(-18.6, -16, 1.6)), look("well", "いどを のぞく", (x, z) => G3.key && Math.hypot(x, z + 20) < 2.0),
       look("candle", "ろうそくを 見る", (x, z) => Math.min(Math.hypot(x + 5.3, z + 6.8), Math.hypot(x - 5.3, z + 2.6)) < 1.2), look("wind", "まどを 見る", (x, z) => z < -10.6 && Math.abs(Math.abs(x) - 4.6) < .8 && Math.abs(x) > 4.1),
       look("chair", "いすを 見る", near(-12.1, -12.8, 1.0)), look("sara", "おさらの たなを 見る", near(-11, -22.6, 1.3)), look("taru", "たるを 見る", near(9.6, -9.6, 1.0)),
-      { key: "ykey", act: "ふるい かぎを とる", test: (x, z) => !G3.key && !fromBelow && Math.hypot(x, z + 20) < 2.1, run: done => { G3.key = true; keyG.visible = false; SND.key(); C.dimOut(); C.tale("f1", "真水の かぎを みつけた！", "つるべの おけには、つめたい <b>真水</b>（しおの ない 水）が はいって いて、そこに ふるい かぎが しずんで いた。かぎから 真水が ぽたぽた おちる。<br>ものおきの おくの <b>ちかへの とびら</b>の かぎかも しれない。<br>……あかい クラゲたちが、真水の においを いやがって、すうっと かえって いく。<br><span style=\"color:#7a5ab0\">クラゲの からだは ほとんどが 水。</span><span style=\"color:#7a5ab0\">しおの ない 真水に はいると、からだに 水が どんどん はいって ふくらんで しまう。</span><span style=\"color:#7a5ab0\">だから おおくの クラゲは 真水が にがて。</span><br>でも むらさきの クラゲは まだ いるよ。きを つけて。", ["ものおきへ いく"], () => done()); } },
+      { key: "ykey", act: "ふるい かぎを とる", test: (x, z) => !G3.key && !fromBelow && Math.hypot(x, z + 20) < 2.1, run: done => { G3.key = true; keyG.visible = false; SND.key(); C.dimOut(); C.tale("f1", "真水の かぎを みつけた！", "つるべの おけには、つめたい <b>真水</b>（しおの ない 水）が はいって いて、そこに ふるい かぎが しずんで いた。かぎから 真水が ぽたぽた おちる。<br>ものおきの おくの <b>ちかへの とびら</b>の かぎかも しれない。<br>……かぎから おちた 真水が ゆかに ひろがって、<b style=\"color:#c0392b\">あかい クラゲ</b>たちは <b>マミズクラゲ</b>に かわって いく！ しつこく おいかけて くるよ。<br><span style=\"color:#7a5ab0\">クラゲの からだは ほとんどが 水。</span><span style=\"color:#7a5ab0\">しおの ない 真水に はいると、からだに 水が どんどん はいって ふくらんで しまう。</span><span style=\"color:#7a5ab0\">だから おおくの クラゲは 真水が にがて。</span><br>でも むらさきの クラゲは まだ いるよ。きを つけて。", ["ものおきへ いく"], () => done()); } },
       { key: "ydown", act: fromBelow ? "かいだんを おりて ちかへ" : "かぎで とびらを あけて ちかへ", start: [16.5, .4], get locked() { return !G3.key && !fromBelow; }, lockMsg: "ちかへの とびら（かぎが かかって いる）", test: (x, z) => x > 14 && x < 19 && z > -2.8 && z < -.4,
         run: done => { if (fromBelow) { K.go("ydown"); return; } gate.visible = false; SND.gate(); const rec = C.record(1, "第1層");
           C.clearGo("第1層 クリア！", "かぎを まわすと、ギギギ…と とびらが あいた。つめたい しおの においの する かいだんを おりて いく……", rec, "ydown"); } },
@@ -316,6 +316,14 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       if (!r.go && !G3.page && !G3.leaving) { taCount(); return; } if (!G3.page && !G3.leaving) r.t += d; const x = "⏱ " + fmt1(r.t); if (runB.textContent !== x) runB.textContent = x; if (runB.style.display) runB.style.display = ""; });
     // 12/21 タイムアタック（タイムだけで いい。死んで もどる のも 手の うち）。1コースずつ（クリアした 層）と とおし（5層 ぜんぶ クリアしたら）。
     //   window.yskRun = { t: びょう, mode: "one" | "all", lv, d: つかまった 回数, sp: [とおしの 層ごとの タイム] }。きろくは この 子の 端末に（yskBestL<層>:<子> と yskBest:<子>）
+    // 12/22 むずかしさ：パックマンの ゴーストの はやさ 75→85→95%（1だん 10ポイント）に ならう。ノーマルが 75 の だん。
+    //   ハード ＝ 85÷75（≒1.13ばい、キャラより すこし はやい ＝ パックマン 21面いじょうと おなじ くらい）、イージー ＝ 65÷75（≒0.87ばい、1だん さげた けいさん）
+    //   おいかけて くる もの ぜんぶ（あか・むらさき・マミズ・わかい ダイオウイカ）の はやさに かけて、見つけて うごくまでの 時間は おなじ ばいりつで わる
+    const DIFF = (() => { try { return localStorage.getItem("yskDiff:" + cur) || "n"; } catch (e) { return "n"; } })(), DM = { e: 65 / 75, h: 85 / 75 }[DIFF] || 1, DS = { e: ":e", h: ":h" }[DIFF] || "", DN = { e: "イージー", h: "ハード" }[DIFF] || "";
+    // 12/22 タイムアタックの きろくは 子どもの きろく（players[cur].ta）に のこして クラウドへ（家族版で きろくが のこらなかった。この 端末だけの きおく場所は 消える ことが ある）。
+    //   なまえ：L1〜L5（層ごと）、A（とおし）、むずかしさで ":e" ":h" が つく。まえの 端末の きろく（yskBest…）も よんで、はやい ほうを つかう
+    const taGet = (k, old) => { let a = 0, b = 0; try { a = +((players[cur] || {}).ta || {})[k] || 0; } catch (e) {} try { b = +localStorage.getItem(old) || 0; } catch (e) {} return a && b ? Math.min(a, b) : a || b; };
+    const taSet = (k, v) => { try { const p = players[cur]; if (!p) return; p.ta = Object.assign({}, p.ta || {}, { [k]: Math.round(v * 10) / 10 }); p.at = Date.now(); pushPlayer(cur, x => ({ ta: x.ta, at: x.at })); } catch (e) {} };
     const taToast = t => { const e = document.createElement("div"); e.textContent = t; e.style.cssText = "position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:31;pointer-events:none;background:rgba(20,16,36,.9);color:#ffe600;border-radius:14px;padding:8px 16px;font-weight:900;font-size:20px;transition:opacity .5s;max-width:80%;text-align:center"; root.appendChild(e); setTimeout(() => { e.style.opacity = "0"; setTimeout(() => e.remove(), 600); }, 1100); };
     // 12/21 3・2・1 スタート（タイムアタックの はじめだけ）。かぞえて いる あいだは 3Dも タイマーも とまる
     const taCount = () => { const r = window.yskRun; if (!r || r.go) return; r.go = true; G3.cd = true; G3.page = true; window.__umiTownPause = true; const e = document.createElement("div");
@@ -323,12 +331,12 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       let n = 3; const step = () => { if (!root.isConnected) return; if (n > 0) { e.textContent = n; try { SND.tick ? SND.tick() : 0; } catch (x) {} n--; setTimeout(step, 800); } else { e.textContent = "スタート！"; e.style.fontSize = "56px"; G3.cd = false; G3.page = false; window.__umiTownPause = false; G3.grace = Math.max(G3.grace, 1.5); setTimeout(() => e.remove(), 700); } }; step(); };
     const fmt1 = v => Math.floor(v / 60) + ":" + (v % 60).toFixed(1).padStart(4, "0");
     const taLap = lv => { const r = window.yskRun; if (!r) return ""; const lap = r.t - (r.l0 || 0), dl = (r.d || 0) - (r.d0 || 0); r.l0 = r.t; r.d0 = r.d || 0;
-      if (r.mode === "one" && r.lv === lv) { window.yskRun = null; const k = "yskBestL" + lv + ":" + cur; let b = 0; try { b = +localStorage.getItem(k) || 0; if (!b || lap < b) localStorage.setItem(k, lap.toFixed(1)); } catch (e) {}
-        G3.taDone = { key: "ta" + lv, t: "第" + lv + "層 ゴール！" }; return G3.taDone.h = '<div class="ta-res" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:#2a2048;color:#ffe600;font-size:18px">⏱ タイムアタック 第' + lv + "層<br><b style=\"font-size:34px\">" + fmt1(lap) + "</b><br>" + (!b ? "はじめての きろく！" : lap < b ? "しんきろく！（まえは " + fmt1(b) + "）" : "じぶんの さいこう " + fmt1(b)) + '<br><span style="color:#f4ecff;font-size:16px">つかまった 回数 ' + dl + "回</span></div>"; }
+      if (r.mode === "one" && r.lv === lv) { window.yskRun = null; const k = "yskBestL" + lv + ":" + cur + DS, b = taGet("L" + lv + DS, k); if (!b || lap < b) { taSet("L" + lv + DS, lap); try { localStorage.setItem(k, lap.toFixed(1)); } catch (e) {} }
+        G3.taDone = { key: "ta" + lv, t: "第" + lv + "層 ゴール！" }; return G3.taDone.h = '<div class="ta-res" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:#2a2048;color:#ffe600;font-size:18px">⏱ タイムアタック 第' + lv + "層" + (DN ? "（" + DN + "）" : "") + "<br><b style=\"font-size:34px\">" + fmt1(lap) + "</b><br>" + (!b ? "はじめての きろく！" : lap < b ? "しんきろく！（まえは " + fmt1(b) + "）" : "じぶんの さいこう " + fmt1(b)) + '<br><span style="color:#f4ecff;font-size:16px">つかまった 回数 ' + dl + "回</span></div>"; }
       if (r.mode === "all") { (r.sp = r.sp || []).push(lap); return lv === 5 ? "" : '<p style="margin:6px 0 0;color:#2a6a8a;font-weight:900;font-size:18px">⏱ 第' + lv + "層 " + fmt1(lap) + "（ここまで " + fmt1(r.t) + "）</p>"; }
       return ""; };
-    const runEnd = () => { const r = window.yskRun; if (!r || r.mode !== "all") return ""; window.yskRun = null; const k = "yskBest:" + cur, v = r.t; let b = 0; try { b = +localStorage.getItem(k) || 0; if (!b || v < b) localStorage.setItem(k, v.toFixed(1)); } catch (e) {}
-      G3.taDone = { key: "taall", t: "5層 とおしで ゴール！" }; return G3.taDone.h = '<div class="ta-res" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:#2a2048;color:#ffe600;font-size:18px">⏱ とおしで クリア！<br><b style="font-size:34px">' + fmt1(v) + "</b><br>" + (!b ? "はじめての きろく！" : v < b ? "しんきろく！（まえは " + fmt1(b) + "）" : "じぶんの さいこう " + fmt1(b)) +
+    const runEnd = () => { const r = window.yskRun; if (!r || r.mode !== "all") return ""; window.yskRun = null; const k = "yskBest:" + cur + DS, v = r.t, b = taGet("A" + DS, k); if (!b || v < b) { taSet("A" + DS, v); try { localStorage.setItem(k, v.toFixed(1)); } catch (e) {} }
+      G3.taDone = { key: "taall", t: "5層 とおしで ゴール！" }; return G3.taDone.h = '<div class="ta-res" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:#2a2048;color:#ffe600;font-size:18px">⏱ とおしで クリア！' + (DN ? "（" + DN + "）" : "") + '<br><b style="font-size:34px">' + fmt1(v) + "</b><br>" + (!b ? "はじめての きろく！" : v < b ? "しんきろく！（まえは " + fmt1(b) + "）" : "じぶんの さいこう " + fmt1(b)) +
         '<br><span style="color:#f4ecff;font-size:16px">' + (r.sp || []).map((x, i) => "第" + (i + 1) + "層 " + fmt1(x)).join("　") + "<br>つかまった 回数 " + (r.d || 0) + "回</span></div>"; };
     ticks.push((t, dt, mp) => { helpB.style.display = G3.page || G3.hid ? "none" : ""; if (!mp) return; const can = !G3.page && !G3.hid && !G3.leaving;
       if (!arr) arr = [mp.x, mp.z]; if (!armed && Math.hypot(mp.x - arr[0], mp.z - arr[1]) > 2) armed = true;
@@ -447,7 +455,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       if (!G3.help) { G3.help = true; let seen = false; try { seen = localStorage.getItem(F.help.id + cur) === "1"; localStorage.setItem(F.help.id + cur, "1"); } catch (e) {}
         if (!seen) { page(F.help.t, F.help.b, ["さがしに いく"]); return; } }
       if (G3.hid) { mp.set(G3.hid.out[0], Y0, G3.hid.out[1]); if (me && me.t) me.t.g.position.copy(mp); }
-      G3.grace -= dt; const fast = 1;   // 12/21 大事な ものを とったら 1.2ばいは やめる（赤は マミズクラゲに なるので、紫だけ はやく なる ダブルスタンダードに 見えた）。「かえりこそ きけん」は 6層より ふかい 層や むずかしさで つかう
+      G3.grace -= dt; const fast = DM;   // 12/21 大事な ものを とったら 1.2ばいは やめる（赤は マミズクラゲに なるので、紫だけ はやく なる ダブルスタンダードに 見えた）。「かえりこそ きけん」は 6層より ふかい 層や むずかしさで つかう
       for (const j of jels) {
         if (j.kind === "m") { mamiTick(j, t, dt, mp); continue; }
         // 12/18 真水（どの 階も F.flee() が true の あいだ。第1層＝真水の かぎ、第2層＝しおひる たま、第3層＝しんじゅが 3つ そろったら（12/19。いずみの しんじゅ 1つでは はやすぎた））。もとは 真水の かぎ（・むずかしすぎるけど、かんたんに しすぎるのも つまらない）：かぎを とると、あかい クラゲは 真水を いやがって、
@@ -461,13 +469,13 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         if (j.pa) { j.u += j.pa.sp * fast * boost * dt / j.pa.L; placeP(j); }
         else { const R = ROOMS[j.home];
           // あかは 見つけると いちど ぎゅっと ちぢんで（0.4びょう）、とびかかって くる。見えて いる あいだだけ 全力で おいかけ、かくれたり 見えなく なったら もとの はやさに もどる
-          if (j.seen) { if (!(j.chase > 0)) { j.wind = .4; SND.beat(1); } j.chase = .35; j.tgt = [mp.x, mp.z]; } else if (j.chase > 0) { j.chase = G3.hid ? 0 : j.chase - dt; if (j.chase <= 0) { j.chase = 0; j.wind = 0; j.tgt = null; } }
+          if (j.seen) { if (!(j.chase > 0)) { j.wind = .4 / DM; SND.beat(1); } j.chase = .35; j.tgt = [mp.x, mp.z]; } else if (j.chase > 0) { j.chase = G3.hid ? 0 : j.chase - dt; if (j.chase <= 0) { j.chase = 0; j.wind = 0; j.tgt = null; } }
           // あきらめる（12/18 家具を たてに にげまわると ずっと おいかけて つんで しまう）：5びょう おいかけても つかまえられないと、あきらめて はなれて いく（4びょうは 見つけない）
           if (j.chase > 0) j.ct = (j.ct || 0) + dt; else j.ct = Math.max(0, (j.ct || 0) - dt * .5);
           if (j.ct > 5) { j.ct = 0; j.chase = 0; j.wind = 0; j.seen = false; j.cool = 4; let best = null, bd = -1; for (let k = 0; k < 16; k++) { const x = R[0] + 1 + rr(0, R[1] - R[0] - 2), z = R[2] + 1 + rr(0, R[3] - R[2] - 2), dd = Math.hypot(x - mp.x, z - mp.z); if (!blocked(x, z) && dd > bd) { bd = dd; best = [x, z]; } }
             j.tgt = best; if (best) { j.tl = Math.hypot(best[0] - j.x, best[1] - j.z) / 1.6 + 2; j.pd = 1e9; j.pc = 0; } }
           if (!j.tgt) for (let k = 0; k < 12 && !j.tgt; k++) { const x = R[0] + 1 + rr(0, R[1] - R[0] - 2), z = R[2] + 1 + rr(0, R[3] - R[2] - 2); if (!blocked(x, z)) { j.tgt = [x, z]; j.tl = Math.hypot(x - j.x, z - j.z) / 1.6 + 1.5; j.pd = 1e9; j.pc = 0; } }   // 行き先には 時間の 上限（家具の まえで いったり きたり しない）
-          if (j.tgt) { const dx = j.tgt[0] - j.x, dz = j.tgt[1] - j.z, d = Math.hypot(dx, dz), sp = (j.mz ? (j.chase > 0 ? (j.wind > 0 ? 0 : 4.0) : 1.3) : (j.chase > 0 ? (j.wind > 0 ? 0 : 5.4 * (.7 + .6 * Math.max(0, Math.sin(t * 9 + j.ph)))) : 1.6) * fast) * dt;   /* 12/21 マミズクラゲは おっても こわく なかった → わかい ダイオウイカと おなじ（ふだん 1.3、おう ときは 1びょうに 4.0m・なみ なし）。あかは なみの ある とびかかり、マミズは いっていで しつこい */ if (j.wind > 0) j.wind -= dt;   // おいかける はやさ：へいきん 1びょうに 4.8m（かさを ちぢめる たびに ぐんと すすむ）
+          if (j.tgt) { const dx = j.tgt[0] - j.x, dz = j.tgt[1] - j.z, d = Math.hypot(dx, dz), sp = (j.mz ? (j.chase > 0 ? (j.wind > 0 ? 0 : 4.0) : 1.3) * DM : (j.chase > 0 ? (j.wind > 0 ? 0 : 5.4 * (.7 + .6 * Math.max(0, Math.sin(t * 9 + j.ph)))) : 1.6) * fast) * dt;   /* 12/21 マミズクラゲは おっても こわく なかった → わかい ダイオウイカと おなじ（ふだん 1.3、おう ときは 1びょうに 4.0m・なみ なし）。あかは なみの ある とびかかり、マミズは いっていで しつこい */ if (j.wind > 0) j.wind -= dt;   // おいかける はやさ：へいきん 1びょうに 4.8m（かさを ちぢめる たびに ぐんと すすむ）
             if (!(j.chase > 0) && ((j.tl -= dt) <= 0 || ((j.pc += dt) > 1 && (j.pc = 0, j.pd - d < .5 || !(j.pd = d))))) j.tgt = null; else if (d < .2) j.tgt = null; else { const nx = j.x + dx / d * Math.min(sp, d), nz = j.z + dz / d * Math.min(sp, d);
               if (!blocked(nx, nz, .45)) { j.x = nx; j.z = nz; } else if (!blocked(nx, j.z, .45)) j.x = nx; else if (!blocked(j.x, nz, .45)) j.z = nz; else { j.tgt = null; j.chase = 0; }
               // 家具に ひっかかって すすめない ときは（0.6びょう）、べつの 行き先を えらびなおす（おなじ 向きの まま とまらない）
@@ -558,7 +566,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         o.f += ((o.home ? 0 : 1) - o.f) * Math.min(1, dt * (o.home ? 9 : 1.5)); const f = o.f, w = Math.sin(t * 2 + o.ph) * .06;
         o.fg.position.set(o.hx + o.nx * (o.out * f + w), Y0 + .6 + Math.sin(t * 1.3 + o.ph) * .05, o.hz + o.nz * (o.out * f + w)); o.fg.scale.setScalar(1.9 * Math.max(.001, Math.min(1, f * 1.6)));
         o.tl.rotation.y = Math.sin(t * (o.home ? 20 : 7) + o.ph) * .5; o.fg.visible = f > .03; } }); }
-    return { G3, SND, page, tale, wrap, clearGo, runEnd, reset, vanish, toDoor, record, trig, jels, blocked, dimOut: () => { dim = 1; } };
+    return { DM, G3, SND, page, tale, wrap, clearGo, runEnd, reset, vanish, toDoor, record, trig, jels, blocked, dimOut: () => { dim = 1; } };
   }
 
   /* ==== 第2層「やしきの ちかぐら」（2026-12-19 つくりなおし。第1層の「身近な 怖さ」が 地下で きえた。せかいかんに あう ものを たくさん、マップは 四角で なくて いい）
@@ -667,7 +675,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     put(CYL(.6, .6, .02, 16), WATERG, 3, Y0 + .02, .2, { cast: false, s: [1, 1, .6] });   // みずたまり
     /* ---- ワインぐら：たなの めいろ ---- */
     const shelf = (x0, x1, z0, z1) => { put(BOX(x1 - x0, 1.9, z1 - z0), BOTTLES, (x0 + x1) / 2, Y0 + .95, (z0 + z1) / 2); put(BOX(x1 - x0 + .1, .08, z1 - z0 + .1), WOODK, (x0 + x1) / 2, Y0 + 1.94, (z0 + z1) / 2); obB(x0, x1, z0, z1); };
-    shelf(-21, -11, 1, 1.8); shelf(-20.5, -11.5, -4.6, -3.8); shelf(-20.5, -11.5, -8.6, -7.8);   // 12/19 たなは どれも りょうはしを あける（ぐるりと まわって にげられる。おいかけっこの マップの セオリー：いきどまりを つくらない）
+    /* 12/22 かべぎわの たる 2つは、たなとの すきまが 40cmで 中へ 入れず、かくれ場所に なって いなかった → たなを 1.3m 北へ（うらを 通りぬけられる） */ shelf(-21, -11, -.3, .5); shelf(-20.5, -11.5, -4.6, -3.8); shelf(-20.5, -11.5, -8.6, -7.8);   // 12/19 たなは どれも りょうはしを あける（ぐるりと まわって にげられる。おいかけっこの マップの セオリー：いきどまりを つくらない）
     const bigTaru = (x, z, rz) => { put(CYL(.9, .8, 1.9, 16), WOODL, x, Y0 + .95, z); [.3, 1.6].forEach(h => put(CYL(.92, .92, .08, 16), IRON, x, Y0 + h, z)); obC(x, z, .9); };
     bigTaru(-13, 3.1); bigTaru(-19, 3.1);
     // 12/21 配置の 基準（基準の 面積 1,207㎡：紫 15・かくれる ところ 12・島 17・置き物 121〜181㎡）。ぐるりと まわれる おおだると 石を たした
@@ -745,18 +753,18 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const bub = []; for (let i = 0; i < 10; i++) bub.push({ s: spr(0, 0, 0, .22, "#cfe8ff", .6), x: rr(-24, 10), z: rr(-33, -12), t: rr(0, 6), v: rr(.4, .8) });
     ticks.push((t, dt) => bub.forEach(b => { b.t += dt * b.v; const u = b.t % 6 / 6; b.s.position.set(b.x + Math.sin(b.t * 2) * .15, Y0 + .3 + u * 3, b.z); b.s.material.opacity = .5 * Math.min(1, u * 6) * (1 - u); }));
     /* ==== しくみ（第1層と おなじ core） ==== */
-    const C = core(K, { Y0, room: room2, ROOMS: B1, OBL, OCL, CANDS, CANDLE, ticks, door: [16, -1], dripMin: 2, dripMax: 6, doors: DOORS, goal: () => C.G3.key && !fromBelow ? (drained ? [0, -25] : [0, -20.4]) : null, flee: () => drained, get lostMsg() { return drained ? "水は ひいた まま だよ。" : "しおひる たまは、ほこらに もどって しまった。"; },   // 12/21 真水に かわるのは、水を ひかせて 湧き水が でた とき
+    const C = core(K, { Y0, room: room2, ROOMS: B1, OBL, OCL, CANDS, CANDLE, ticks, door: [16, -1], dripMin: 2, dripMax: 6, doors: DOORS, goal: () => C.G3.key && !fromBelow ? (drained ? [0, -25] : [0, -20.4]) : null, flee: () => C.G3.key || drained, get lostMsg() { return drained ? "水は ひいた まま だよ。" : "しおひる たまは、ほこらに もどって しまった。" + cR("あかい クラゲ") + "も もどって きた。"; },   // 12/22 水を ひかせた あとは 3m さきの かいだんを おりる だけで、かわる 意味が ない → たまを とった とき（ほこら→ふなつきばの 帰り道が マミズクラゲ）
       // むらさき 13・あか 8（第1層の ものさし：むらさき 12・あか 7 ＝ そうとう むずかしい）
       paths: [[[[11.2, -6.8], [21, -6.8], [21, -1.6], [11.2, -1.6]], 1.4, [0]],   // かいだんの した
         [[[-6.8, -1], [8.8, -1]], 1.4, [0, .5]],   // ろうか（いったり きたり）
-        [[[-22.6, -1.6], [-9.4, -1.6]], 1.3, [.5]], [[[-22.6, -6.2], [-9.4, -6.2]], 1.5, [0]], [[[-19.4, -10.4], [-9.4, -10.4]], 1.4, [.5]],   // ワインぐら：たなの あいだ
+        [[[-22.6, -2.1], [-9.4, -2.1]], 1.3, [.5]], [[[-22.6, -6.2], [-9.4, -6.2]], 1.5, [0]], [[[-19.4, -10.4], [-9.4, -10.4]], 1.4, [.5]],   // ワインぐら：たなの あいだ
         [[[-2.4, -10.6], [3.6, -10.6], [3.6, -4.8], [-2.4, -4.8]], 1.3, [0]],   // しょくりょうこ
         [[[14.6, -10], [21, -10], [21, -18.6], [14.6, -18.6]], 1.3, [0, .5]],   // どうぐの へや
         [[[-23.4, -15.6], [-15, -15.6], [-15, -27.4], [-23.4, -27.4]], 1.4, [0, .33, .66]],   // いどの そこ
         [[[-8, -19.6], [8, -19.6], [8, -32], [-8, -32]], 1.6, [0, .33, .66]]],   // ふなつきば：いけの まわり
       reds: [["wine", [-12, -10.4]], ["wine", [-22, -6.2]], ["shoku", [3, -6]], ["ido", [-15, -25]], ["minato", [-9, -28]], ["minato", [9, -28]], ["dougu", [20, -21]], ["dougu", [14.6, -13]]],
-      help: { id: "yskHelpB1:", t: "ちかぐらの ひみつ", b: cB("ふなつきば") + "の かいだんが、海の 水に しずんで いる。<br>いちばん おくの " + cB("いどの そこ") + "に、水を ひかせる " + cY("しおひる たま") + "が ある らしい。<br>たまを もって ふなつきばへ いけば、水が ひく。" },
-      hides: [["おおだるに かくれる", -14.6, 3, .9, -13, 3.1, -14.6, 3], ["おおだるに かくれる", -17.4, 3, .9, -19, 3.1, -17.4, 3], ["大きな かめに かくれる", -1.7, -10.9, .9, -2.9, -11.9, -1.7, -10.9], ["ねかせた たるの かげに かくれる", -21.6, -10, .9, -23.2, -9.9, -21.6, -10],
+      help: { id: "yskHelpB1:", t: "ちかぐらの ひみつ", b: cB("ふなつきば") + "の かいだんが、海の 水に しずんで いる。<br>いちばん おくの " + cB("いどの そこ") + "に、水を ひかせる " + cY("しおひる たま") + "が ある らしい。<br>たまを もって ふなつきばへ いけば、水が ひく。<br>たまを とると " + cY("真水") + "が ひろがって、" + cR("あかい クラゲ") + "は マミズクラゲに かわるよ。" },
+      hides: [["おおだるに かくれる", -11.4, 3, .9, -13, 3.1, -11.4, 3], ["おおだるに かくれる", -20.6, 3, .9, -19, 3.1, -20.6, 3], ["大きな かめに かくれる", -1.7, -10.9, .9, -2.9, -11.9, -1.7, -10.9], ["ねかせた たるの かげに かくれる", -21.6, -10, .9, -23.2, -9.9, -21.6, -10],
         ["こわれた 小舟に かくれる", 17, -19.9, 1.0, 17, -21.8, 17, -19.9], ["さぎょうだいの 下に かくれる", 17.8, -12.6, .8, 17.8, -14.3, 17.8, -12.5], ["海そうに かくれる", -24, -25.4, .9, -25.2, -26.4, -24, -25.4],
         ["木ばこの かげに かくれる", -9.2, -31.4, .9, -10.6, -32.2, -9.2, -31.4], ["あみの やまに かくれる", 9.2, -31.4, .9, 10.6, -32.6, 9.2, -31.4],
         ["おおだるに かくれる", 8.8, -21.6, .9, 10.4, -21.6, 8.7, -21.6], ["おおだるに かくれる", -8.6, -21.6, .9, -10.2, -21.6, -8.5, -21.6], ["おおだるに かくれる", 16, -5.8, .9, 16, -4.2, 16, -5.9]],   // 12/21 基準で 3つ ふやした
@@ -772,7 +780,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
       look("bkame", "大きな かめを 見る", near(-1.9, -10.6, .9)), look("blog", "ふるい 書きつけを よむ", near(14.2, -14, 1.2)), look("bchart", "ふるい 海図を 見る", near(14.6, -12.4, 1)), look("buki", "うき玉を 見る", near(19.4, -22.6, 1.4)), look("bboat", "こわれた 小舟を 見る", near(17, -19.6, 1.2)),
       look("ido2", "上を 見あげる", near(-19, -19.3, 1.1)), look("hokora", "ほこらを 見る", (x, z) => G3.key && Math.hypot(x - HOKORA[0], z - HOKORA[1] - 1.6) < 1.3), look("bmoor", "小舟を 見る", near(5.9, -26.4, 1)), look("bmouth", "海への 出口を 見る", (x, z) => z < -32.6 && Math.abs(x) > 3 && Math.abs(x) < 5.4),
       look("chest", "道具ばこを 見る", near(14.4, -22.2, 1)),
-      { key: "btama", act: "しおひる たまを とる", test: (x, z) => !G3.key && Math.hypot(x - HOKORA[0], z - HOKORA[1] - 1.6) < 1.3, run: done => { G3.key = true; tamaG.visible = false; SND.key(); C.dimOut(); C.tale("b1", "しおひる たまを みつけた！", "つめたくて、すきとおった たま。中で、しおが ひいて いく ように 光が ゆれて いる。<br>" + cB("ふなつきば") + "で つかえば、水が ひくかも しれない。<br>ほこらの したから わく " + cY("真水") + "に ぬれて いて、" + cR("あかい クラゲ") + "たちは その においを いやがって、すうっと かえって いく。" + cP("むらさきの クラゲ") + "は まだ いるよ。", ["ふなつきばへ いく"], () => done()); } },
+      { key: "btama", act: "しおひる たまを とる", test: (x, z) => !G3.key && Math.hypot(x - HOKORA[0], z - HOKORA[1] - 1.6) < 1.3, run: done => { G3.key = true; tamaG.visible = false; SND.key(); C.dimOut(); C.tale("b1", "しおひる たまを みつけた！", "つめたくて、すきとおった たま。中で、しおが ひいて いく ように 光が ゆれて いる。<br>" + cB("ふなつきば") + "で かざせば、水が ひくかも しれない。<br>ほこらの したから わく " + cY("真水") + "が ゆかに ひろがって、" + cR("あかい クラゲ") + "たちは " + cB("マミズクラゲ") + "に かわって いく！ しつこく おいかけて くるよ。" + cP("むらさきの クラゲ") + "は そのままだよ。", ["ふなつきばへ いく"], () => done()); } },
       { key: "bdrain", act: "しおひる たまを かざす", get locked() { return !G3.key; }, lockMsg: "水の そこに、下へ つづく かいだんが しずんで いる。このままでは おりられない……。", test: (x, z) => !drained && x > -2.5 && x < 2.5 && z > -21 && z < -19.8,
         run: done => { drained = true; SND.drain(); page("水が ひいて いく……", "たまを かざすと、ごぼごぼ…と 水が 海へ ひいて いく。<br>水の そこから、" + cB("下へ つづく かいだん") + "が あらわれた。", ["かいだんへ"], () => done()); } },
       { key: "bdown", act: fromBelow ? "かいだんを おりて 第3層へ" : "かいだんを おりる", start: [0, -19.4], get locked() { return !drained || drain < .9; }, test: (x, z) => drained && Math.abs(x) < 1.6 && z < -23.5 && z > -31,
@@ -978,7 +986,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const bub = []; for (let i = 0; i < 14; i++) bub.push({ s: spr(0, 0, 0, .22, "#cfe8ff", .6), x: rr(-30, 26), z: rr(-40, 2), t: rr(0, 6), v: rr(.4, .8) });
     ticks.push((t, dt) => bub.forEach(b => { b.t += dt * b.v; const u = b.t % 6 / 6; b.s.position.set(b.x + Math.sin(b.t * 2) * .15, Y0 + .3 + u * 3, b.z); b.s.material.opacity = .5 * Math.min(1, u * 6) * (1 - u); }));
     /* ==== しくみ（第1層と おなじ core） ==== */
-    const C = core(K, { Y0, room: room3, ROOMS: B2, OBL, OCL, CANDS, CANDLE, ticks, door: [0, -1], dripMin: 2, dripMax: 5, doors: DOORS, goal: () => C.G3.key && !fromBelow ? [0, -40.6] : null, flee: () => placedN() === 3, get lostMsg() { return "もって いた しんじゅは、貝に もどって しまった。（もんに はめた しんじゅは、そのまま のこって いるよ）<br>もんが ひらくまでは、" + cR("あかい クラゲ") + "も もどって くる。"; },   // 12/21 真水に かわるのは、もんが ひらいて いどから 湧いた とき
+    const C = core(K, { Y0, room: room3, ROOMS: B2, OBL, OCL, CANDS, CANDLE, ticks, door: [0, -1], dripMin: 2, dripMax: 5, doors: DOORS, goal: () => C.G3.key && !fromBelow ? [0, -40.6] : null, flee: () => clams.every(c => c.taken), get lostMsg() { return "もって いた しんじゅは、貝に もどって しまった。（もんに はめた しんじゅは、そのまま のこって いるよ）<br>もんが ひらくまでは、" + cR("あかい クラゲ") + "も もどって くる。"; },   // 12/22 第2層と おなじ：もんが ひらいた あとは すぐ 下へ おりる だけ → しんじゅが 3つ そろった とき（もんまでの 帰り道が マミズクラゲ）
       // むらさき 13・あか 8（第1層の ものさし：むらさき 12・あか 7 ＝ そうとう むずかしい）
       paths: [[[[-2.6, -3.6], [2.6, -3.6], [2.6, -5.2], [-2.6, -5.2]], 1.2, [0]],   // 石段の ま
         [[[0, -8.6], [0, -24.6]], 1.4, [0, .5]],   // 参道（いったり きたり）
@@ -989,7 +997,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
         [[[-10, -29], [10, -29], [10, -37.2], [-10, -37.2]], 1.6, [0, .25, .5, .75]],   // 拝殿
         [[[15.8, -25.8], [21.6, -25.8], [21.6, -35.8], [15.8, -35.8]], 1.3, [0, .5]]],   // 玉座の ま：ほらがいの かざりの まわり
       reds: [["kagami", [-28.4, -18]], ["kagami", [-27, -21]], ["niwa", [-21, -37]], ["niwa", [-30.5, -31.6]], ["takara", [9, -17.4]], ["haiden", [-12, -33]], ["haiden", [12, -35]], ["gyokuza", [24, -37]], ["sando", [1, -15]], ["gyokuza", [19, -27]]],   // 12/21 マミズクラゲは さいしょから いない（真水で 赤が かわる）。赤は 基準の 10に
-      help: { id: "yskHelpB2:", t: "わだつみの みやの ひみつ", b: "拝殿の いちばん おくの " + cB("わだつみの もん") + "に、" + cY("しんじゅを 3つ") + " はめると、もんが ひらく。<br>しんじゅは 大きな 貝の 中（" + cB("宮殿の 庭") + "・" + cB("宝物の 蔵") + "・" + cB("玉座の ま") + "）。貝が " + cY("ひらいて いる ときだけ") + " とれるよ。<br>もんに はめた しんじゅは、クラゲに さわられても なくならない。<br>真水が でると、" + cR("あかい クラゲ") + "は しろくて ちいさな " + cB("マミズクラゲ") + "に かわる。ゆっくり おいかけて くるよ。" },
+      help: { id: "yskHelpB2:", t: "わだつみの みやの ひみつ", b: "拝殿の いちばん おくの " + cB("わだつみの もん") + "に、" + cY("しんじゅを 3つ") + " はめると、もんが ひらく。<br>しんじゅは 大きな 貝の 中（" + cB("宮殿の 庭") + "・" + cB("宝物の 蔵") + "・" + cB("玉座の ま") + "）。貝が " + cY("ひらいて いる ときだけ") + " とれるよ。<br>もんに はめた しんじゅは、クラゲに さわられても なくならない。<br>3つめを とると " + cY("真水") + "が わきだして、" + cR("あかい クラゲ") + "は しろい " + cB("マミズクラゲ") + "に かわる。しつこく おいかけて くるよ。" },
       hides: [["みすの うしろに かくれる", -26, -5.6, .9, -26, -4.5, -26, -5.6], ["かがみの だいの かげに かくれる", -25, -16.2, .8, -25, -14, -25, -16.3], ["サンゴの かげに かくれる", -28.8, -25.4, .9, -30.4, -25.6, -28.9, -25.2], ["チューブワームの しげみに かくれる", -20.8, -35, .9, -19.4, -35, -20.9, -35],
         ["大きな つぼに かくれる", 13.6, -10, .9, 14.9, -9.3, 13.6, -10.1], ["ながもちに かくれる", 4.6, -17.8, .9, 4.6, -19.2, 4.6, -17.7],
         ["さいだんの 下に かくれる", -8, -38.9, .9, -8, -40.6, -8, -38.8], ["たいこの うしろに かくれる", 12.4, -29.2, .9, 12.4, -27.6, 12.4, -29.3], ["まくの うしろに かくれる", 18, -23.8, .9, 18, -22.4, 18, -23.9],
@@ -1002,7 +1010,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const front = c => [c.x + Math.sin(c.ry) * 1.6, c.z + Math.cos(c.ry) * 1.6];
     const nearClam = (c, a, b) => { const [fx, fz] = front(c); return !c.taken && Math.hypot(a - fx, b - fz) < 1.1; };
     const takePearl = c => done => { c.taken = true; SND.key(); const n = clams.filter(o => o.taken).length; if (n === 3) { G3.key = true; C.dimOut(); }
-      (n === 3 ? (...a) => C.tale("b2", ...a) : page)("しんじゅを みつけた！（" + n + " / 3）", "まるくて、ほんのり ひかる しんじゅ。<br>" + (c === clams[0] ? "この いずみは、うみの そこから わく " + cY("真水") + "。しんじゅは 真水に ぬれて いる。<br>" : c === clams[1] ? "たからものに まじって、ひとつだけ ほんものの 光。<br>" : "玉座の まの すみに、そっと おいて あった。<br>") + (n === 3 ? "これで 3つ そろった！ 拝殿の " + cB("わだつみの もん") + "に はめに いこう。<br>3つの しんじゅが ひびきあって、" + cY("真水") + "の かおりが ひろがる……。" + cR("あかい クラゲ") + "たちは、すうっと かえって いく。" + cP("むらさきの クラゲ") + "は まだ いるよ。" : "<b>わだつみの もん</b>に はめれば、なくさない。のこりの しんじゅも さがそう。"), ["さがしに もどる"], () => done()); };
+      (n === 3 ? (...a) => C.tale("b2", ...a) : page)("しんじゅを みつけた！（" + n + " / 3）", "まるくて、ほんのり ひかる しんじゅ。<br>" + (c === clams[0] ? "この いずみは、うみの そこから わく " + cY("真水") + "。しんじゅは 真水に ぬれて いる。<br>" : c === clams[1] ? "たからものに まじって、ひとつだけ ほんものの 光。<br>" : "玉座の まの すみに、そっと おいて あった。<br>") + (n === 3 ? "これで 3つ そろった！ 拝殿の " + cB("わだつみの もん") + "に はめに いこう。<br>3つの しんじゅが ひびきあって、" + cY("真水") + "が わきだした！ " + cR("あかい クラゲ") + "たちは " + cB("マミズクラゲ") + "に かわって いく！ しつこく おいかけて くるよ。" : "<b>わだつみの もん</b>に はめれば、なくさない。のこりの しんじゅも さがそう。"), ["さがしに もどる"], () => done()); };
     const atGate = (a, b) => Math.abs(a) < 2.6 && b > -41.4 && b < -38.9;
     const trig = [
       { key: "cup", act: "石段を のぼる（第2層へ）", start: [0, -2.6], test: (x, z) => x > -2.6 && x < 2.6 && z > -1.8 && z < .6, run: () => K.go("cup") },
@@ -1249,7 +1257,7 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
     const NOTE = [330, 349, 440, 494, 523, 494, 440, 349], note = k => { const A = K.snd && K.snd(); if (!A) return; const o = A.AC.createOscillator(), g = A.AC.createGain(), at = A.AC.currentTime; o.type = "sine"; o.frequency.value = NOTE[k % 8]; g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(.07, at + .08); g.gain.exponentialRampToValueAtTime(.0008, at + 1.3); o.connect(g).connect(A.out); o.start(at); o.stop(at + 1.35); };
     const LINE = ["ねんねん ころりよ おころりよ", "ぼうやは よい子だ ねんねしな", "ぼうやの おもりは どこへ いった", "あの 山 こえて 里へ いった"];
     const takeHora = () => { got = true; G3.key = true; shellG.visible = false; SND.key(); C.dimOut(); DOOR4[0] = CHK4[3][0]; DOOR4[1] = CHK4[3][1];
-      C.tale("b3", "こおりづけの ほらがいを みつけた！", "ほらがいに さわると、まわりの こおりが すうっと とけて、つめたい <b>真水</b>が ながれだした。<br><span style=\"color:#7a5ab0\">海の 水が こおる とき、しおは こおりの そとへ おしだされる。</span><span style=\"color:#7a5ab0\">だから ふるい 海の こおりが とけると、ほとんど 真水に なるんだ。</span><br>……" + cR("あかい クラゲ") + "たちは 真水の においを いやがって かえって いき、かわりに 真水の すきな " + cB("マミズクラゲ") + "が あらわれた。ゆっくり おいかけて くるよ。" + cP("むらさきの クラゲ") + "も まだ いるよ。<br>おくの " + cB("クジラの あたまの まえ") + "で、ふいて みよう。", ["クジラの ところへ"], () => { G3.grace = 2; }); };
+      C.tale("b3", "こおりづけの ほらがいを みつけた！", "ほらがいに さわると、まわりの こおりが すうっと とけて、つめたい <b>真水</b>が ながれだした。<br><span style=\"color:#7a5ab0\">海の 水が こおる とき、しおは こおりの そとへ おしだされる。</span><span style=\"color:#7a5ab0\">だから ふるい 海の こおりが とけると、ほとんど 真水に なるんだ。</span><br>……" + cR("あかい クラゲ") + "たちは 真水に ふれて、" + cB("マミズクラゲ") + "に かわった。しつこく おいかけて くるよ。" + cP("むらさきの クラゲ") + "も まだ いるよ。<br>おくの " + cB("クジラの あたまの まえ") + "で、ふいて みよう。", ["クジラの ところへ"], () => { G3.grace = 2; }); };
     // 12/21 とおくて 見えない かべ・あかりは かかない（きりで ほとんど 見えない 36mから さき）
     let FAR = null, farT = 0; ticks.push((t, dt, mp) => { if (!mp || (farT -= dt) > 0) return; farT = .3;
       if (!FAR) { FAR = []; for (const o of S.children) { if (o.isMesh && !o.matrixAutoUpdate && o.geometry.boundingSphere && o.geometry.boundingSphere.radius < 9) { o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox; FAR.push([o, o.geometry.boundingSphere.center, o.castShadow && bb.max.y - bb.min.y > .4 ? 1 : 0]); } } for (const o of CANDS.concat(tabG)) FAR.push([o, o.position, -1]); }
@@ -1506,14 +1514,14 @@ const SRC = n => '<small style="display:block;margin-top:8px;color:#8a7a68;font-
             const b0 = Math.atan2(ax, az); for (const o of [.5, 1, 1.4, 1.9]) for (const sg of (k.av ? [k.av, -k.av] : [1, -1])) { const bb = b0 + sg * o, x = k.x + Math.sin(bb) * m, z = k.z + Math.cos(bb) * m; if (ok(x, z)) { k.x = x; k.z = z; k.av = sg; turnTo(Math.sin(bb), Math.cos(bb), 6); return false; } }
             return true; };
           if (k.st === "walk") {   // うろうろ（ゆっくり）
-            if (canSee && !(k.cool > 0)) { k.st = "spot"; k.stT = .4; SND.beat(1); }
+            if (canSee && !(k.cool > 0)) { k.st = "spot"; k.stT = .4 / C.DM; SND.beat(1); }
             else { if (!k.tgt || (k.tl -= dt) <= 0) { for (let n = 0; n < 12; n++) { const x = k.zn[0] + 1.5 + rr(0, k.zn[1] - k.zn[0] - 3), z = k.zn[2] + 1.5 + rr(0, k.zn[3] - k.zn[2] - 3); if (!C.blocked(x, z, .8)) { k.tgt = [x, z]; k.tl = rr(4, 7); break; } } }
-              if (k.tgt && step(k.tgt[0], k.tgt[1], 1.3)) k.tgt = null; } }
+              if (k.tgt && step(k.tgt[0], k.tgt[1], 1.3 * C.DM)) k.tgt = null; } }
           else if (k.st === "spot") { turnTo(dx, dz, 8); if ((k.stT -= dt) <= 0) { k.st = "chase"; k.chaseT = 0; k.lastX = mp.x; k.lastZ = mp.z; k.lost = 0; } }   // 見つけた！（0.5びょう とまって 目が 光る）
           else if (k.st === "chase") { k.chaseT += dt;
             if (canSee) { k.lastX = mp.x; k.lastZ = mp.z; k.lost = 0; } else k.lost += dt;
             if (k.chaseT > 6 || k.lost > 1.5 || G3.hid || !inZ(k, mp.x, mp.z)) { k.st = "walk"; k.tgt = null; k.cool = 3; }   // あきらめる
-            else step(k.lastX, k.lastZ, 4.0); }   // 12/20 ためなしの 触手は 反則球、ためると にげきれる → 触手は のばさず、からだで おいかける
+            else step(k.lastX, k.lastZ, 4.0 * C.DM); }   // 12/20 ためなしの 触手は 反則球、ためると にげきれる → 触手は のばさず、からだで おいかける
           if (!G3.hid && G3.grace <= 0 && d < 1.1) { kCaught(); return; }   // からだに さわる
         } else if (quiet && calm) k.st = "walk";
         else if (!act && k.st !== "walk" && !G3.page) k.st = "walk";
