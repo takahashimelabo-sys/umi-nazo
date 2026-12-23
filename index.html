@@ -1560,7 +1560,7 @@ body[data-tab="umi"] .wrap { max-width: none !important; padding: 0 !important; 
 .dgtile u { margin-top: auto; text-decoration: none; font-size: 12.5px; font-weight: 900; line-height: 30px; padding: 0 16px; border-radius: 999px; background: #fff3c4; }
 .dgnext { font: inherit; color: var(--ink); display: grid; gap: 5px; width: 100%; padding: 2px; border: 0; background: none; text-align: left; font-size: 12.5px; font-weight: 700; } button.dgnext { cursor: pointer; } .dgnext small { font-size: 12px; color: #6f5f48; font-weight: 700; } .dgnext .bar { display: block; height: 10px; margin: 0; }
 .dgst { font-size: 12.5px; } .dgst summary { cursor: pointer; font-weight: 800; padding: 4px 2px; } .dgst > b { display: block; margin-top: 6px; } .dgst .kgst { font-size: 12.5px; margin-top: 2px; opacity: 1; }
-.dgbait .bdesc { font-size: 12.5px; line-height: 1.6; font-weight: 700; color: #6f5f48; } .dgbait .shop { background: #fff; border-radius: 14px; } .dgbait .srow button { min-height: 36px; }
+.dgbait .bdesc { font-size: 12.5px; line-height: 1.6; font-weight: 700; color: #6f5f48; } .dgbait .shop { background: #fff; border-radius: 14px; } .dgbait .srow button { min-height: 36px; touch-action: manipulation; }
 details.myst { display: block; border-radius: 20px; padding: 0; box-shadow: none; } details.myst.ramp { box-shadow: 0 0 0 3px #ffd84a; } .myst summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px 14px; } .myst summary::-webkit-details-marker { display: none; } .myst summary .mbody2 { flex: 1; } .myst .mnow { font-size: 12px; font-weight: 700; } .myst .mdesc { padding: 0 14px 14px; }
 .myst summary::after, .dglist::after { content: "▼"; flex: none; font-size: 11px; opacity: .75; } .myst[open] summary::after, .dglist[aria-expanded="true"]::after { transform: scaleY(-1); }
 .dglist { font: inherit; font-weight: 900; font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 10px; text-align: left; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 20px; background: #fffaf0e6; cursor: pointer; scroll-margin-top: 16px; } .dglist span { flex: 1; } .dglist .btnic { margin: 0; }
@@ -6785,7 +6785,11 @@ function buyBait(k) {
   if ((p.coins || 0) < b.price) return;
   p.coins = (p.coins || 0) - b.price; p.bait = { ...(p.bait || {}), [k]: ((p.bait || {})[k] || 0) + PACK }; p.at = Date.now();
   baitSel = k; try { localStorage.setItem("sameFishBait", k); } catch (e) {}
-  savePurse(cur); renderAll();
+  savePurse(cur);
+  // 2026-12-24 つづけて 買える ように：エサの せつめいが かわって 高さが かわっても、おした ボタンを 画面の おなじ 高さに のこす
+  const top = () => { const b = document.querySelector('#tools [data-buy="' + k + '"]'); return b && b.offsetParent ? b.getBoundingClientRect().top : null; };
+  const y = top(), keep = () => { const t = top(); if (y !== null && t !== null && Math.abs(t - y) > 1) window.scrollBy({ top: t - y, behavior: "instant" }); };
+  renderAll(); keep(); requestAnimationFrame(keep);
 }
 function baitHere(k) { const b = BAITS[k]; return k !== "normal" && SPOTS[spot].ids.some(id => b.mult(byId(id)) > 1); }
 function pickBait(k) { baitSel = k; try { localStorage.setItem("sameFishBait", k); } catch (e) {} renderTools(); }
@@ -7409,6 +7413,26 @@ function eqOpen(part) {
   ov.querySelector("[data-x]").onclick = () => ov.remove();
   ov.onclick = e => { if (e.target === ov) ov.remove(); };
 }
+/* 2026-12-24 中身を ぜんぶ 入れかえると、iPhoneで 画面が 上へ とぶ（つづけて 買えない）。いまの 部品を のこして、かわった 文字と しるしだけ 書きかえる */
+function patchHTML(el, html) {
+  const box = document.createElement("div"); box.innerHTML = html;
+  const sync = (a, b) => {
+    if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    for (const t of Array.from(a.attributes)) if (t.name !== "open" && !b.hasAttribute(t.name)) a.removeAttribute(t.name);
+    for (const t of Array.from(b.attributes)) if (a.getAttribute(t.name) !== t.value) a.setAttribute(t.name, t.value);
+    a.onclick = null; kids(a, b);
+  };
+  const pic = x => x.outerHTML.replace(/((?:id="|#)[a-z]+)\d+/gi, "$1");   // 絵は、作る たびに かわる 通し番号を のぞいて くらべる。おなじなら さわらない
+  const kids = (a, b) => {
+    // あいだに 1つ ふえた ときは そこに さしこみ、うしろの 部品（買う ボタン など）は そのまま つかう
+    const A = Array.from(a.childNodes), B = Array.from(b.childNodes), c1 = x => x.nodeType === 1 ? (x.getAttribute("class") || "").split(" ")[0] : "";
+    const same = (o, n) => o.nodeName === n.nodeName && c1(o) === c1(n) && (o.dataset || {}).d === (n.dataset || {}).d;
+    let j = 0;
+    B.forEach((n, i) => { const o = A[j]; if (!o) a.appendChild(n); else if (same(o, n)) { if (n.nodeName !== "svg") sync(o, n); else if (pic(o) !== pic(n)) a.replaceChild(n, o); j++; } else if (B.slice(i + 1).some(m => same(o, m))) a.insertBefore(n, o); else { a.replaceChild(n, o); j++; } });
+    A.slice(j).forEach(o => o.remove());
+  };
+  kids(el, box);
+}
 function renderTools() {
   renderQuickBait();
   const el = $("tools"); if (!el) return;
@@ -7428,14 +7452,14 @@ function renderTools() {
   const gl = goals.filter(Boolean).sort((a, b) => b.r[0] / b.r[1] - a.r[0] / a.r[1])[0], isEmb = gl && gl.name.includes("もんしょう");
   const story = [rod, reel].filter(it => it.k).map(it => '<b>' + it.name + '</b>' + kgStoryHTML(it)).join("");
   const open = new Set(Array.from(el.querySelectorAll("details[open]"), d => d.dataset.d));
-  el.innerHTML = '<div class="dai">' + daiH(daiImg("dougu"), p.name, "どうぐ", '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 Q17 4 18 12 Q14 17 10 17 Q6 17 2 12 Q3 4 10 3Z" fill="#ffd2b0"/><path d="M10 4 L10 16 M10 4 L6 15 M10 4 L14 15 M10 4 L3 12 M10 4 L17 12" stroke="#e8a080" stroke-width="1"/></svg><b>' + (p.coins || 0) + '</b>かい') + '</div>' +
+  patchHTML(el, '<div class="dai">' + daiH(daiImg("dougu"), p.name, "どうぐ", '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 Q17 4 18 12 Q14 17 10 17 Q6 17 2 12 Q3 4 10 3Z" fill="#ffd2b0"/><path d="M10 4 L10 16 M10 4 L6 15 M10 4 L14 15 M10 4 L3 12 M10 4 L17 12" stroke="#e8a080" stroke-width="1"/></svg><b>' + (p.coins || 0) + '</b>かい') + '</div>' +
     '<section class="dgcard"><h3>いまの そうび</h3><div class="dgeq">' +
     tile("rod", rod, eR, rod.net ? "クラゲだけが かかる（クラゲの 王も）<br>ヒットの 緑 ×" + rod.mult : "ヒットの 緑 ×" + rod.mult, RODS, rt) + tile("reel", reel, eL, "引きあげの 緑 ×" + reel.mult + (reel.pinch > 3 ? "<br>ミス " + reel.pinch + "回まで" : ""), REELS, lt) + '</div>' +
     (gl ? '<button type="button" class="dgnext" data-list><span>つぎは <b>' + gl.name + '</b></span><span class="bar"><i style="width:' + Math.min(100, gl.o.r * 100) + '%"></i></span><small>' + (isEmb ? "あらしの日に " : "") + gl.o.x.txt + ' <b>' + gl.o.c + '/' + gl.o.n + '</b>' + (gl.more ? '（ほかに ' + gl.more + 'つ）' : "") + '</small></button>' : '<div class="dgnext"><span>さおも リールも でんせつまで そろったよ！</span></div>') +
     (story ? '<details class="dgst" data-d="story"><summary>どうぐの お話</summary>' + story + '</details>' : "") + '</section>' +
     '<section class="qbait dgbait">' + baitCard(true) + '</section>' + mysteryHTML() +
     '<button type="button" class="dglist" id="listbtn" aria-expanded="' + listOpen + '">' + BTN_ICON.list + '<span>さお・リール いちらん</span></button>' +
-    (listOpen ? '<div class="tgrid" id="dgall">' + toolList(RODS, rt, bk, "さお") + toolList(REELS, lt, bk, "リール") + '</div>' + kgListHTML() : "");
+    (listOpen ? '<div class="tgrid" id="dgall">' + toolList(RODS, rt, bk, "さお") + toolList(REELS, lt, bk, "リール") + '</div>' + kgListHTML() : ""));
   el.querySelectorAll("details").forEach(d => { if (open.has(d.dataset.d)) d.open = true; });
   baitBind(el);
   el.querySelectorAll("[data-op]").forEach(b => b.onclick = () => eqOpen(b.dataset.op));
