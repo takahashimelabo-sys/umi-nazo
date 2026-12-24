@@ -2187,7 +2187,7 @@ TRIG.push({ key: "kurage", act: "クラゲの いりえを のぞく", start: [K
 if (schoolDoor) TRIG.push({ key: "school", act: "うみの がっこうで クイズを する", start: [schoolDoor.x, schoolDoor.z + .3], test: (x, z) => Math.hypot(x - schoolDoor.x, z - schoolDoor.z) < 1.2 }); }
 // 2026-12-12 うみの がっこう：さかな クイズは quiz.js に わけて、はいる ときだけ よみこむ（まちも つりも 重く しない）
 let quizBusy = false;
-function loadQuiz() { if (window.UmiQuiz) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = "quiz.js?v=20261214a"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
+function loadQuiz() { if (window.UmiQuiz) return Promise.resolve(); return new Promise((ok, ng) => { const sc = document.createElement("script"); sc.src = "quiz.js?v=20261224a"; sc.onload = ok; sc.onerror = ng; document.head.appendChild(sc); }); }
 function openSchool() { if (quizBusy) return; quizBusy = true; tuneSoft(true); $("#twn-enter").hidden = true; if (waveG) try { waveG.gain.setTargetAtTime(0, AC.currentTime, .3); } catch (e) {}
   const host = document.querySelector(".twn");
   loadQuiz().then(() => { window.UmiQuiz.open(host, { pid: opts.pid, onFlag: () => schoolFlagsRefresh(), onClose: () => { quizBusy = false; tuneSoft(false); nearShop = null; schoolFlagsRefresh(); } }); })

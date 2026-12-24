@@ -13,7 +13,8 @@
 .qz .qhd small{display:block;font-size:12px;font-weight:700;opacity:.7}
 .qz .qhd b{display:block;font-size:20px;font-weight:900;line-height:1.2}
 .qz .qx{all:unset;cursor:pointer;flex:none;background:#f3e9d4;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:900}
-.qz .qbody{overflow:auto;padding:6px 14px 14px;display:grid;gap:10px}
+/* 2026-12-24 grid-auto-rows：ないと、画面より 長い とき 絵の わくだけが ちぢんで 絵が 切れる（スクロールに ならない） */
+.qz .qbody{overflow:auto;padding:6px 14px 14px;display:grid;grid-auto-rows:max-content;gap:10px}
 .qz .qlead{margin:0;font-size:15px;font-weight:700;line-height:1.7}
 .qz .qmodes{display:grid;gap:10px}
 .qz .qmode{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #f0e2c6;border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 rgba(90,60,30,.15)}
@@ -78,6 +79,7 @@
 .qz .qcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
 .qz .qcol i{display:block;width:100%;border-radius:5px 5px 2px 2px}.qz .qcol small{font-size:9px;font-weight:900}
 .qz .qleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;font-weight:900}.qz .qleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;vertical-align:-1px}
+@media (max-height:800px){.qz .qbody{gap:8px}.qz .qopts{gap:6px}.qz .qo{padding:6px 12px}.qz .qq{margin:0;line-height:1.4}}
 @keyframes qzpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -272,5 +274,5 @@
     home();
     return close;
   }
-  window.UmiQuiz = { open, makeSet, version: "2026-12-13g" };
+  window.UmiQuiz = { open, makeSet, version: "2026-12-24a" };
 })();
